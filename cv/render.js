@@ -1,9 +1,7 @@
 (() => {
   const content = window.CV_CONTENT;
-  const isEmbedded = window.parent !== window;
   let language = new URLSearchParams(window.location.search).get('lang') === 'pt-BR' ? 'pt-BR' : 'en';
-
-  if (isEmbedded) document.documentElement.classList.add('cv-embedded');
+  let revealObserver = null;
 
   const escapeHtml = (value) => String(value)
     .replaceAll('&', '&amp;')
@@ -79,53 +77,67 @@
     `;
   }).join('');
 
-  function notifyHeight() {
-    window.parent.postMessage({
-      type: 'portfolio-cv:height',
-      height: Math.ceil(document.documentElement.scrollHeight),
-    }, '*');
+  function toolbarLabels() {
+    return language === 'pt-BR'
+      ? {
+          aria: 'Ações do currículo',
+          back: 'Voltar ao portfólio',
+          download: 'Baixar PDF',
+        }
+      : {
+          aria: 'CV actions',
+          back: 'Back to portfolio',
+          download: 'Download PDF',
+        };
   }
 
-  function delegateScroll(deltaX, deltaY) {
-    if (!isEmbedded) return;
-    window.parent.postMessage({
-      type: 'portfolio-cv:scroll',
-      deltaX,
-      deltaY,
-    }, '*');
+  function updateUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', language);
+    window.history.replaceState(null, '', url);
   }
 
-  window.addEventListener('wheel', (event) => {
-    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE
-      ? 16
-      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
-    delegateScroll(event.deltaX * unit, event.deltaY * unit);
-  }, { passive: true });
+  function initializeCvMotion() {
+    revealObserver?.disconnect();
+    const targets = [...document.querySelectorAll('.main-column > .cv-block, .side-column > .cv-block, .cv-footnote')];
+    targets.forEach((element) => { element.dataset.reveal = ''; });
 
-  let previousTouch = null;
-  window.addEventListener('touchstart', (event) => {
-    const touch = event.touches[0];
-    previousTouch = touch ? { x: touch.clientX, y: touch.clientY } : null;
-  }, { passive: true });
-  window.addEventListener('touchmove', (event) => {
-    const touch = event.touches[0];
-    if (!touch || !previousTouch) return;
-    if (event.cancelable) event.preventDefault();
-    delegateScroll(previousTouch.x - touch.clientX, previousTouch.y - touch.clientY);
-    previousTouch = { x: touch.clientX, y: touch.clientY };
-  }, { passive: false });
-  const endTouch = () => {
-    previousTouch = null;
-  };
-  window.addEventListener('touchend', endTouch, { passive: true });
-  window.addEventListener('touchcancel', endTouch, { passive: true });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((element) => element.classList.add('is-revealed'));
+      return;
+    }
+
+    document.documentElement.classList.add('motion-ready');
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        revealObserver?.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    targets.forEach((element) => revealObserver.observe(element));
+  }
 
   function updateDocument(nextLanguage = language) {
     language = nextLanguage === 'pt-BR' ? 'pt-BR' : 'en';
     const cv = content[language];
+    const toolbar = toolbarLabels();
+    const suffix = language === 'pt-BR' ? 'pt-BR' : 'en';
+    const pdfName = `alexsandro-pessoa-cv-${suffix}.pdf`;
+
     document.documentElement.lang = language;
     document.title = cv.documentTitle;
     document.body.innerHTML = `
+      <header class="cv-toolbar" aria-label="${escapeHtml(toolbar.aria)}">
+        <a class="toolbar-back" href="../?lang=${encodeURIComponent(language)}#cv">← ${escapeHtml(toolbar.back)}</a>
+        <div class="toolbar-languages" role="group" aria-label="Language / Idioma">
+          <button type="button" data-cv-language="pt-BR" aria-pressed="${String(language === 'pt-BR')}">PT</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" data-cv-language="en" aria-pressed="${String(language === 'en')}">EN</button>
+        </div>
+        <a class="toolbar-download" href="${escapeHtml(pdfName)}" download="${escapeHtml(pdfName)}">${escapeHtml(toolbar.download)} ↓</a>
+      </header>
       <main class="cv-page">
         <header class="cv-header">
           <div>
@@ -181,23 +193,24 @@
         </div>
       </main>
     `;
-    requestAnimationFrame(notifyHeight);
+
+    document.querySelectorAll('[data-cv-language]').forEach((button) => {
+      button.addEventListener('click', () => updateDocument(button.dataset.cvLanguage));
+    });
+    initializeCvMotion();
+    updateUrl();
   }
 
-  function render(nextLanguage = language, animate = true) {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (animate && !reduceMotion && document.startViewTransition) {
-      document.startViewTransition(() => updateDocument(nextLanguage));
-      return;
-    }
-    updateDocument(nextLanguage);
-  }
+  let toolbarFrameRequested = false;
+  const updateToolbar = () => {
+    toolbarFrameRequested = false;
+    document.querySelector('.cv-toolbar')?.classList.toggle('is-scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', () => {
+    if (toolbarFrameRequested) return;
+    toolbarFrameRequested = true;
+    window.requestAnimationFrame(updateToolbar);
+  }, { passive: true });
 
-  window.addEventListener('message', (event) => {
-    if (event.data?.type === 'portfolio-cv:language') render(event.data.language);
-  });
-
-  window.addEventListener('resize', notifyHeight);
-  new ResizeObserver(notifyHeight).observe(document.documentElement);
-  render(language, false);
+  updateDocument(language);
 })();

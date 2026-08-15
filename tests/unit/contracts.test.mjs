@@ -30,8 +30,8 @@ test('interface translations are complete and used keys exist in both locales', 
   const [app, html] = await Promise.all([read('app.js'), read('index.html')]);
   const strings = readObjectConstant(app, 'STRINGS', 'PROJECTS');
   assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings['pt-BR']).sort());
-  assert.match(strings.en.cvRendererNote, /publication pipeline/);
-  assert.match(strings['pt-BR'].cvRendererNote, /pipeline de publicação/);
+  assert.match(strings.en.cvIntro, /canonical CV/);
+  assert.match(strings['pt-BR'].cvIntro, /currículo canônico/);
 
   const usedKeys = [...html.matchAll(/data-i18n(?:-html|-aria)?="([^"]+)"/g)].map((match) => match[1]);
   assert.ok(usedKeys.length > 0);
@@ -39,6 +39,20 @@ test('interface translations are complete and used keys exist in both locales', 
     assert.equal(typeof strings.en[key], 'string', `Missing English translation: ${key}`);
     assert.equal(typeof strings['pt-BR'][key], 'string', `Missing Portuguese translation: ${key}`);
   }
+});
+
+test('public language state is URL-only and legacy storage is removed', async () => {
+  const [app, html, articleReader, cvRenderer] = await Promise.all([
+    read('app.js'),
+    read('index.html'),
+    read('articles/reader.js'),
+    read('cv/render.js'),
+  ]);
+  assert.match(app, /localStorage\.removeItem\('ap-portfolio-language'\)/);
+  assert.doesNotMatch(app, /localStorage\.(?:getItem|setItem)/);
+  assert.doesNotMatch(`${app}\n${articleReader}\n${cvRenderer}`, /startViewTransition|::view-transition/);
+  assert.match(html, /initialLanguage === 'en' \|\| initialLanguage === 'pt-BR'/);
+  assert.doesNotMatch(app, /nextLanguage === 'pt'/);
 });
 
 test('all six projects have aligned bilingual evidence contracts and HTTPS links', async () => {
@@ -135,11 +149,23 @@ test('local article reader contains four aligned bilingual studies with original
   const articles = sandbox.window.ARTICLE_CONTENT;
   assert.equal(Object.keys(articles).length, 4);
 
-  for (const article of Object.values(articles)) {
+  const numberedSources = ['10-token-economics', '08-speech-audience', '09-character-output', '07-multi-character'];
+  for (const [index, article] of Object.values(articles).entries()) {
     assert.match(article.source, /^https:\/\/github\.com\/al4xdev\/alex-tavern\//);
+    assert.match(article.source, new RegExp(numberedSources[index]));
+    assert.equal(article.sourceSha, '91d63ef');
     assert.deepEqual(deepShape(article.en), deepShape(article['pt-BR']));
     assert.equal(article.en.sections.length, 4);
     assert.equal(article['pt-BR'].sections.length, 4);
+    assert.ok(article.en.evidence.length >= 4);
+    assert.equal(article.en.evidence.length, article['pt-BR'].evidence.length);
+    for (const locale of ['en', 'pt-BR']) {
+      assert.equal(article[locale].author, 'Alexsandro Pessoa');
+      assert.match(article[locale].updated, /^2026-07-/);
+      assert.ok(article[locale].method.length > 40);
+      assert.ok(article[locale].status.length > 20);
+      assert.deepEqual(Object.keys(article[locale].evidence[0]).sort(), ['label', 'note', 'value']);
+    }
   }
 
   const html = await read('index.html');
@@ -158,7 +184,7 @@ test('HTML IDs and local resource references are valid', async () => {
 
     const resources = [...html.matchAll(/(?:src|href)="([^"#?]+)(?:\?[^"#]*)?"/g)]
       .map((match) => match[1])
-      .filter((path) => !/^(?:https?:|mailto:|\/)/.test(path));
+      .filter((path) => !/^(?:data:|https?:|mailto:|\/)/.test(path));
     for (const resource of resources) {
       if (resource === 'cv/alexsandro-pessoa-cv-en.pdf') continue;
       await access(resolve(root, dirname(file), resource));
@@ -166,17 +192,20 @@ test('HTML IDs and local resource references are valid', async () => {
   }
 });
 
-test('CV remains the final main section and iframe authority stays narrow', async () => {
-  const [html, embed] = await Promise.all([read('index.html'), read('cv/embed.js')]);
+test('CV remains the final main section and shares content without an iframe protocol', async () => {
+  const [html, app, renderer] = await Promise.all([
+    read('index.html'),
+    read('app.js'),
+    read('cv/render.js'),
+  ]);
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   assert.ok(main.lastIndexOf('class="cv-section"') > main.lastIndexOf('class="notes-section"'));
-  assert.match(embed, /sandbox = 'allow-scripts'/);
-  assert.doesNotMatch(embed, /allow-same-origin/);
-  assert.doesNotMatch(embed, /allow-modals/);
-  assert.match(embed, /portfolio-cv:language/);
-  assert.match(embed, /portfolio-cv:height/);
-  assert.match(embed, /portfolio-cv:scroll/);
-  assert.doesNotMatch(embed, /portfolio-cv:print/);
+  assert.match(html, /src="cv\/content\.js"/);
+  assert.match(html, /data-cv-summary/);
+  assert.doesNotMatch(html, /<iframe|<portfolio-cv|cv\/embed\.js/);
+  assert.doesNotMatch(`${app}\n${renderer}`, /postMessage|portfolio-cv:|cv-embedded/);
+  assert.match(app, /window\.CV_CONTENT/);
+  assert.match(app, /selectedEvidence/);
 });
 
 test('responsive, reduced-motion, and fixed A4 contracts remain explicit', async () => {
@@ -188,17 +217,23 @@ test('responsive, reduced-motion, and fixed A4 contracts remain explicit', async
   assert.match(portfolioCss, /@media \(max-width: 800px\)/);
   assert.match(portfolioCss, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(portfolioCss, /@media \(min-width: 801px\) and \(prefers-reduced-motion: no-preference\)/);
-  assert.match(portfolioCss, /scroll-snap-type:\s*y proximity/);
   assert.match(portfolioCss, /\.mobile-system-route\s*{[^}]*scroll-snap-type:\s*inline mandatory/s);
-  assert.match(portfolioCss, /\.paper-document\.paper-open/);
+  assert.match(portfolioCss, /--header-offset:/);
+  assert.match(portfolioCss, /scroll-margin-top:\s*calc\(var\(--header-offset\)/);
+  assert.match(portfolioCss, /\.publication-list\s*{[^}]*grid-template-columns:\s*repeat\(2,/s);
+  assert.doesNotMatch(portfolioCss, /overflow-wrap:\s*anywhere|clip-path|backdrop-filter|filter:\s*blur/);
   assert.match(cvCss, /@page\s*{[^}]*size:\s*A4/s);
   assert.match(cvCss, /@media print/);
+  assert.match(cvCss, /\.cv-toolbar\s*{[^}]*position:\s*sticky/s);
+  assert.match(cvCss, /@media print[\s\S]*\.cv-toolbar\s*{[^}]*display:\s*none/s);
+  assert.match(cvCss, /@media \(max-width: 600px\)[\s\S]*\.system-list li\s*{[^}]*grid-template-columns:\s*1fr/s);
   assert.match(cvCss, /\.screen-public-links\s*{[^}]*display:\s*none/s);
   assert.match(cvCss, /\.print-public-link\s*{[^}]*display:\s*flex\s*!important/s);
   assert.match(cvCss, /\.edu-list li,[\s\S]*break-inside:\s*avoid/);
   assert.match(cvCss, /\.research-record,[\s\S]*break-inside:\s*avoid/);
   assert.match(cvCss, /\.cv-education-block,[\s\S]*break-inside:\s*avoid/);
-  assert.match(cvCss, /\.cv-mentors \.cv-mentor-note\s*{[^}]*font-size:\s*6pt[^}]*font-style:\s*normal/s);
+  assert.match(cvCss, /\.cv-footnote\s*{[\s\S]*break-inside:\s*avoid/);
+  assert.match(cvCss, /@media print[\s\S]*\.cv-mentors \.cv-mentor-note\s*{[^}]*font-size:\s*6pt[^}]*font-style:\s*normal/s);
   assert.match(exporter, /preferCSSPageSize:\s*true/);
   assert.match(exporter, /tagged:\s*true/);
   assert.match(exporter, /outline:\s*true/);
