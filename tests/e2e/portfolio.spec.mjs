@@ -4,44 +4,109 @@ import { PDFDocument } from 'pdf-lib';
 import { readFile } from 'node:fs/promises';
 
 const siteMetadata = JSON.parse(await readFile(new URL('../../site-meta.json', import.meta.url), 'utf8'));
-
 const projects = ['PromptNest', 'Alex Tavern', 'Tavern Plugins', 'Crime Alley CV', 'SceneQueue', 'ReImagineX'];
+const sourcePaths = {
+  'token-economics': '10-token-economics-agentic-architecture-2026-07-16.md',
+  'speech-audience': '08-speech-audience-model-2026-07-15.md',
+  'secret-guard': '09-character-output-guard-2026-07-15.md',
+  'memory-retention': '07-multi-character-memory-retention-2026-07-14.md',
+};
 
-test('language entrance is exactly one viewport and enters the site', async ({ page }) => {
+function visibleSmallTargets(page) {
+  return page.locator('a, button').evaluateAll((elements) => elements
+    .filter((element) => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return style.display !== 'none'
+        && style.visibility !== 'hidden'
+        && rect.width > 0
+        && rect.height > 0;
+    })
+    .filter((element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width < 44 || rect.height < 44;
+    })
+    .map((element) => ({
+      text: element.textContent.trim(),
+      width: element.getBoundingClientRect().width,
+      height: element.getBoundingClientRect().height,
+    })));
+}
+
+function horizontalOverflow(page) {
+  return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+}
+
+test('URL is the only language contract and the legacy preference is removed', async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => localStorage.setItem('ap-portfolio-language', 'pt-BR'));
   await page.reload();
   await expect(page.locator('#language-gate')).toBeVisible();
+  await expect(page.locator('.site-shell')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('ap-portfolio-language'))).toBeNull();
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(720);
 
   await page.locator('[data-choose-language="en"]').click();
+  await expect(page).toHaveURL(/\?lang=en$/);
   await expect(page.locator('.site-shell')).toBeVisible();
   await expect(page.locator('#language-gate')).toBeHidden();
 });
 
-test('constellation selection and language switching preserve state', async ({ page }) => {
-  await page.goto('/?lang=en');
-  await expect(page.locator('.inspection-command')).toContainText('CHOOSE A SYSTEM');
-  await expect(page.locator('#systems-instruction')).toHaveText('Tap or click any system below to open its case: the problem, the design decision, and the evidence.');
+test('valid URL enters directly and language changes preserve the hash', async ({ page }) => {
+  await page.goto('/?lang=en#notes');
+  await expect(page.locator('.site-shell')).toBeVisible();
+  await page.locator('[data-set-language="pt-BR"]').click();
+  await expect(page).toHaveURL(/\?lang=pt-BR#notes$/);
+  await expect(page.locator('#notes-title')).toHaveText('Pesquisa faz parte da construção.');
+  await expect(page.locator('[data-article-id="token-economics"]')).toHaveAttribute(
+    'href',
+    'articles/?article=token-economics&lang=pt-BR',
+  );
+  await expect(page.locator('[data-cv-link]').first()).toHaveAttribute('href', 'cv/index.html?lang=pt-BR');
+
+  await page.locator('[data-open-language]').click();
+  await expect(page).toHaveURL(/\/#notes$/);
+  await expect(page.locator('#language-gate')).toBeVisible();
+  await expect(page.locator('.site-shell')).toBeHidden();
+});
+
+test('constellation cases are actionable by mouse and keyboard', async ({ page }) => {
+  await page.goto('/?lang=en#systems');
+  await expect(page.locator('.selection-instruction')).toContainText('SELECT A SYSTEM');
+  await expect(page.locator('#systems-instruction')).toContainText('Select a system');
   await expect(page.locator('[data-project]')).toHaveCount(6);
   for (const node of await page.locator('[data-project]').all()) {
     await expect(node).toHaveAttribute('aria-controls', 'inspection-panel');
   }
-  await expect(page.locator('[data-project="alex-tavern"] .node-action-active')).toBeVisible();
-  await expect(page.locator('[data-project="promptnest"] .node-action-idle')).toBeVisible();
+
   for (const name of projects) {
-    await page.getByRole('button', { name }).click();
+    await page.getByRole('button', { name: new RegExp(name) }).click();
     await expect(page.locator('#project-name')).toHaveText(name);
+    await expect(page.locator('.project-links a').first()).toBeVisible();
   }
 
-  await page.locator('[data-project="crime-alley"]').click();
-  await page.locator('[data-set-language="pt-BR"]').click();
-  await expect(page.locator('[data-project="crime-alley"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#project-name')).toHaveText('Crime Alley CV');
-  await expect(page.locator('#project-problem')).toContainText('Agentes');
+  const crimeAlley = page.locator('[data-project="crime-alley"]');
+  await crimeAlley.focus();
+  await crimeAlley.press('ArrowRight');
+  await expect(page.locator('[data-project="tavern-plugins"]')).toBeFocused();
+  await expect(page.locator('#project-name')).toHaveText('Tavern Plugins');
 });
 
-test('identity, mentor records, and live quality proof close the portfolio', async ({ page }) => {
+test('constellation selection exposes actions immediately on touch', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 393, height: 852 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await context.newPage();
+  await page.goto('/?lang=en#systems');
+  await page.locator('[data-project="scenequeue"]').tap();
+  await expect(page.locator('#project-name')).toHaveText('SceneQueue');
+  await expect(page.locator('.project-links')).toBeInViewport();
+  await context.close();
+});
+
+test('identity, contextual mentors, and live quality proof close the portfolio', async ({ page }) => {
   await page.route('https://api.github.com/repos/al4xdev/al4xdev.github.io/actions/runs?*', async (route) => {
     await route.fulfill({
       contentType: 'application/json',
@@ -56,21 +121,13 @@ test('identity, mentor records, and live quality proof close the portfolio', asy
   });
   await page.goto('/?lang=en');
   await expect(page.locator('.identity-name')).toHaveText('Alexsandro Pessoa');
+  await expect(page.locator('.mentor-index-link')).toHaveCount(0);
   await expect(page.locator('.mentor-record')).toHaveCount(2);
   await expect(page.locator('.mentor-record').first()).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\//);
-  const mentorNotes = await page.locator('.mentor-copy small').evaluateAll((notes) => notes.map((note) => {
-    const style = getComputedStyle(note);
-    return {
-      clamp: style.webkitLineClamp,
-      height: note.getBoundingClientRect().height,
-      lineHeight: Number.parseFloat(style.lineHeight),
-    };
-  }));
-  mentorNotes.forEach(({ clamp, height, lineHeight }) => {
-    expect(clamp).toBe('2');
-    expect(height).toBeGreaterThan(lineHeight * 1.5);
-    expect(height).toBeLessThanOrEqual(lineHeight * 2 + 1);
-  });
+  const mentorHeights = await page.locator('.mentor-record').evaluateAll((records) => (
+    records.map((record) => record.getBoundingClientRect().height)
+  ));
+  mentorHeights.forEach((height) => expect(height).toBeLessThan(140));
   await page.locator('[data-quality-proof]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-test-count]')).toHaveText(String(siteMetadata.totalTests));
   await expect(page.locator('[data-latest-deploy]')).toHaveAttribute(
@@ -79,111 +136,191 @@ test('identity, mentor records, and live quality proof close the portfolio', asy
   );
 });
 
-test('field-note cards open the local bilingual reader and keep GitHub as provenance', async ({ page }) => {
+test('all field notes expose numbered provenance and structured evidence', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?lang=pt-BR');
-  const cards = page.locator('[data-article-id]');
-  await expect(cards).toHaveCount(4);
-  for (const card of await cards.all()) {
-    await expect(card).toHaveAttribute('href', /^articles\/\?article=.+&lang=pt-BR$/);
+  for (const [articleId, path] of Object.entries(sourcePaths)) {
+    await page.goto(`/articles/?article=${articleId}&lang=pt-BR`);
+    await expect(page.locator('.article-top-actions a')).toHaveCount(2);
+    await expect(page.getByRole('link', { name: /fonte original/i }).first()).toHaveAttribute(
+      'href',
+      new RegExp(`${path.replaceAll('.', '\\.')}$$`),
+    );
+    await expect(page.locator('.edition-label code')).toHaveText('91d63ef');
+    await expect(page.locator('.article-metadata')).toContainText('Alexsandro Pessoa');
+    await expect(page.locator('.evidence-grid article')).toHaveCount(articleId === 'token-economics' ? 5 : 4);
+    expect(await horizontalOverflow(page)).toBe(0);
   }
-
-  await cards.first().click();
-  await expect(page).toHaveURL(/\/articles\/\?article=token-economics&lang=pt-BR$/);
-  await expect(page.locator('h1')).toContainText('Economia de tokens');
-  await expect(page.getByRole('link', { name: /fonte original/i })).toHaveAttribute(
-    'href',
-    /^https:\/\/github\.com\/al4xdev\/alex-tavern\//,
-  );
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
   expect(results.violations).toEqual([]);
+
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1440 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const articleId of Object.keys(sourcePaths)) {
+      await page.goto(`/articles/?article=${articleId}&lang=pt-BR`);
+      const paintedOverflows = await page.locator('.evidence-grid article').evaluateAll((cards) => (
+        cards.flatMap((card) => {
+          const value = card.querySelector('strong');
+          const range = new Range();
+          range.selectNodeContents(value);
+          const style = getComputedStyle(card);
+          const safeRight = card.getBoundingClientRect().right - Number.parseFloat(style.paddingRight) - 8;
+          const overflow = Math.max(0, ...[...range.getClientRects()].map((line) => line.right - safeRight));
+          return overflow > 0.5 ? [{ value: value.textContent.trim(), overflow, articleId, viewport }] : [];
+        })
+      ));
+      expect(paintedOverflows).toEqual([]);
+    }
+  }
+});
+
+test('anchor headings land fully below the shared sticky header', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/?lang=en');
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
+  for (const [section, heading] of [
+    ['systems', 'systems-title'],
+    ['principles', 'principles-title'],
+    ['notes', 'notes-title'],
+    ['cv', 'cv-title'],
+  ]) {
+    const navigationLink = page.locator(`.site-nav a[href="#${section}"]`);
+    await navigationLink.click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+    await expect(navigationLink).toHaveAttribute('aria-current', 'location');
+    await expect.poll(() => page.locator(`#${heading}`).evaluate((element) => {
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      const bounds = element.getBoundingClientRect();
+      return bounds.top >= header.bottom - 1 && bounds.bottom <= innerHeight;
+    })).toBe(true);
+  }
 });
 
 for (const viewport of [
-  { width: 360, height: 800 },
-  { width: 390, height: 844 },
-  { width: 430, height: 932 },
-  { width: 844, height: 390 },
+  { width: 393, height: 852 },
+  { width: 1920, height: 1080 },
 ]) {
-  test(`mobile geometry and paper journey pass at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+  test(`hero thesis, role, CTA, and contact fit the first fold at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/?lang=en');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
-    if (viewport.width <= 800) {
-      await expect(page.locator('.mobile-map-hint')).toHaveText('Swipe to navigate');
+    for (const selector of ['#hero-title', '.hero-role', '.hero-actions .primary-action', '.hero-actions a[href*="linkedin"]']) {
+      const bounds = await page.locator(selector).boundingBox();
+      expect(bounds).toBeTruthy();
+      expect(bounds.y).toBeGreaterThanOrEqual(0);
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
     }
-
-    const smallTargets = await page.locator('a, button').evaluateAll((elements) => elements
-      .filter((element) => {
-        const style = getComputedStyle(element);
-        const rect = element.getBoundingClientRect();
-        return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
-      })
-      .filter((element) => {
-        const rect = element.getBoundingClientRect();
-        return rect.width < 44 || rect.height < 44;
-      })
-      .map((element) => element.textContent.trim()));
-    expect(smallTargets).toEqual([]);
-
-    for (const publication of await page.locator('.publication').all()) {
-      await publication.scrollIntoViewIfNeeded();
-    }
-    await page.locator('#cv-document').scrollIntoViewIfNeeded();
-    await expect(page.locator('#cv-document')).toHaveClass(/paper-open/);
-    await expect(page.locator('.paper-document.paper-open')).toHaveCount(5);
-    if (viewport.width <= 430) {
-      await expect(page.locator('.cv-controls')).toHaveCSS('position', 'fixed');
-      await expect(page.locator('.cv-controls')).toHaveClass(/is-active/);
-      await expect(page.locator('[data-cv-toggle]')).toBeInViewport();
-      await expect(page.locator('[data-cv-controls]')).toHaveAttribute('data-expanded', 'false');
-      await expect(page.locator('[data-download-cv]')).toBeHidden();
-      await page.locator('[data-cv-toggle]').click();
-      await expect(page.locator('[data-download-cv]')).toBeVisible();
-      await expect(page.locator('.cv-control-note')).toBeVisible();
-      await expect(page.locator('.cv-control-note')).toContainText('publication pipeline');
-    }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
   });
 }
 
-test('mobile CV dock collapses while reading and disappears outside the CV', async ({ page }) => {
+test('hero words and CV name words never fragment inside a word', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?lang=en');
-  await expect(page.locator('.cv-controls')).not.toHaveClass(/is-active/);
-  await page.locator('#cv-document').scrollIntoViewIfNeeded();
-  await expect(page.locator('#cv-document')).toHaveClass(/cv-ready/);
-  await expect(page.locator('.cv-controls')).toHaveClass(/is-active/);
-  await expect(page.locator('[data-cv-controls]')).toHaveAttribute('data-expanded', 'false');
-  await page.locator('[data-cv-toggle]').click();
-  await expect(page.locator('[data-cv-controls]')).toHaveAttribute('data-expanded', 'true');
-  await page.mouse.wheel(0, 240);
-  await expect(page.locator('[data-cv-controls]')).toHaveAttribute('data-expanded', 'false');
-  await expect(page.locator('.cv-controls')).toHaveClass(/is-active/);
-  await page.locator('[data-cv-end]').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(250);
-  await expect(page.locator('[data-cv-controls]')).toHaveAttribute('data-expanded', 'false');
-  await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
+  await page.goto('/?lang=pt-BR');
+  const judgmentRects = await page.locator('#hero-title').evaluate((element) => {
+    const text = element.firstChild.textContent;
+    const start = text.toLocaleLowerCase('pt-BR').indexOf('julgamento');
+    const range = new Range();
+    range.setStart(element.firstChild, start);
+    range.setEnd(element.firstChild, start + 'julgamento'.length);
+    return range.getClientRects().length;
   });
-  await expect(page.locator('.cv-controls')).not.toHaveClass(/is-active/);
+  expect(judgmentRects).toBe(1);
+
+  await page.goto('/cv/index.html?lang=pt-BR');
+  const nameWords = await page.locator('.cv-header h1').evaluate((element) => {
+    const node = element.firstChild;
+    return node.textContent.split(' ').map((word) => {
+      const start = node.textContent.indexOf(word);
+      const range = new Range();
+      range.setStart(node, start);
+      range.setEnd(node, start + word.length);
+      return range.getClientRects().length;
+    });
+  });
+  expect(nameWords).toEqual([1, 1]);
 });
 
-test('mobile CV paper starts opening before its dark renderer fills the viewport', async ({ page }) => {
+test('all visible controls meet the 44 by 44 target on home, article, and CV', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?lang=en');
-  await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = 'auto';
-    const paper = document.querySelector('#cv-document');
-    const paperTop = paper.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo(0, paperTop - window.innerHeight - 80);
+  for (const url of [
+    '/?lang=en',
+    '/articles/?article=token-economics&lang=en',
+    '/cv/index.html?lang=en',
+  ]) {
+    await page.goto(url);
+    expect(await visibleSmallTargets(page)).toEqual([]);
+  }
+});
+
+test('field notes form a stable 2 by 2 grid on desktop and one column on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/?lang=en#notes');
+  await expect(page.locator('.publication')).toHaveCount(4);
+  await expect(page.locator('.publication-list')).toHaveCSS('grid-template-columns', /.+ .+/);
+  await expect(page.locator('.publication-list')).toHaveClass(/is-revealed/);
+  await expect.poll(() => page.locator('.publication').evaluateAll((cards) => cards.every((card) => {
+    const style = getComputedStyle(card);
+    return style.opacity === '1' && style.transform === 'none';
+  }))).toBe(true);
+  const desktopPositions = await page.locator('.publication').evaluateAll((cards) => cards.map((card) => {
+    const rect = card.getBoundingClientRect();
+    const style = getComputedStyle(card);
+    return { x: rect.x, y: rect.y, opacity: style.opacity, transform: style.transform };
+  }));
+  expect(new Set(desktopPositions.map(({ x }) => Math.round(x))).size).toBe(2);
+  expect(new Set(desktopPositions.map(({ y }) => Math.round(y))).size).toBe(2);
+  desktopPositions.forEach(({ opacity, transform }) => {
+    expect(opacity).toBe('1');
+    expect(transform).toBe('none');
   });
-  await expect(page.locator('#cv-document')).toHaveClass(/paper-open/);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileX = await page.locator('.publication').evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().x)));
+  expect(new Set(mobileX).size).toBe(1);
+});
+
+test('home CV summary is populated directly from canonical CV content', async ({ page }) => {
+  await page.goto('/?lang=en#cv');
+  await expect(page.locator('iframe, portfolio-cv')).toHaveCount(0);
+  await expect(page.locator('[data-cv-role]')).toContainText('Senior AI Platform Engineer');
+  await expect(page.locator('[data-cv-profile]')).toContainText('deployable, observable, reusable systems');
+  await expect(page.locator('[data-cv-evidence] li')).toHaveCount(3);
+  await expect(page.locator('[data-cv-current-role]')).toContainText('Accenture');
+  await expect(page.locator('[data-cv-link]').first()).toHaveAttribute('href', 'cv/index.html?lang=en');
+  await expect(page.locator('[data-download-cv]')).toHaveAttribute('href', 'cv/alexsandro-pessoa-cv-en.pdf');
+
+  await page.locator('[data-set-language="pt-BR"]').click();
+  await expect(page.locator('[data-cv-profile]')).toContainText('implantáveis, observáveis e reutilizáveis');
+  await expect(page.locator('[data-download-cv]')).toHaveAttribute('href', 'cv/alexsandro-pessoa-cv-pt-BR.pdf');
+});
+
+test('standalone CV is single-column and overflow-free on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/cv/index.html?lang=en');
+  expect(await horizontalOverflow(page)).toBe(0);
+  await expect(page.locator('.cv-toolbar')).toBeVisible();
+  await expect(page.locator('.toolbar-back')).toHaveAttribute('href', '../?lang=en#cv');
+  const nameBounds = await page.locator('.cv-header h1').boundingBox();
+  expect(nameBounds.x).toBeGreaterThanOrEqual(0);
+  expect(nameBounds.x + nameBounds.width).toBeLessThanOrEqual(390);
+  const projectColumns = await page.locator('.system-list li').evaluateAll((items) => (
+    items.map((item) => getComputedStyle(item).gridTemplateColumns)
+  ));
+  projectColumns.forEach((columns) => expect(columns.trim().split(/\s+/)).toHaveLength(1));
+});
+
+test('standalone CV toolbar changes locale and canonical download', async ({ page }) => {
+  await page.goto('/cv/index.html?lang=en');
+  await expect(page.locator('.toolbar-download')).toHaveAttribute('href', 'alexsandro-pessoa-cv-en.pdf');
+  await page.locator('[data-cv-language="pt-BR"]').click();
+  await expect(page).toHaveURL(/\?lang=pt-BR$/);
+  await expect(page.locator('.cv-block').first()).toContainText('Perfil');
+  await expect(page.locator('.toolbar-back')).toHaveAttribute('href', '../?lang=pt-BR#cv');
+  await expect(page.locator('.toolbar-download')).toHaveAttribute('href', 'alexsandro-pessoa-cv-pt-BR.pdf');
 });
 
 test('CV timeline markers share one vertical axis', async ({ page }) => {
@@ -191,87 +328,32 @@ test('CV timeline markers share one vertical axis', async ({ page }) => {
   await page.goto('/cv/index.html?lang=en');
   const offsets = await page.locator('.cv-timeline').evaluate((timeline) => {
     const markerCenter = (element, pseudo) => {
-      const elementBounds = element.getBoundingClientRect();
+      const bounds = element.getBoundingClientRect();
       const style = getComputedStyle(element, pseudo);
       const transform = new DOMMatrixReadOnly(style.transform);
-      return elementBounds.left
+      return bounds.left
         + Number.parseFloat(style.left)
         + Number.parseFloat(style.width) / 2
         + Number.parseFloat(style.borderLeftWidth)
         + transform.e;
     };
-    const markers = timeline.querySelectorAll(
-      '.cv-role, .cv-timeline-end:not(.cv-timeline-company-break)',
-    );
-    return [...markers].map((item) => {
-      const bounds = item.getBoundingClientRect();
-      const lineCenter = bounds.left + Number.parseFloat(getComputedStyle(item).borderLeftWidth) / 2;
-      return Math.abs(markerCenter(item, '::before') - lineCenter);
-    });
+    return [...timeline.querySelectorAll('.cv-role, .cv-timeline-end:not(.cv-timeline-company-break)')]
+      .map((item) => {
+        const bounds = item.getBoundingClientRect();
+        const lineCenter = bounds.left + Number.parseFloat(getComputedStyle(item).borderLeftWidth) / 2;
+        return Math.abs(markerCenter(item, '::before') - lineCenter);
+      });
   });
   expect(Math.max(...offsets)).toBeLessThan(0.1);
-});
-
-test('CV language bridge and official download follow the active locale', async ({ page }) => {
-  await page.goto('/?lang=en');
-  await page.locator('#cv').scrollIntoViewIfNeeded();
-  const frame = page.frameLocator('portfolio-cv iframe');
-  await expect(frame.locator('.cv-page')).toBeVisible();
-  const download = page.locator('[data-download-cv]');
-  await expect(download).toHaveAttribute('href', 'cv/alexsandro-pessoa-cv-en.pdf');
-  await expect(download).toHaveAttribute('download', 'alexsandro-pessoa-cv-en.pdf');
-  await expect(download).toHaveText(/Download official CV/);
-  await page.locator('[data-set-language="pt-BR"]').click();
-  await expect(frame.locator('.cv-block').first()).toContainText('Perfil');
-  await expect(download).toHaveAttribute('href', 'cv/alexsandro-pessoa-cv-pt-BR.pdf');
-  await expect(download).toHaveAttribute('download', 'alexsandro-pessoa-cv-pt-BR.pdf');
-  await expect(download).toHaveText(/Baixar currículo oficial/);
-
-  const child = page.frames().find((candidate) => candidate.url().includes('/cv/index.html'));
-  expect(child).toBeTruthy();
-  await page.evaluate(() => {
-    document.documentElement.style.scrollBehavior = 'auto';
-    window.scrollTo(0, Math.max(0, window.scrollY - 400));
-  });
-  const scrollBefore = await page.evaluate(() => window.scrollY);
-  await child.evaluate(() => {
-    window.dispatchEvent(new WheelEvent('wheel', { deltaY: 180 }));
-  });
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollBefore);
-  await expect(frame.locator('html')).toHaveClass(/cv-embedded/);
-  const touchScrollBefore = await page.evaluate(() => window.scrollY);
-  const touchMovePrevented = await child.evaluate(() => {
-    const dispatchTouch = (type, y, cancelable = true) => {
-      const event = new Event(type, { bubbles: true, cancelable });
-      Object.defineProperty(event, 'touches', {
-        value: type === 'touchend' ? [] : [{ clientX: 120, clientY: y }],
-      });
-      return window.dispatchEvent(event);
-    };
-    dispatchTouch('touchstart', 520, false);
-    const moveResult = dispatchTouch('touchmove', 320);
-    dispatchTouch('touchend', 320, false);
-    return !moveResult;
-  });
-  expect(touchMovePrevented).toBe(true);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(touchScrollBefore);
-  expect(await child.evaluate(() => document.body.innerHTML.includes('portfolio-cv:print'))).toBe(false);
-  await expect(page.locator('portfolio-cv iframe')).toHaveAttribute('sandbox', 'allow-scripts');
 });
 
 for (const language of ['en', 'pt-BR']) {
   test(`standalone ${language} CV exports as up to two A4 pages`, async ({ page }) => {
     await page.goto(`/cv/index.html?lang=${language}`);
+    await expect(page.locator('.cv-toolbar')).toBeVisible();
     await expect(page.locator('.screen-public-links')).toBeVisible();
     await expect(page.locator('.print-public-link')).toBeHidden();
     await expect(page.locator('.language-record')).toHaveCount(2);
-    await expect(page.locator('.language-primary > span')).toHaveText([
-      language === 'en' ? 'Native' : 'Nativo',
-      'C2',
-    ]);
-    await expect(page.locator('.language-credential')).toContainText('goFLUENT ECEFR SET');
-    await expect(page.locator('.cv-timeline-company-break')).toBeEmpty();
-    await expect(page.locator('.cv-timeline-company-break')).toHaveAttribute('aria-hidden', 'true');
     await expect(page.locator('.cv-role-tag')).toHaveText(['Accenture', 'Accenture']);
     await expect(page.locator('.research-record')).toHaveCount(2);
     await expect(page.locator('.research-record').first()).toContainText('7/13');
@@ -285,32 +367,57 @@ for (const language of ['en', 'pt-BR']) {
       .analyze();
     expect(accessibility.violations).toEqual([]);
     await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.cv-toolbar')).toBeHidden();
     await expect(page.locator('.cv-mentors')).toBeVisible();
     await expect(page.locator('.cv-mentor-screen').first()).toBeHidden();
     await expect(page.locator('.cv-mentor-print').first()).toBeVisible();
-    await expect(page.locator('.cv-mentor-print').first()).toHaveAttribute(
-      'href',
-      /^https:\/\/www\.linkedin\.com\//,
-    );
     await expect(page.locator('.screen-public-links')).toBeHidden();
     await expect(page.locator('.print-public-link')).toBeVisible();
-    await expect(page.locator('.print-public-link')).toHaveAttribute('href', 'https://al4xdev.github.io/');
     const bytes = await page.pdf({ format: 'A4', printBackground: true });
     const document = await PDFDocument.load(bytes);
-    const pageCount = document.getPageCount();
-    expect(pageCount).toBeGreaterThanOrEqual(1);
-    expect(pageCount).toBeLessThanOrEqual(2);
+    expect(document.getPageCount()).toBeGreaterThanOrEqual(1);
+    expect(document.getPageCount()).toBeLessThanOrEqual(2);
     const { width, height } = document.getPage(0).getSize();
     expect(Math.abs(width - 595.28)).toBeLessThan(2);
     expect(Math.abs(height - 841.89)).toBeLessThan(2);
   });
 }
 
-test('reduced motion opens documents immediately', async ({ browser }) => {
+test('mobile, 1080p, and 2K layouts have no horizontal overflow', async ({ page }) => {
+  for (const viewport of [
+    { width: 393, height: 852 },
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1440 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/?lang=en');
+    expect(await horizontalOverflow(page)).toBe(0);
+    const heroWidth = await page.locator('.hero').evaluate((element) => element.getBoundingClientRect().width);
+    expect(heroWidth).toBeLessThanOrEqual(1472);
+  }
+});
+
+test('reduced motion renders all editorial content immediately', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.goto('/?lang=en');
-  await expect(page.locator('.paper-document.paper-open')).toHaveCount(5);
+  for (const url of [
+    '/?lang=en#notes',
+    '/articles/?article=token-economics&lang=en',
+    '/cv/index.html?lang=en',
+  ]) {
+    await page.goto(url);
+    const states = await page.locator('[data-reveal]').evaluateAll((elements) => elements.map((element) => ({
+      opacity: getComputedStyle(element).opacity,
+      visibility: getComputedStyle(element).visibility,
+      transform: getComputedStyle(element).transform,
+    })));
+    expect(states.length).toBeGreaterThan(0);
+    states.forEach((state) => expect(state).toEqual({
+      opacity: '1',
+      visibility: 'visible',
+      transform: 'none',
+    }));
+  }
   expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await context.close();
 });
@@ -322,11 +429,11 @@ test('no-JavaScript fallback remains readable', async ({ browser }) => {
   await expect(page.locator('.noscript-content')).toBeVisible();
   await expect(page.locator('.language-gate')).toBeHidden();
   await expect(page.locator('#cv')).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  expect(await horizontalOverflow(page)).toBe(0);
   await context.close();
 });
 
-test('primary English and Portuguese states have no WCAG A/AA violations', async ({ page }) => {
+test('primary English and Portuguese home states have no WCAG A or AA violations', async ({ page }) => {
   for (const language of ['en', 'pt-BR']) {
     await page.goto(`/?lang=${language}`);
     const results = await new AxeBuilder({ page })

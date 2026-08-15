@@ -6,8 +6,10 @@
   <meta name="description" content="Alexsandro Pessoa builds agentic systems, visual AI tools, and deterministic infrastructure for ambitious ideas.">
   <meta name="theme-color" content="#f3f5f2">
   <title>Alexsandro Pessoa — Systems portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317201e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='24' fill='%23f3f5f2'%3EAP%3C/text%3E%3C/svg%3E">
   <script>
-    if (new URLSearchParams(window.location.search).has('lang')) {
+    const initialLanguage = new URLSearchParams(window.location.search).get('lang');
+    if (initialLanguage === 'en' || initialLanguage === 'pt-BR') {
       document.documentElement.dataset.preview = 'site';
     }
   </script>
@@ -21,20 +23,16 @@
 
       .site-shell {
         display: block !important;
-        height: auto !important;
-        min-height: 0 !important;
-        overflow: visible !important;
         visibility: visible !important;
         opacity: 1 !important;
       }
 
       body {
-        height: auto !important;
         overflow: auto !important;
       }
     </style>
   </noscript>
-  <script src="cv/embed.js" defer></script>
+  <script src="cv/content.js" defer></script>
   <script src="mentors/content.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -55,12 +53,12 @@
       <button class="language-choice" type="button" data-choose-language="pt-BR">
         <span class="choice-index">01</span>
         <span class="choice-name">Português</span>
-        <span class="choice-note">Entrar na experiência</span>
+        <span class="choice-note">Entrar no portfólio</span>
       </button>
       <button class="language-choice" type="button" data-choose-language="en">
         <span class="choice-index">02</span>
         <span class="choice-name">English</span>
-        <span class="choice-note">Enter the experience</span>
+        <span class="choice-note">Enter the portfolio</span>
       </button>
     </div>
     <p class="gate-footnote">Language can be changed at any time / O idioma pode ser alterado a qualquer momento</p>
@@ -68,22 +66,17 @@
 
   <div class="site-shell" id="site-shell" aria-hidden="true">
     <header class="site-header">
-      <div class="identity-cluster">
-        <a class="identity-mark" href="#top" aria-label="Alexsandro Pessoa, home">
-          <span class="identity-initials">AP</span>
-          <span class="identity-name">Alexsandro Pessoa</span>
-          <span class="identity-slash">/</span>
-          <span class="identity-mode">SYSTEMS</span>
-        </a>
-        <a class="mentor-index-link" href="#mentors">
-          <span data-i18n="mentoredBy">Mentored by</span>
-          <strong>02</strong>
-        </a>
-      </div>
-      <nav class="site-nav" aria-label="Primary navigation">
+      <a class="identity-mark" href="#top" aria-label="Alexsandro Pessoa, home">
+        <span class="identity-initials">AP</span>
+        <span class="identity-name">Alexsandro Pessoa</span>
+        <span class="identity-slash">/</span>
+        <span class="identity-mode">SYSTEMS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria="primaryNav">
         <a href="#systems" data-i18n="navSystems">Systems</a>
         <a href="#principles" data-i18n="navPrinciples">Principles</a>
         <a href="#notes" data-i18n="navNotes">Field notes</a>
+        <a href="#cv" data-i18n="navCv">CV</a>
       </nav>
       <div class="header-actions">
         <div class="language-switch" role="group" aria-label="Language">
@@ -102,36 +95,21 @@
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="heroEyebrow">AGENTIC SYSTEMS / VISUAL AI / CONTROL PLANES</p>
           <h1 id="hero-title" data-i18n-html="heroTitle">I build systems where AI judgment meets <em>deterministic control.</em></h1>
+          <p class="hero-role" data-i18n="heroRole">Senior AI Platform Engineer</p>
           <p class="hero-lead" data-i18n="heroLead">Complex ideas become usable when every decision has an owner, every boundary can be inspected, and the interface makes the system legible.</p>
-          <a class="primary-action" href="#systems">
-            <span data-i18n="explore">Explore the systems</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <aside class="mentor-ledger" id="mentors" aria-labelledby="mentor-ledger-title">
-            <p class="mentor-ledger-label" id="mentor-ledger-title" data-i18n="mentoredBy">Mentored by</p>
-            <div class="mentor-records">
-              <a class="mentor-record" href="https://www.linkedin.com/in/marcelosabadini/" target="_blank" rel="noopener noreferrer" data-mentor-index="0">
-                <span class="mentor-portrait" aria-hidden="true" data-mentor-portrait>MS</span>
-                <span class="mentor-copy">
-                  <strong data-mentor-name>Marcelo Sabadini</strong>
-                  <small data-mentor-note>Senior AI Solutions Consultant — GenAI architecture, LLM strategy, and executive-level AI transformation.</small>
-                </span>
-                <span class="mentor-external" aria-hidden="true">↗</span>
-              </a>
-              <a class="mentor-record" href="https://www.linkedin.com/in/tiago-pereira-ramos/" target="_blank" rel="noopener noreferrer" data-mentor-index="1">
-                <span class="mentor-portrait" aria-hidden="true" data-mentor-portrait>TR</span>
-                <span class="mentor-copy">
-                  <strong data-mentor-name>Tiago Pereira Ramos</strong>
-                  <small data-mentor-note>Senior Solutions Architect — agentic systems, hyperautomation, and enterprise AI governance.</small>
-                </span>
-                <span class="mentor-external" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </aside>
+          <div class="hero-actions">
+            <a class="primary-action" href="#systems">
+              <span data-i18n="explore">Explore the systems</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="secondary-action" href="https://www.linkedin.com/in/al4xdev" target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
           <dl class="hero-coordinates">
             <div>
               <dt data-i18n="currentWork">Current work</dt>
-              <dd data-i18n="currentWorkValue">GenAI, MLOps, cloud &amp; automation</dd>
+              <dd data-i18n="currentWorkValue">GenAI, data platforms &amp; developer enablement</dd>
             </div>
             <div>
               <dt data-i18n="operatingMode">Operating mode</dt>
@@ -153,6 +131,28 @@
           <span class="board-coordinate coordinate-b">46°38′W</span>
           <span class="board-coordinate coordinate-c">STATE: BUILDING</span>
         </div>
+
+        <aside class="mentor-ledger" id="mentors" aria-labelledby="mentor-ledger-title">
+          <p class="mentor-ledger-label" id="mentor-ledger-title" data-i18n="mentoredBy">Mentored by</p>
+          <div class="mentor-records">
+            <a class="mentor-record" href="https://www.linkedin.com/in/marcelosabadini/" target="_blank" rel="noopener noreferrer" data-mentor-index="0">
+              <span class="mentor-portrait" aria-hidden="true" data-mentor-portrait>MS</span>
+              <span class="mentor-copy">
+                <strong data-mentor-name>Marcelo Sabadini</strong>
+                <small data-mentor-note>Senior AI Solutions Consultant — GenAI architecture, LLM strategy, and executive-level AI transformation.</small>
+              </span>
+              <span class="mentor-external" aria-hidden="true">↗</span>
+            </a>
+            <a class="mentor-record" href="https://www.linkedin.com/in/tiago-pereira-ramos/" target="_blank" rel="noopener noreferrer" data-mentor-index="1">
+              <span class="mentor-portrait" aria-hidden="true" data-mentor-portrait>TR</span>
+              <span class="mentor-copy">
+                <strong data-mentor-name>Tiago Pereira Ramos</strong>
+                <small data-mentor-note>Senior Solutions Architect — agentic systems, hyperautomation, and enterprise AI governance.</small>
+              </span>
+              <span class="mentor-external" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </aside>
       </section>
 
       <section class="systems-section" id="systems" aria-labelledby="systems-title">
@@ -160,18 +160,16 @@
           <div>
             <p class="eyebrow" data-i18n="systemsEyebrow">SELECTED SYSTEMS / ONE CONNECTED PRACTICE</p>
             <h2 id="systems-title" data-i18n="systemsTitle">Follow the architecture, not a list of logos.</h2>
-            <p class="systems-instruction" id="systems-instruction" data-i18n="systemsIntro">Tap or click any system below to open its case: the problem, the design decision, and the evidence.</p>
+            <p class="systems-instruction" id="systems-instruction" data-i18n="systemsIntro">Select a system to open its problem, design decision, evidence, and links beside the map.</p>
           </div>
         </div>
 
         <div class="systems-workspace">
-          <div class="inspection-command">
-            <span class="inspection-command-code">INPUT / SELECT</span>
-            <strong data-i18n="inspectionCommand">CHOOSE A SYSTEM</strong>
-            <span class="inspection-probe" aria-hidden="true"></span>
-          </div>
-
           <div class="constellation" role="group" aria-label="Interactive project map" aria-describedby="systems-instruction" data-i18n-aria="mapLabel">
+            <div class="selection-instruction">
+              <span class="selection-marker" aria-hidden="true">●</span>
+              <strong data-i18n="inspectionCommand">SELECT A SYSTEM — THE CASE OPENS HERE</strong>
+            </div>
             <svg class="connection-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <line data-edge="promptnest:alex-tavern" x1="17" y1="24" x2="44" y2="32"></line>
               <line data-edge="crime-alley:alex-tavern" x1="18" y1="70" x2="44" y2="32"></line>
@@ -183,45 +181,33 @@
 
             <div class="mobile-system-route">
               <button class="system-node" type="button" data-project="promptnest" style="--x: 17%; --y: 24%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">LIB / 01</span>
-                <strong>PromptNest</strong>
-                <span class="node-action" aria-hidden="true"><span class="node-action-idle" data-i18n="nodeInspect">INSPECT →</span><span class="node-action-active" data-i18n="nodeActive">CASE OPEN</span></span>
+                <span class="node-kind">LIB / 01</span><strong>PromptNest</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
               <button class="system-node active" type="button" data-project="alex-tavern" style="--x: 44%; --y: 32%;" aria-pressed="true" aria-controls="inspection-panel">
-                <span class="node-kind">CORE / 02</span>
-                <strong>Alex Tavern</strong>
-                <span class="node-action" aria-hidden="true"><span class="node-action-idle" data-i18n="nodeInspect">INSPECT →</span><span class="node-action-active" data-i18n="nodeActive">CASE OPEN</span></span>
+                <span class="node-kind">CORE / 02</span><strong>Alex Tavern</strong><span class="node-action" data-i18n="nodeActive">CASE OPEN</span>
               </button>
               <button class="system-node" type="button" data-project="tavern-plugins" style="--x: 76%; --y: 19%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">SDK / 03</span>
-                <strong>Tavern Plugins</strong>
-                <span class="node-action" aria-hidden="true"><span class="node-action-idle" data-i18n="nodeInspect">INSPECT →</span><span class="node-action-active" data-i18n="nodeActive">CASE OPEN</span></span>
+                <span class="node-kind">SDK / 03</span><strong>Tavern Plugins</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
               <button class="system-node" type="button" data-project="crime-alley" style="--x: 18%; --y: 70%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">LAB / 04</span>
-                <strong>Crime Alley CV</strong>
-                <span class="node-action" aria-hidden="true"><span class="node-action-idle" data-i18n="nodeInspect">INSPECT →</span><span class="node-action-active" data-i18n="nodeActive">CASE OPEN</span></span>
+                <span class="node-kind">LAB / 04</span><strong>Crime Alley CV</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
               <button class="system-node" type="button" data-project="scenequeue" style="--x: 63%; --y: 66%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">TOOL / 05</span>
-                <strong>SceneQueue</strong>
-                <span class="node-action" aria-hidden="true"><span class="node-action-idle" data-i18n="nodeInspect">INSPECT →</span><span class="node-action-active" data-i18n="nodeActive">CASE OPEN</span></span>
+                <span class="node-kind">TOOL / 05</span><strong>SceneQueue</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
               <button class="system-node" type="button" data-project="reimaginex" style="--x: 86%; --y: 77%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">VIS / 06</span>
-                <strong>ReImagineX</strong>
-                <span class="node-action" aria-hidden="true"><span class="node-action-idle" data-i18n="nodeInspect">INSPECT →</span><span class="node-action-active" data-i18n="nodeActive">CASE OPEN</span></span>
+                <span class="node-kind">VIS / 06</span><strong>ReImagineX</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
             </div>
 
             <div class="map-legend">
               <span><i class="legend-dot active-dot"></i><span data-i18n="legendSelected">Selected system</span></span>
               <span class="desktop-map-relation"><i class="legend-line"></i><span data-i18n="legendRelation">Shared design concern</span></span>
-              <span class="mobile-map-hint" data-i18n="mobileMapHint">Swipe to navigate</span>
+              <span class="mobile-map-hint" data-i18n="mobileMapHint">Swipe the system cards</span>
             </div>
           </div>
 
-          <article class="inspection-panel" id="inspection-panel" aria-live="polite">
+          <article class="inspection-panel" id="inspection-panel" aria-live="polite" aria-labelledby="project-name">
             <header class="inspection-header">
               <div>
                 <span class="inspection-index" id="project-index">CORE / 02</span>
@@ -231,18 +217,9 @@
             </header>
             <p class="project-thesis" id="project-thesis"></p>
             <dl class="project-facts">
-              <div>
-                <dt data-i18n="problemLabel">Problem</dt>
-                <dd id="project-problem"></dd>
-              </div>
-              <div>
-                <dt data-i18n="decisionLabel">Distinctive decision</dt>
-                <dd id="project-decision"></dd>
-              </div>
-              <div>
-                <dt data-i18n="evidenceLabel">Evidence</dt>
-                <dd id="project-evidence"></dd>
-              </div>
+              <div><dt data-i18n="problemLabel">Problem</dt><dd id="project-problem"></dd></div>
+              <div><dt data-i18n="decisionLabel">Distinctive decision</dt><dd id="project-decision"></dd></div>
+              <div><dt data-i18n="evidenceLabel">Evidence</dt><dd id="project-evidence"></dd></div>
             </dl>
             <div class="project-links" id="project-links"></div>
           </article>
@@ -257,117 +234,66 @@
           </div>
         </div>
         <div class="principles-grid">
-          <article>
-            <span class="principle-code">MODEL / CODE</span>
-            <h3 data-i18n="principleOneTitle">Judgment lives in models. Invariants live in code.</h3>
-            <p data-i18n="principleOneBody">Let models interpret and propose. Let typed contracts, state machines, and deterministic guards decide what becomes real.</p>
-          </article>
-          <article>
-            <span class="principle-code">CLAIM / TRACE</span>
-            <h3 data-i18n="principleTwoTitle">Evidence before confidence.</h3>
-            <p data-i18n="principleTwoBody">Repeated runs, negative controls, replayable logs, and explicit limitations turn an interesting result into an engineering claim.</p>
-          </article>
-          <article>
-            <span class="principle-code">COMPLEX / LEGIBLE</span>
-            <h3 data-i18n="principleThreeTitle">Complexity needs an interface.</h3>
-            <p data-i18n="principleThreeBody">A difficult workflow becomes useful when people can inspect, edit, recover, and understand the state they are changing.</p>
-          </article>
+          <article><span class="principle-code">MODEL / CODE</span><h3 data-i18n="principleOneTitle">Judgment lives in models. Invariants live in code.</h3><p data-i18n="principleOneBody">Let models interpret and propose. Let typed contracts, state machines, and deterministic guards decide what becomes real.</p></article>
+          <article><span class="principle-code">CLAIM / TRACE</span><h3 data-i18n="principleTwoTitle">Evidence before confidence.</h3><p data-i18n="principleTwoBody">Repeated runs, negative controls, replayable logs, and explicit limitations turn an interesting result into an engineering claim.</p></article>
+          <article><span class="principle-code">COMPLEX / LEGIBLE</span><h3 data-i18n="principleThreeTitle">Complexity needs an interface.</h3><p data-i18n="principleThreeBody">A difficult workflow becomes useful when people can inspect, edit, recover, and understand the state they are changing.</p></article>
         </div>
       </section>
 
       <section class="notes-section" id="notes" aria-labelledby="notes-title">
-        <div class="note-coordinate" aria-hidden="true">
-          <span>PAPERS / FIELD NOTES</span>
-          <strong>04</strong>
-        </div>
+        <div class="note-coordinate" aria-hidden="true"><span>PAPERS / FIELD NOTES</span><strong>04</strong></div>
         <div class="note-content">
           <p class="eyebrow" data-i18n="notesEyebrow">PAPERS / CASE STUDIES / VALIDATION REPORTS</p>
           <h2 id="notes-title" data-i18n="noteTitle">Research is part of the build.</h2>
-          <p data-i18n="noteBody">Architecture claims are published with their measurements, negative controls, failure cases, and limits. These are engineering field notes, not peer-reviewed papers unless explicitly labeled as such.</p>
+          <p class="notes-intro" data-i18n="noteBody">Architecture claims are published with their measurements, negative controls, failure cases, and limits. These are engineering field notes, not peer-reviewed papers unless explicitly labeled as such.</p>
 
           <div class="publication-list">
-            <a class="publication featured-publication paper-document" style="--paper-index: 0" href="articles/?article=token-economics&amp;lang=en" data-article-id="token-economics">
-              <span class="publication-meta">CASE STUDY / 2026</span>
-              <h3 data-i18n="publicationOneTitle">Token economics as an architectural enabler</h3>
-              <p data-i18n="publicationOneBody">A cache-aware cost study with explicit attribution limits and normalized provider counterfactuals.</p>
-              <span class="publication-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="publication paper-document" style="--paper-index: 1" href="articles/?article=speech-audience&amp;lang=en" data-article-id="speech-audience">
-              <span class="publication-meta">VALIDATION REPORT / 2026</span>
-              <h3 data-i18n="publicationTwoTitle">A structural audience model for speech</h3>
-              <p data-i18n="publicationTwoBody">Witnessed actions, whispers, two-level recall assertions, and blind continuity review.</p>
-              <span class="publication-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="publication paper-document" style="--paper-index: 2" href="articles/?article=secret-guard&amp;lang=en" data-article-id="secret-guard">
-              <span class="publication-meta">CASE STUDY / 2026</span>
-              <h3 data-i18n="publicationThreeTitle">Making secret handling structural</h3>
-              <p data-i18n="publicationThreeBody">A deterministic retry-then-redact guard tested against informational-payload leaks.</p>
-              <span class="publication-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="publication paper-document" style="--paper-index: 3" href="articles/?article=memory-retention&amp;lang=en" data-article-id="memory-retention">
-              <span class="publication-meta">CONTROLLED EXPERIMENT / 2026</span>
-              <h3 data-i18n="publicationFourTitle">Multi-character memory under shifting focus</h3>
-              <p data-i18n="publicationFourBody">A reproduction attempt that rejected the reported failure and exposed a different architectural gap.</p>
-              <span class="publication-arrow" aria-hidden="true">↗</span>
-            </a>
+            <a class="publication featured-publication" href="articles/?article=token-economics&amp;lang=en" data-article-id="token-economics"><span class="publication-meta" data-i18n="publicationOneMeta">CASE STUDY / 2026</span><h3 data-i18n="publicationOneTitle">Token economics as an architectural enabler</h3><p data-i18n="publicationOneBody">A cache-aware cost study with explicit attribution limits and normalized provider counterfactuals.</p><span class="publication-arrow" aria-hidden="true">↗</span></a>
+            <a class="publication" href="articles/?article=speech-audience&amp;lang=en" data-article-id="speech-audience"><span class="publication-meta" data-i18n="publicationTwoMeta">VALIDATION REPORT / 2026</span><h3 data-i18n="publicationTwoTitle">A structural audience model for speech</h3><p data-i18n="publicationTwoBody">Witnessed actions, whispers, two-level recall assertions, and blind continuity review.</p><span class="publication-arrow" aria-hidden="true">↗</span></a>
+            <a class="publication" href="articles/?article=secret-guard&amp;lang=en" data-article-id="secret-guard"><span class="publication-meta" data-i18n="publicationThreeMeta">CASE STUDY / 2026</span><h3 data-i18n="publicationThreeTitle">Making secret handling structural</h3><p data-i18n="publicationThreeBody">A deterministic retry-then-redact guard tested against informational-payload leaks.</p><span class="publication-arrow" aria-hidden="true">↗</span></a>
+            <a class="publication" href="articles/?article=memory-retention&amp;lang=en" data-article-id="memory-retention"><span class="publication-meta" data-i18n="publicationFourMeta">CONTROLLED EXPERIMENT / 2026</span><h3 data-i18n="publicationFourTitle">Multi-character memory under shifting focus</h3><p data-i18n="publicationFourBody">A reproduction attempt that rejected the reported failure and exposed a different architectural gap.</p><span class="publication-arrow" aria-hidden="true">↗</span></a>
           </div>
 
-          <a class="text-link archive-link" href="https://github.com/al4xdev/alex-tavern/tree/master/docs/cases" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="openArchive">Open the engineering archive</span> <span aria-hidden="true">↗</span>
-          </a>
+          <a class="text-link archive-link" href="https://github.com/al4xdev/alex-tavern/tree/master/docs/cases" target="_blank" rel="noopener noreferrer"><span data-i18n="openArchive">Open the engineering archive</span> <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
       <section class="cv-section" id="cv" aria-labelledby="cv-title">
         <div class="cv-section-heading">
-          <div>
-            <p class="eyebrow" data-i18n="cvEyebrow">FINAL DOCUMENT / CURRICULUM VITAE</p>
-            <h2 id="cv-title" data-i18n="cvTitle">The résumé comes after the evidence.</h2>
-          </div>
-          <p data-i18n="cvIntro">The résumé comes last because the work is its context. Every role, project, and figure below traces back to verified work — where a client is confidential, the details are withheld, never the engineering.</p>
+          <div><p class="eyebrow" data-i18n="cvEyebrow">CURRICULUM VITAE / VERIFIED SUMMARY</p><h2 id="cv-title" data-i18n="cvTitle">The résumé comes after the evidence.</h2></div>
+          <p data-i18n="cvIntro">A concise view of the canonical CV. Confidential client details stay withheld; the engineering claims remain concrete.</p>
         </div>
-
-        <div class="cv-renderer">
-          <div class="cv-controls" data-cv-controls data-expanded="false">
-            <button class="cv-control-toggle" type="button" data-cv-toggle aria-expanded="false">
-              <span data-i18n="cvToggle">CV / PDF</span>
-              <span aria-hidden="true">↑</span>
-            </button>
-            <div class="cv-control-panel">
-              <div>
-                <span class="cv-control-label" data-i18n="cvRendererLabel">CV RENDERER / A4 OUTPUT</span>
-                <span class="cv-control-note" data-i18n="cvRendererNote">Download the verified A4 PDF generated by the publication pipeline.</span>
-              </div>
-              <a class="cv-download" href="cv/alexsandro-pessoa-cv-en.pdf" download="alexsandro-pessoa-cv-en.pdf" data-download-cv>
-                <span data-i18n="cvDownload">Download official CV</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+        <article class="cv-summary" data-cv-summary aria-live="polite">
+          <header class="cv-summary-header">
+            <div><p class="cv-summary-label" data-i18n="cvProfileLabel">POSITION</p><h3 data-cv-role>Senior AI Platform Engineer</h3><p data-cv-profile></p></div>
+            <div class="cv-current-role"><span data-i18n="cvCurrentLabel">CURRENT ROLE</span><strong data-cv-current-role></strong><small data-cv-current-period></small></div>
+          </header>
+          <div class="cv-evidence-block">
+            <p class="cv-summary-label" data-i18n="cvEvidenceLabel">SELECTED PROFESSIONAL EVIDENCE</p>
+            <ol class="cv-evidence-list" data-cv-evidence></ol>
           </div>
-
-          <portfolio-cv class="cv-paper-shell paper-document" id="cv-document" style="--paper-index: 4" language="en" role="document" aria-label="Curriculum vitae" data-i18n-aria="cvDocumentLabel">
-            <a class="cv-standalone-fallback" href="cv/index.html" data-i18n="cvStandalone">Open standalone CV renderer</a>
-          </portfolio-cv>
-          <span class="cv-end-sentinel" data-cv-end aria-hidden="true"></span>
-        </div>
+          <div class="cv-summary-actions">
+            <a class="primary-action" href="cv/index.html?lang=en" data-cv-link><span data-i18n="cvOpen">Open full CV</span><span aria-hidden="true">↗</span></a>
+            <a class="secondary-action" href="cv/alexsandro-pessoa-cv-en.pdf" download="alexsandro-pessoa-cv-en.pdf" data-download-cv><span data-i18n="cvDownload">Download PDF</span><span aria-hidden="true">↓</span></a>
+            <a class="secondary-action" href="https://www.linkedin.com/in/al4xdev" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </section>
     </main>
 
     <footer class="site-footer">
       <div>
         <p class="footer-thesis" data-i18n="footerThesis">Curious builder turning unusual ideas into working systems.</p>
-        <p class="footer-note" data-i18n="footerNote">This portfolio is itself a small system: bilingual, inspectable, and deliberately unfinished.</p>
-        <p class="footer-integrity" data-quality-proof>
-          <span data-i18n="qualityPrefix">Under the paper:</span>
-          <strong data-test-count aria-live="polite">—</strong>
-          <span data-i18n="qualitySuffix">automated tests guard this portfolio.</span>
-          <a href="https://github.com/al4xdev/al4xdev.github.io/actions" target="_blank" rel="noopener noreferrer" data-latest-deploy aria-label="Inspect the latest deployment" data-i18n-aria="qualityDeploy" title="Inspect the latest deployment">⚙</a>
-        </p>
+        <p class="footer-note" data-i18n="footerNote">Bilingual, inspectable, accessible, and backed by published evidence.</p>
+        <p class="footer-integrity" data-quality-proof><span data-i18n="qualityPrefix">Integrity check:</span> <strong data-test-count aria-live="polite">—</strong> <span data-i18n="qualitySuffix">automated tests cover the public experience.</span> <a href="https://github.com/al4xdev/al4xdev.github.io/actions" target="_blank" rel="noopener noreferrer" data-latest-deploy aria-label="Inspect the latest deployment" data-i18n-aria="qualityDeploy" title="Inspect the latest deployment">⚙</a></p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="footerNav">
+        <a href="https://www.linkedin.com/in/al4xdev" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/al4xdev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="cv/index.html?lang=en" data-cv-link>CV ↗</a>
+        <a href="#top" data-i18n="backToTop">Back to top ↑</a>
         <button type="button" data-open-language data-i18n="changeLanguage">Change language</button>
-      </div>
+      </nav>
     </footer>
   </div>
 
