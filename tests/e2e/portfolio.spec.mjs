@@ -207,29 +207,63 @@ for (const viewport of [
 ]) {
   test(`hero thesis, role, CTA, and contact fit the first fold at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/?lang=en');
-    for (const selector of ['#hero-title', '.hero-role', '.hero-actions .primary-action', '.hero-actions a[href*="linkedin"]']) {
-      const bounds = await page.locator(selector).boundingBox();
-      expect(bounds).toBeTruthy();
-      expect(bounds.y).toBeGreaterThanOrEqual(0);
-      expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+    for (const language of ['en', 'pt-BR']) {
+      await page.goto(`/?lang=${language}`);
+      for (const selector of ['#hero-title', '.hero-role', '.hero-actions .primary-action', '.hero-actions a[href*="linkedin"]']) {
+        const bounds = await page.locator(selector).boundingBox();
+        expect(bounds).toBeTruthy();
+        expect(bounds.y).toBeGreaterThanOrEqual(0);
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height);
+      }
     }
   });
 }
 
-test('hero words and CV name words never fragment inside a word', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?lang=pt-BR');
-  const judgmentRects = await page.locator('#hero-title').evaluate((element) => {
-    const text = element.firstChild.textContent;
-    const start = text.toLocaleLowerCase('pt-BR').indexOf('julgamento');
-    const range = new Range();
-    range.setStart(element.firstChild, start);
-    range.setEnd(element.firstChild, start + 'julgamento'.length);
-    return range.getClientRects().length;
-  });
-  expect(judgmentRects).toBe(1);
+test('hero painted words stay inside their column and CV name words never fragment', async ({ page }) => {
+  for (const viewport of [
+    { width: 393, height: 852 },
+    { width: 801, height: 900 },
+    { width: 1001, height: 900 },
+    { width: 1536, height: 1217 },
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1440 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const language of ['en', 'pt-BR']) {
+      await page.goto(`/?lang=${language}`);
+      const paintedOverflows = await page.locator('#hero-title').evaluate((element) => {
+        const copy = element.closest('.hero-copy').getBoundingClientRect();
+        const safeLeft = copy.left;
+        const safeRight = copy.right - 8;
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const overflows = [];
+        let node;
 
+        while ((node = walker.nextNode())) {
+          for (const match of node.data.matchAll(/\S+/gu)) {
+            const range = new Range();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            const rects = [...range.getClientRects()];
+            if (rects.length !== 1 || rects.some((rect) => rect.left < safeLeft - 0.5 || rect.right > safeRight)) {
+              overflows.push({
+                word: match[0],
+                rects: rects.map((rect) => ({ left: rect.left, right: rect.right })),
+                safeLeft,
+                safeRight,
+              });
+            }
+          }
+        }
+
+        return overflows;
+      });
+      expect(paintedOverflows).toEqual([]);
+      expect(await horizontalOverflow(page)).toBe(0);
+    }
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/cv/index.html?lang=pt-BR');
   const nameWords = await page.locator('.cv-header h1').evaluate((element) => {
     const node = element.firstChild;

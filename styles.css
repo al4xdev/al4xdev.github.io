@@ -456,8 +456,12 @@ html[data-preview="site"] .site-shell {
 
 .hero h1 {
   max-width: 11ch;
-  font-size: clamp(3.8rem, 6vw, 6.5rem);
+  font-size: clamp(3.7rem, 6vw, 5.75rem);
   line-height: 0.9;
+}
+
+html[lang="pt-BR"] .hero h1 {
+  font-size: clamp(3.7rem, 5.5vw, 5.25rem);
 }
 
 .hero h1 em {
@@ -1525,6 +1529,17 @@ html.motion-ready [data-reveal].is-revealed {
   }
 }
 
+@media (min-width: 801px) and (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-board {
+    display: none;
+  }
+}
+
 @media (max-width: 800px) {
   :root {
     --header-offset: 7.15rem;
@@ -1610,11 +1625,11 @@ html.motion-ready [data-reveal].is-revealed {
 
   .hero h1 {
     max-width: 12ch;
-    font-size: clamp(2.75rem, 12.5vw, 4.7rem);
+    font-size: clamp(2.75rem, 12.3vw, 4.7rem);
   }
 
   html[lang="pt-BR"] .hero h1 {
-    font-size: clamp(2.65rem, 11.2vw, 4.4rem);
+    font-size: clamp(2.65rem, 11vw, 4.4rem);
   }
 
   .hero-board {
