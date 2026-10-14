@@ -383,12 +383,27 @@ test('CV timeline markers share one vertical axis', async ({ page }) => {
 
 for (const language of ['en', 'pt-BR']) {
   test(`standalone ${language} CV exports as up to two A4 pages`, async ({ page }) => {
+    // PDF tests must never export personal CV facts or real mentor identities.
+    const fixture = JSON.parse(await readFile(new URL('../fixtures/cv-content.json', import.meta.url), 'utf8'));
+    await page.route('**/cv/content.js', (route) => route.fulfill({
+      contentType: 'text/javascript',
+      body: `window.CV_CONTENT = Object.freeze(${JSON.stringify(fixture)});`,
+    }));
+    const mentors = ['A', 'B'].map((suffix) => ({
+      id: `fixture-${suffix}`, initials: `F${suffix}`, photo: '', linkedin: 'https://example.com/mentor',
+      en: { name: `Fixture Mentor ${suffix}`, note: 'Synthetic mentor record for testing only.' },
+      'pt-BR': { name: `Mentor Fictício ${suffix}`, note: 'Registro sintético exclusivo para testes.' },
+    }));
+    await page.route('**/mentors/content.js', (route) => route.fulfill({
+      contentType: 'text/javascript', body: `window.MENTOR_CONTENT = ${JSON.stringify(mentors)};`,
+    }));
     await page.goto(`/cv/index.html?lang=${language}`);
+    await expect(page.locator('.cv-header h1')).toHaveText(fixture[language].name);
     await expect(page.locator('.cv-toolbar')).toBeVisible();
     await expect(page.locator('.screen-public-links')).toBeVisible();
     await expect(page.locator('.print-public-link')).toBeHidden();
     await expect(page.locator('.language-record')).toHaveCount(2);
-    await expect(page.locator('.cv-role-tag')).toHaveText(['Accenture', 'Accenture']);
+    await expect(page.locator('.cv-role-tag')).toHaveText(['Fixture Company', 'Fixture Company']);
     await expect(page.locator('.research-record')).toHaveCount(2);
     await expect(page.locator('.research-record').first()).toContainText('7/13');
     await expect(page.locator('.research-record').last()).toContainText('3/3');

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "portfolio-cv": {
+      "command": "uv",
+      "args": ["run", "--project", "tools/cv-mcp", "--locked", "--no-dev", "python", "tools/cv-mcp/server.py"],
+      "cwd": ".",
+      "toolCallTimeoutMs": 240000
+    }
+  }
+}

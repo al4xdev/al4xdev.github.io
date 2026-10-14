@@ -21,7 +21,9 @@ Open <http://127.0.0.1:8080>.
 - `articles/`: bilingual curated field-note reader; original GitHub documents remain linked as
   provenance.
 - `tests/`: strict contract and Chromium suite used locally and by GitHub Actions.
-- `.agents/skills/cv-editor/`: repository skill for verified content-only CV updates and exports.
+- `.agents/mcp.json`: native DSH registration for the isolated Python CV MCP editor.
+- `docs/cv-editor.md` and `docs/cv-fields.md`: verified content-only workflow and field reference.
+- `tools/cv-mcp/`: uv-isolated official MCP SDK server and fixture/protocol tests.
 - `.nojekyll`: keep the staged public artifact dependency-free and unchanged by Jekyll.
 
 ## Publication

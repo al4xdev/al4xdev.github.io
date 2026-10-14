@@ -253,15 +253,22 @@ test('CV export route rejects repository destinations before launching a browser
   assert.match(result.stderr, /below \/tmp/);
 });
 
-test('repository CV skill has valid trigger metadata and no unfinished placeholders', async () => {
-  const [skill, metadata] = await Promise.all([
-    read('.agents/skills/cv-editor/SKILL.md'),
-    read('.agents/skills/cv-editor/agents/openai.yaml'),
+test('repository CV MCP registration and durable workflow preserve safety boundaries', async () => {
+  const [workflow, fields, registration] = await Promise.all([
+    read('docs/cv-editor.md'),
+    read('docs/cv-fields.md'),
+    read('.agents/mcp.json'),
   ]);
-  assert.match(skill, /^---\nname: cv-editor\ndescription: .+\n---/);
-  assert.doesNotMatch(skill, /TODO|\[TODO/);
-  assert.match(metadata, /\$cv-editor/);
-  assert.match(skill, /npm run cv:export/);
+  const server = JSON.parse(registration).mcpServers['portfolio-cv'];
+  assert.equal(server.command, 'uv');
+  assert.equal(server.cwd, '.');
+  assert.ok(server.args.includes('--locked'));
+  assert.ok(server.args.includes('--no-dev'));
+  assert.match(workflow, /npm run cv:export/);
+  assert.match(workflow, /visual_inspection_required/);
+  assert.match(workflow, /Never invent/);
+  assert.match(fields, /window\.CV_CONTENT = Object\.freeze/);
+  await assert.rejects(access(resolve(root, '.agents/skills/cv-editor/SKILL.md')));
 });
 
 test('mentors and footer integrity proof preserve their public contracts', async () => {

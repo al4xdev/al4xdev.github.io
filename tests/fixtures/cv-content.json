@@ -1,0 +1,64 @@
+{
+  "en": {
+    "documentTitle": "Synthetic CV fixture",
+    "name": "Fixture Person",
+    "role": "Fixture Engineer",
+    "links": [{"label": "Example", "url": "https://example.com/"}],
+    "portfolioLink": {"label": "Example portfolio", "url": "https://example.com/portfolio"},
+    "profile": {"label": "Profile", "body": "Synthetic test content. No real career facts are represented."},
+    "experienceLabel": "Experience",
+    "experience": [
+      {"role": "Fixture Engineer", "tag": "Fixture Company", "period": "Fixture period A", "projects": [{"title": "Fixture project A", "body": "Synthetic project description for renderer tests only."}]},
+      {"role": "Fixture Developer", "tag": "Fixture Company", "period": "Fixture period B", "projects": [{"title": "Fixture project B", "body": "Synthetic project description for renderer tests only."}]}
+    ],
+    "selectedWorkLabel": "Selected work",
+    "selectedWork": [{"name": "Fixture work", "body": "Synthetic engineering example for a layout test."}],
+    "selectedResearchLabel": "Selected research",
+    "selectedResearch": [
+      {"title": "Fixture research A", "body": "Synthetic ratio 7/13 used only to exercise rendering."},
+      {"title": "Fixture research B", "body": "Synthetic ratio 3/3 used only to exercise rendering."}
+    ],
+    "focusLabel": "Focus",
+    "focus": ["Synthetic testing", "Fixture tooling"],
+    "languagesLabel": "Languages",
+    "languages": [
+      {"name": "Fixture language A", "level": "Fixture level", "certification": "", "date": ""},
+      {"name": "Fixture language B", "level": "Fixture level", "certification": "", "date": ""}
+    ],
+    "educationLabel": "Education",
+    "education": "Synthetic education fixture",
+    "mentorsNote": "Synthetic attribution fixture; not a real mentor claim.",
+    "footnote": "Synthetic test-only content. Not a public CV."
+  },
+  "pt-BR": {
+    "documentTitle": "Currículo sintético de teste",
+    "name": "Pessoa Fictícia",
+    "role": "Engenheiro Fictício",
+    "links": [{"label": "Exemplo", "url": "https://example.com/"}],
+    "portfolioLink": {"label": "Portfólio de exemplo", "url": "https://example.com/portfolio"},
+    "profile": {"label": "Perfil", "body": "Conteúdo sintético de teste. Não representa fatos profissionais reais."},
+    "experienceLabel": "Experiência",
+    "experience": [
+      {"role": "Engenheiro Fictício", "tag": "Fixture Company", "period": "Período fictício A", "projects": [{"title": "Projeto fictício A", "body": "Descrição sintética usada apenas nos testes do renderer."}]},
+      {"role": "Desenvolvedor Fictício", "tag": "Fixture Company", "period": "Período fictício B", "projects": [{"title": "Projeto fictício B", "body": "Descrição sintética usada apenas nos testes do renderer."}]}
+    ],
+    "selectedWorkLabel": "Trabalhos selecionados",
+    "selectedWork": [{"name": "Trabalho fictício", "body": "Exemplo sintético de engenharia para teste de layout."}],
+    "selectedResearchLabel": "Pesquisas selecionadas",
+    "selectedResearch": [
+      {"title": "Pesquisa fictícia A", "body": "Razão sintética 7/13 usada apenas para testar a renderização."},
+      {"title": "Pesquisa fictícia B", "body": "Razão sintética 3/3 usada apenas para testar a renderização."}
+    ],
+    "focusLabel": "Foco",
+    "focus": ["Testes sintéticos", "Ferramentas fictícias"],
+    "languagesLabel": "Idiomas",
+    "languages": [
+      {"name": "Idioma fictício A", "level": "Nível fictício", "certification": "", "date": ""},
+      {"name": "Idioma fictício B", "level": "Nível fictício", "certification": "", "date": ""}
+    ],
+    "educationLabel": "Educação",
+    "education": "Educação sintética de teste",
+    "mentorsNote": "Atribuição sintética de teste; não representa uma mentoria real.",
+    "footnote": "Conteúdo sintético exclusivo para testes. Não é um currículo público."
+  }
+}

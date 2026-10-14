@@ -15,14 +15,15 @@ It is hidden in mobile/screen CV rendering and appears only in the A4 print comp
 - Never infer employers, dates, education, certifications, contact details, or proficiency levels.
 - Keep `en` and `pt-BR` structurally aligned. Translate meaning; do not invent different claims.
 - Preserve every key and value type documented in
-  `../.agents/skills/cv-editor/references/fields.md`.
+  `../docs/cv-fields.md` and the `cv://schema` MCP resource.
 - Keep verification and confidentiality status in the footnote. The portfolio intentionally does
   not render a prominent status banner.
 - Public URLs must use HTTPS.
 
 ## Required workflow
 
-1. Edit `content.js` only.
+1. Follow `../docs/cv-editor.md` and use the project-local `portfolio-cv` MCP editor on explicit
+   user intent, or edit `content.js` only. Read the full bilingual content and schema first.
 2. Run `npm run test:unit` from the repository root.
 3. Export each changed language with `npm run cv:export -- --lang en` and/or `--lang pt-BR`.
 4. Inspect the reported PDF and `/tmp/*-preview-*.png`; confirm one or two A4 pages with no clipping and no entry split across the page break.

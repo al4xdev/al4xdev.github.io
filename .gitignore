@@ -13,3 +13,8 @@ blob-report/
 *.pfx
 *.swp
 .DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.dumps/

@@ -9,7 +9,10 @@ styles.
 For ordinary career-content updates, edit only `content.js`. It is the single
 source for both English and Brazilian Portuguese content and is intentionally
 kept as plain structured data so a future AI session can revise the CV without
-touching the portfolio application.
+touching the portfolio application. The project-local `portfolio-cv` MCP editor provides bounded
+read/schema/validation tools, revision-protected complete writes, and `/tmp`-only A4 exports.
+See [the verified editing workflow](../docs/cv-editor.md) and [fields](../docs/cv-fields.md).
+Writes/exports require explicit user intent; successful export still requires visual inspection.
 
 - `content.js`: identity, experience, projects, skills, links, and translations.
 - `render.js`: deterministic HTML rendering, language messages, and height messages.

@@ -1,7 +1,8 @@
 # CV content fields
 
-`cv/content.js` assigns `window.CV_CONTENT` with exactly two locale objects: `en` and `pt-BR`.
-Both objects must have the same keys and value types.
+`cv/content.js` assigns `window.CV_CONTENT = Object.freeze(...)` with exactly two locale objects:
+`en` and `pt-BR`. Both must have identical keys, value types, array lengths, and corresponding order.
+Machine-readable schema is available through `inspect_cv_schema` and the `cv://schema` MCP resource.
 
 | Field | Type | Rule |
 |---|---|---|
@@ -27,3 +28,4 @@ Both objects must have the same keys and value types.
 | `footnote` | string | Verification status and limitations. |
 
 Do not add display markup to values. `cv/render.js` escapes every field and owns the HTML.
+Never invent facts. Keep verification/confidentiality limitations in the footnote.
