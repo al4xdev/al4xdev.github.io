@@ -28,7 +28,7 @@ Open <http://127.0.0.1:8080>.
 
 ## Publication
 
-GitHub Pages publishes an explicit allowlist of static site files at <https://al4xdev.github.io/>.
+GitHub Pages publishes an explicit allowlist of static site files at <https://al4x.dev/>.
 The strict quality workflow gates that deployment on dependency, lint, contract, browser,
 accessibility, and A4 checks for every push to `main`.
 

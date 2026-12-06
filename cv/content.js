@@ -18,8 +18,8 @@ window.CV_CONTENT = Object.freeze({
 			},
 		],
 		portfolioLink: {
-			label: "al4xdev.github.io",
-			url: "https://al4xdev.github.io/",
+			label: "al4x.dev",
+			url: "https://al4x.dev/",
 		},
 		profile: {
 			label: "Profile",
@@ -166,8 +166,8 @@ window.CV_CONTENT = Object.freeze({
 			},
 		],
 		portfolioLink: {
-			label: "al4xdev.github.io",
-			url: "https://al4xdev.github.io/",
+			label: "al4x.dev",
+			url: "https://al4x.dev/",
 		},
 		profile: {
 			label: "Perfil",
