@@ -15,9 +15,9 @@ Machine-readable schema is available through `inspect_cv_schema` and the `cv://s
 | `experienceLabel` | string | Localized section label. |
 | `experience` | array of `{role,tag,period,projects[]}` | Role-periods, newest first. `tag` is an optional short qualifier and remains empty when none applies. `projects` is an array of `{title,body}`. Same shape and order across locales. |
 | `selectedWorkLabel` | string | Localized section label. |
-| `selectedWork` | array of `{name,body}` | Same projects and order across locales. |
+| `selectedWork` | array of `{name,body,url}` | Same projects and order across locales. `url` is the public HTTPS repository or package link; the name links to it. |
 | `selectedResearchLabel` | string | Localized engineering-research section label. |
-| `selectedResearch` | array of `{title,body}` | Verified studies, with the same order and evidence across locales. |
+| `selectedResearch` | array of `{title,body,url}` | Verified studies, with the same order and evidence across locales. `url` is the public HTTPS source of the study; the title links to it. |
 | `focusLabel` | string | Localized section label. |
 | `focus` | string array | Verifiable technical areas, not proficiency claims. |
 | `languagesLabel` | string | Localized section label. |

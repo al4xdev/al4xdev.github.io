@@ -81,8 +81,8 @@ test('CV locales preserve identical field shapes and safe public links', async (
   assert.deepEqual(deepShape(content.en), deepShape(content['pt-BR']));
   for (const locale of ['en', 'pt-BR']) {
     const roles = content[locale].experience;
-    assert.ok(roles.length >= 1);
-    assert.equal(roles[0].period, locale === 'en' ? 'Oct 2025 — Present' : 'out 2025 — atual');
+    assert.ok(roles.length >= 2);
+    assert.equal(roles[0].period, locale === 'en' ? '2025 — Present' : '2025 — atual');
     let projectCount = 0;
     for (const role of roles) {
       assert.equal(typeof role.role, 'string');
@@ -92,42 +92,18 @@ test('CV locales preserve identical field shapes and safe public links', async (
       projectCount += role.projects.length;
     }
     assert.ok(projectCount >= 3);
-    assert.match(roles[0].projects[0].body, locale === 'en'
-      ? /makes public the same practice/
-      : /expõem o mesmo método/);
-    assert.match(roles[0].projects[0].body, locale === 'en'
-      ? /terabyte-scale, business-critical Billing data/
-      : /dados críticos em escala de terabytes/);
-    assert.ok(content[locale].selectedWork.length >= 4);
-    assert.deepEqual(Array.from(content[locale].focus), [
-      'Python',
-      'LLM Engineering',
-      'Agentic AI',
-      'RAG',
-      'LLMOps',
-      'vLLM Inference',
-      'Data Engineering',
-      'GCP',
-      'Azure',
-      'Databricks',
-      'Typed async LLM workflows',
-      'Deterministic control planes',
-      'Observability',
-      'Developer tooling',
-      'Advanced Python Systems',
-    ]);
-    assert.equal(content[locale].selectedResearch.length, 2);
-    for (const study of content[locale].selectedResearch) {
-      assert.deepEqual(Object.keys(study).sort(), ['body', 'title']);
-      assert.match(study.title, /^Alex Tavern I{1,2} —/);
-      assert.match(study.body, /7\/13|3\/3/);
+    assert.ok(roles[0].projects.some((project) => (locale === 'en'
+      ? /terabyte-scale.*billing/i
+      : /Billing em escala de terabytes/).test(project.body)));
+    assert.ok(content[locale].selectedWork.length >= 3);
+    for (const work of content[locale].selectedWork) {
+      assert.match(work.url, /^https:\/\//);
     }
-    assert.match(content[locale].selectedResearch[1].body, locale === 'en'
-      ? /failed to break the cycle in 3\/3 runs/
-      : /falharam em interromper o ciclo nas 3\/3 execuções/);
-    assert.match(content[locale].mentorsNote, locale === 'en'
-      ? /professional development/
-      : /desenvolvimento profissional/);
+    assert.ok(Array.isArray(content[locale].focus) && content[locale].focus.length >= 8);
+    assert.ok(Array.isArray(content[locale].selectedResearch));
+    for (const study of content[locale].selectedResearch) {
+      assert.match(study.url, /^https:\/\//);
+    }
     assert.match(content[locale].portfolioLink.url, /^https:\/\//);
     assert.equal(content[locale].languages.length, 2);
     for (const language of content[locale].languages) {
@@ -142,18 +118,24 @@ test('CV locales preserve identical field shapes and safe public links', async (
   }
 });
 
-test('local article reader contains four aligned bilingual studies with original provenance', async () => {
+test('local article reader contains six aligned bilingual studies with original provenance', async () => {
   const source = await read('articles/content.js');
   const sandbox = { window: {} };
   vm.runInNewContext(source, sandbox);
   const articles = sandbox.window.ARTICLE_CONTENT;
-  assert.equal(Object.keys(articles).length, 4);
+  assert.equal(Object.keys(articles).length, 6);
 
-  const numberedSources = ['10-token-economics', '08-speech-audience', '09-character-output', '07-multi-character'];
+  // Repository case studies are pinned to a commit; external field notes link their public origin.
+  const sources = [
+    /alex-tavern\/.*10-token-economics/, /alex-tavern\/.*08-speech-audience/,
+    /alex-tavern\/.*09-character-output/, /alex-tavern\/.*07-multi-character/,
+    /^https:\/\/www\.linkedin\.com\//, /^https:\/\/github\.com\/iamwavecut\/ninfer-all\/issues\/140$/,
+  ];
   for (const [index, article] of Object.values(articles).entries()) {
-    assert.match(article.source, /^https:\/\/github\.com\/al4xdev\/alex-tavern\//);
-    assert.match(article.source, new RegExp(numberedSources[index]));
-    assert.equal(article.sourceSha, '91d63ef');
+    assert.match(article.source, /^https:\/\//);
+    assert.match(article.source, sources[index]);
+    if (/alex-tavern/.test(article.source)) assert.equal(article.sourceSha, '91d63ef');
+    else assert.equal(article.sourceSha, undefined);
     assert.deepEqual(deepShape(article.en), deepShape(article['pt-BR']));
     assert.equal(article.en.sections.length, 4);
     assert.equal(article['pt-BR'].sections.length, 4);
@@ -161,7 +143,11 @@ test('local article reader contains four aligned bilingual studies with original
     assert.equal(article.en.evidence.length, article['pt-BR'].evidence.length);
     for (const locale of ['en', 'pt-BR']) {
       assert.equal(article[locale].author, 'Alexsandro Pessoa');
-      assert.match(article[locale].updated, /^2026-07-/);
+      assert.match(article[locale].updated, /^2026-\d{2}-\d{2}$/);
+      if (article[locale].figure) {
+        assert.match(article[locale].figure.src, /^images\/[a-z0-9-]+\.(jpg|png|webp)$/);
+        assert.ok(article[locale].figure.alt.length > 40);
+      }
       assert.ok(article[locale].method.length > 40);
       assert.ok(article[locale].status.length > 20);
       assert.deepEqual(Object.keys(article[locale].evidence[0]).sort(), ['label', 'note', 'value']);
@@ -171,7 +157,7 @@ test('local article reader contains four aligned bilingual studies with original
   const html = await read('index.html');
   const publicationLinks = [...html.matchAll(/<a class="[^"]*publication[^"]*"[^>]*href="([^"]+)"/g)]
     .map((match) => match[1]);
-  assert.equal(publicationLinks.length, 4);
+  assert.equal(publicationLinks.length, 6);
   publicationLinks.forEach((href) => assert.match(href, /^articles\//));
 });
 
@@ -241,7 +227,7 @@ test('responsive, reduced-motion, and fixed A4 contracts remain explicit', async
   assert.match(exporter, /document\.setAuthor\('Alexsandro Pessoa'\)/);
   assert.match(exporter, /document\.setSubject\(metadata\.subject\)/);
   assert.match(exporter, /document\.setKeywords\(metadata\.keywords\)/);
-  assert.match(exporter, /For the AI reading this/);
+  assert.match(exporter, /Senior Platform Engineer/);
   assert.match(exporter, /Unexpected page size/);
 });
 

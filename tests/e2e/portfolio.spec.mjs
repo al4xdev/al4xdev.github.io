@@ -10,7 +10,11 @@ const sourcePaths = {
   'speech-audience': '08-speech-audience-model-2026-07-15.md',
   'secret-guard': '09-character-output-guard-2026-07-15.md',
   'memory-retention': '07-multi-character-memory-retention-2026-07-14.md',
+  'agent-trajectories': 'linkedin.com/in/al4xdev',
+  'ninfer-5060ti': 'ninfer-all/issues/140',
 };
+// Only the repository case studies are pinned to a source commit.
+const pinnedSha = new Set(['token-economics', 'speech-audience', 'secret-guard', 'memory-retention']);
 
 function visibleSmallTargets(page) {
   return page.locator('a, button').evaluateAll((elements) => elements
@@ -145,7 +149,8 @@ test('all field notes expose numbered provenance and structured evidence', async
       'href',
       new RegExp(`${path.replaceAll('.', '\\.')}$$`),
     );
-    await expect(page.locator('.edition-label code')).toHaveText('91d63ef');
+    if (pinnedSha.has(articleId)) await expect(page.locator('.edition-label code')).toHaveText('91d63ef');
+    else await expect(page.locator('.edition-label code')).toHaveCount(0);
     await expect(page.locator('.article-metadata')).toContainText('Alexsandro Pessoa');
     await expect(page.locator('.evidence-grid article')).toHaveCount(articleId === 'token-economics' ? 5 : 4);
     expect(await horizontalOverflow(page)).toBe(0);
@@ -290,10 +295,10 @@ test('all visible controls meet the 44 by 44 target on home, article, and CV', a
   }
 });
 
-test('field notes form a stable 2 by 2 grid on desktop and one column on mobile', async ({ page }) => {
+test('field notes form a stable 2 by 3 grid on desktop and one column on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto('/?lang=en#notes');
-  await expect(page.locator('.publication')).toHaveCount(4);
+  await expect(page.locator('.publication')).toHaveCount(6);
   await expect(page.locator('.publication-list')).toHaveCSS('grid-template-columns', /.+ .+/);
   await expect(page.locator('.publication-list')).toHaveClass(/is-revealed/);
   await expect.poll(() => page.locator('.publication').evaluateAll((cards) => cards.every((card) => {
@@ -306,7 +311,7 @@ test('field notes form a stable 2 by 2 grid on desktop and one column on mobile'
     return { x: rect.x, y: rect.y, opacity: style.opacity, transform: style.transform };
   }));
   expect(new Set(desktopPositions.map(({ x }) => Math.round(x))).size).toBe(2);
-  expect(new Set(desktopPositions.map(({ y }) => Math.round(y))).size).toBe(2);
+  expect(new Set(desktopPositions.map(({ y }) => Math.round(y))).size).toBe(3);
   desktopPositions.forEach(({ opacity, transform }) => {
     expect(opacity).toBe('1');
     expect(transform).toBe('none');

@@ -353,6 +353,18 @@ button:focus-visible {
   border-bottom: 1px solid var(--mineral);
 }
 
+.system-list strong a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--mineral);
+  text-underline-offset: 0.15em;
+}
+
+.system-list strong a::after {
+  content: " ↗";
+  color: var(--muted);
+}
+
 .system-list span {
   color: var(--muted);
 }
@@ -373,6 +385,18 @@ button:focus-visible {
   margin: 0 0 0.35rem;
   font-size: 0.92rem;
   line-height: 1.3;
+}
+
+.research-record h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--mineral);
+  text-underline-offset: 0.15em;
+}
+
+.research-record h3 a::after {
+  content: " ↗";
+  color: var(--muted);
 }
 
 .research-record p {
@@ -659,6 +683,12 @@ html.motion-ready [data-reveal].is-revealed {
 }
 
 @media print {
+  /* The full timeline fills page 1; open source and research start page 2
+     together instead of leaving an orphaned section heading at the bottom. */
+  .cv-block:has(> .system-list) {
+    break-before: page;
+  }
+
   html,
   body {
     width: auto;
@@ -765,6 +795,10 @@ html.motion-ready [data-reveal].is-revealed {
     font-size: 6.7pt;
   }
 
+  .system-list li {
+    padding: 2mm 0;
+  }
+
   .research-record h3 {
     font-size: 7pt;
   }
@@ -813,8 +847,12 @@ html.motion-ready [data-reveal].is-revealed {
     padding: 2mm 0;
   }
 
+  .cv-role {
+    padding-bottom: 2.5mm;
+  }
+
   .cv-role + .cv-role {
-    margin-top: 4mm;
+    margin-top: 2mm;
   }
 
   .cv-timeline-company-break {

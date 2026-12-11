@@ -12,11 +12,11 @@
       {"role": "Fixture Developer", "tag": "Fixture Company", "period": "Fixture period B", "projects": [{"title": "Fixture project B", "body": "Synthetic project description for renderer tests only."}]}
     ],
     "selectedWorkLabel": "Selected work",
-    "selectedWork": [{"name": "Fixture work", "body": "Synthetic engineering example for a layout test."}],
+    "selectedWork": [{"name": "Fixture work", "body": "Synthetic engineering example for a layout test.", "url": "https://example.com/fixture-work"}],
     "selectedResearchLabel": "Selected research",
     "selectedResearch": [
-      {"title": "Fixture research A", "body": "Synthetic ratio 7/13 used only to exercise rendering."},
-      {"title": "Fixture research B", "body": "Synthetic ratio 3/3 used only to exercise rendering."}
+      {"title": "Fixture research A", "body": "Synthetic ratio 7/13 used only to exercise rendering.", "url": "https://example.com/fixture-research-1"},
+      {"title": "Fixture research B", "body": "Synthetic ratio 3/3 used only to exercise rendering.", "url": "https://example.com/fixture-research-2"}
     ],
     "focusLabel": "Focus",
     "focus": ["Synthetic testing", "Fixture tooling"],
@@ -43,11 +43,11 @@
       {"role": "Desenvolvedor Fictício", "tag": "Fixture Company", "period": "Período fictício B", "projects": [{"title": "Projeto fictício B", "body": "Descrição sintética usada apenas nos testes do renderer."}]}
     ],
     "selectedWorkLabel": "Trabalhos selecionados",
-    "selectedWork": [{"name": "Trabalho fictício", "body": "Exemplo sintético de engenharia para teste de layout."}],
+    "selectedWork": [{"name": "Trabalho fictício", "body": "Exemplo sintético de engenharia para teste de layout.", "url": "https://example.com/fixture-work"}],
     "selectedResearchLabel": "Pesquisas selecionadas",
     "selectedResearch": [
-      {"title": "Pesquisa fictícia A", "body": "Razão sintética 7/13 usada apenas para testar a renderização."},
-      {"title": "Pesquisa fictícia B", "body": "Razão sintética 3/3 usada apenas para testar a renderização."}
+      {"title": "Pesquisa fictícia A", "body": "Razão sintética 7/13 usada apenas para testar a renderização.", "url": "https://example.com/fixture-research-1"},
+      {"title": "Pesquisa fictícia B", "body": "Razão sintética 3/3 usada apenas para testar a renderização.", "url": "https://example.com/fixture-research-2"}
     ],
     "focusLabel": "Foco",
     "focus": ["Testes sintéticos", "Ferramentas fictícias"],

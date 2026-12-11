@@ -38,8 +38,8 @@ LOCALE = obj({
     "links": arr(LINK), "portfolioLink": LINK, "profile": obj({"label": TEXT, "body": TEXT}),
     "experience": arr(obj({"role": TEXT, "tag": TEXT, "period": TEXT,
                            "projects": arr(obj({"title": TEXT, "body": TEXT}))})),
-    "selectedWork": arr(obj({"name": TEXT, "body": TEXT})),
-    "selectedResearch": arr(obj({"title": TEXT, "body": TEXT})),
+    "selectedWork": arr(obj({"name": TEXT, "body": TEXT, "url": TEXT})),
+    "selectedResearch": arr(obj({"title": TEXT, "body": TEXT, "url": TEXT})),
     "focus": arr(TEXT),
     "languages": arr(obj({key: TEXT for key in ("name", "level", "certification", "date")})),
 })
@@ -89,7 +89,8 @@ def validate(content):
         if shape(content["en"]) != shape(content["pt-BR"]):
             errors.append("Locales must have identical field shapes and array lengths/order.")
         for locale in ("en", "pt-BR"):
-            for link in [*content[locale]["links"], content[locale]["portfolioLink"]]:
+            for link in [*content[locale]["links"], content[locale]["portfolioLink"],
+                         *content[locale]["selectedWork"], *content[locale]["selectedResearch"]]:
                 if not public_https(link["url"]):
                     errors.append("Links must use public HTTPS URLs without credentials.")
     return {"valid": not errors, "errors": errors[:20],

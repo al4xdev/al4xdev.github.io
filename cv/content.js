@@ -6,10 +6,10 @@
  */
 window.CV_CONTENT = Object.freeze({
 	en: {
-		documentTitle: "Alexsandro Pessoa — AI Platform Engineer CV",
+		documentTitle: "Alexsandro Pessoa — Senior Platform Engineer CV",
 		name: "Alexsandro Pessoa",
 		role:
-			"Senior AI Platform Engineer · Agentic Systems · Data Platforms · Developer Enablement",
+			"Senior Platform Engineer · AI Agents · GCP · Azure",
 		links: [
 			{ label: "github.com/al4xdev", url: "https://github.com/al4xdev" },
 			{
@@ -24,110 +24,184 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Profile",
 			body:
-				"AI & Platform Engineer who turns ambiguous GenAI architectures into deployable, observable, reusable systems: typed LLM workflows, agent control planes, vLLM runtimes, and developer tooling. Measured impact on cost, performance, and delivery speed.",
+				"Platform engineer with 5+ years turning messy problems into working systems; now senior at Accenture, building multi-tenant agent platforms and leading teams of up to eight engineers.",
 		},
 		experienceLabel: "Experience",
 		experience: [
 			{
-				role: "Senior AI Platform Engineer",
+				role: "Senior Platform Engineer",
 				tag: "Accenture",
-				period: "Oct 2025 — Present",
+				period: "2025 — Present",
 				projects: [
 					{
-						title: "Enterprise data & AI platform",
+						title: "Fraud-detection agent platform",
 						body:
-							"I work with terabyte-scale, business-critical Billing data for two of Brazil’s largest telecommunications operators. I conduct technical investigations and structure analyses and recommendations used by managers in the project’s decision-making process, connecting observed failures to architectural and implementation direction. I lead architecture, developer enablement, and technical direction for a confidential enterprise data/AI platform built on Azure and Databricks. I modernize legacy flows with deterministic pipelines and build auditable GenAI foundations through explicit contracts, traceable validation, and isolated extensions that let developers add rules safely and autonomously. The selected research below makes public the same practice I apply in confidential work: measuring unsolved failure modes and translating them into explicit state, deterministic boundaries, and traceable validation for probabilistic multi-agent systems. Client identities and internal metrics are withheld.",
+							"Multi-tenant platform for two of Brazil’s largest telecom operators, scaling horizontally on Cloud Run: 10k+ analysis requests a month, typically ~150k case rows each. Agents use one SQL tool plus rate-limited credit-bureau and tax-registry lookups. Quality: answer keys, blind A/B swaps of agent versions, and critic agents posing as analysts on other providers. Built on pipefeuille, my open-source agent harness.",
 					},
 					{
-						title: "Engineering mentorship program",
+						title: "Supplier-validation portal (multi-tenant)",
 						body:
-							"Designed and ran a technical mentorship program to raise the engineering quality bar across squads: modern Python, explicit typing, design patterns, and applied ML theory for GenAI. Tracked mentee progress with commit and delivery metrics.",
+							"My standard way to automate analyst work: record real sessions, index and transcribe them, have an LLM derive input/output requirements, then build the platform around them. Applied here to the supplier validation Accenture analysts run for a client, built as a generic multi-tenant product to resell.",
+					},
+					{
+						title: "Telecom billing on Databricks (Azure, ended)",
+						body:
+							"Set up Databricks for terabyte-scale billing data, with agents orchestrating jobs from outside. In stakeholder hackathons, I recommended retiring it for another team’s existing data, dropping a duplicate pipeline and its Databricks cost.",
+					},
+					{
+						title: "Technical leadership",
+						body:
+							"Own architecture and technical decisions, working directly with managers and stakeholders. Mentor engineers through goal-based 1:1s and commit reviews, on containers, Cloud Run and CI.",
 					},
 				],
 			},
 			{
-				role: "AI Platform Engineer",
+				role: "Platform Engineer",
 				tag: "Accenture",
-				period: "Oct 2024 — 2025",
+				period: "2024 — 2025",
 				projects: [
 					{
-						title: "Agentic document-transformation platform",
+						title: "Document-to-training platform (serverless, GCP)",
 						body:
-							"Drove substantial implementation and evolution of an agentic document-transformation platform, including a reusable typed multi-stage LLM framework with retries, timeouts, partial failures, and telemetry. A state-machine orchestration framework (FastAPI/Pydantic) sped developer onboarding ~60%; lazy-loading cut LLM token spend ~30% and runtime memory ~80%; YAML-driven CI/CD reduced deployment time ~80%.",
+							"Turns PDFs and videos into training packages, with RAG on Azure AI Search. Replaced a catch-all Cloud Function with an orchestrator, Cloud Tasks and a multi-agent compiler, plus my own tracing: step status in BigQuery, full-traceback error reports, token metering via Pub/Sub. Memory −80%, onboarding weeks faster.",
 					},
 					{
-						title: "GenAI data pipelines & platform",
+						title: "BigQuery data layer & CI/CD",
 						body:
-							"Built high-throughput ETL pipelines (Polars/Python) that improved throughput ~50%, and cut BigQuery cost ~90% with a metadata-driven ORM. Delivered GenAI validation tooling and RAG services on containerized GCP infrastructure (Cloud Functions, Pub/Sub).",
+							"Typed BigQuery ORM over hourly-partitioned tables, so queries scan only what they need: 90% lower cost. Cloud Build CI/CD with Docker layer caching (80% faster deploys); moved slow Pandas pipelines to Polars.",
 					},
 					{
-						title: "vLLM-based inference platform",
+						title: "Self-hosted LLM inference (vLLM)",
 						body:
-							"Implemented runtime, deployment, observability, accounting integration, and operational automation for a vLLM-based inference platform; initial design constraints were shared.",
+							"vLLM on a GPU VM that a Cloud Function starts on demand; patched vLLM’s API server with ASGI middleware that streams per-key usage to Pub/Sub for metering and dashboards.",
+					},
+				],
+			},
+			{
+				role: "Independent Contractor — Data & Python Automation",
+				tag: "Self-employed",
+				period: "2021 — 2024",
+				projects: [
+					{
+						title: "Automation & database cleanup",
+						body:
+							"Short-term contracts for small businesses and startups, via freelance platforms and referrals: Python automation, OCR for PDFs, small GCP jobs, client database cleanup (Pandas, SQL).",
+					},
+				],
+			},
+			{
+				role: "Undergraduate Researcher",
+				tag: "UFSC",
+				period: "2019 — 2021",
+				projects: [
+					{
+						title: "High-entropy alloy simulation",
+						body:
+							"Turned scientific papers into Python simulations predicting viable alloys, then verified them in the lab. Where I learned the predict-and-verify method I apply to fraud and agent systems.",
 					},
 				],
 			},
 		],
-		selectedWorkLabel: "Independent engineering projects",
+		selectedWorkLabel: "Open source",
 		selectedWork: [
 			{
-				name: "Crime Alley CV",
+				name:
+					"Digimon World 3: Definitive Edition",
 				body:
-					"Deterministic coding-agent control plane with typed transactional state, locks, recoverable commits, append-only event journals, offline replay, MCP debugging, and Docker/Podman isolation.",
+					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 5,500+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. I review and guide community contributors.",
+				url:
+					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
 			{
-				name: "Alex Tavern ecosystem",
+				name:
+					"pipefeuille",
 				body:
-					"Source-visible proprietary multi-agent system with explicit state and information boundaries, compaction, replay/debug tooling, and a curated plugin hub, including a RAG plugin.",
+					"Template for agent projects as typed vertical pipelines: a frontier model drafts the contracts, smaller models implement in parallel, and ruff/mypy/pytest gates reject broken contracts. Includes an agent runtime where provider, tools and hooks are plugins.",
+				url:
+					"https://github.com/al4xdev/pipefeuille",
 			},
 			{
-				name: "PromptNest",
+				name:
+					"PromptNest (PyPI)",
 				body:
-					"Typed async Python nested map/reduce orchestration for OpenAI, Azure OpenAI, LangChain, LangGraph, CrewAI, and custom LLM runtimes, with bounded backpressure, provider rate/token limits, retries, partial recovery, and durable checkpoints; simulated-provider benchmark: 10,000 jobs, 0.022 ms/job p95 orchestration overhead, 2.46 ms batch p99, and 1.46 ms TTFT p99 (adapter stream start to first non-empty text delta) across 100 streams.",
+					"Async Python library that runs one structured prompt over many text fragments and reduces the results into a Pydantic model. Works with OpenAI, LangChain, LangGraph and CrewAI. 890+ downloads.",
+				url:
+					"https://github.com/al4xdev/promptnest",
 			},
 			{
-				name: "SceneQueue",
+				name:
+					"DLSS5 Enabler",
 				body:
-					"Local-first ComfyUI storyboard with persistent sequence editing, hybrid job synchronization, and PWA/mobile UX.",
-			},
-			{
-				name: "ReImagineX",
-				body:
-					"Local-first image-lineage product on ComfyUI with atomic persistence, resilient job tracking, and mobile/PWA UX.",
+					"CLI that installs rendering mods (RenoDX, ReShade, OptiScaler) into games on Windows and Linux/Proton, treating each install as a transaction with full rollback. 660+ downloads.",
+				url:
+					"https://github.com/al4xdev/dlss5-enabler",
 			},
 		],
-		selectedResearchLabel: "Selected engineering research",
+		selectedResearchLabel: "Research & evaluation",
 		selectedResearch: [
 			{
 				title:
-					"Alex Tavern I — Structural Epistemic Consistency in Long-Running Multi-Agent Roleplay",
+					"The JSONL is for understanding",
 				body:
-					"Investigated observer-relative knowledge as a system invariant. In controlled replay of a real-session payload, perspective-safe context projection reduced identity leakage from 7/13 to 0/13 runs.",
+					"Every agent writes its full trajectory as chunked JSONL to object storage; a personal agent loads the chunks into DuckDB so we query hundreds of production sessions headless for tool failures, wasted retries and bad context compactions.",
+				url:
+					"https://al4x.dev/articles/?article=agent-trajectories&lang=en",
 			},
 			{
 				title:
-					"Alex Tavern II — Structural Narrative Time in Long-Running Multi-Agent Roleplay",
+					"A 27B model at 262K context on a 16 GB GPU",
 				body:
-					"Diagnosed semantic stagnation through controlled payload replay: abstract anti-loop instructions failed to break the cycle in 3/3 runs, concrete world events broke it in 2/3, and a concrete Director beat in 3/3. Proposed an authoritative tick-based world clock; validation remains in progress.",
+					"Field report contributed to NInfer on an RTX 5060 Ti (16 GB): ternary Bonsai 2 27B reached 71.7 tok/s decode on a 107K-token agent transcript with MTP2 (+67% over no speculation), 105 ms warm-prefix TTFT at 120K, and full 262,144-token context with 2.35 GiB free.",
+				url:
+					"https://al4x.dev/articles/?article=ninfer-5060ti&lang=en",
+			},
+			{
+				title:
+					"Alex Tavern: 21 engineering case studies on a multi-agent system",
+				body:
+					"Open-source six-agent roleplay engine developed as a public evaluation log: every change starts from a recorded finding and ships only after isolated replay on real payloads, with blind review, negative results kept, and a final review written to overturn its own earlier conclusion.",
+				url:
+					"https://github.com/al4xdev/alex-tavern/tree/master/docs/cases",
+			},
+			{
+				title:
+					"Confidentiality by construction (cases 07–09)",
+				body:
+					"A reported memory bug did not reproduce in three 33-turn sessions, but unauthorized facts reached outsider prompts in 3/3. Audience-stamped records and a retry-then-redact guard brought whisper leaks in stored records to zero, with 9/9 recall checks.",
+				url:
+					"https://al4x.dev/articles/?article=secret-guard&lang=en",
+			},
+			{
+				title:
+					"Breaking scene stagnation (case 11)",
+				body:
+					"A concrete disruptive beat broke a stalled scene in 3/3 runs; an abstract anti-loop instruction in 0/3. This led to a world-clock design, tested in an A/B/C battery.",
+				url:
+					"https://github.com/al4xdev/alex-tavern/blob/master/docs/cases/11-roteiro-drive-scene-stagnation-2026-07-17.md",
+			},
+			{
+				title:
+					"Token economics (case 10)",
+				body:
+					"An 89.57% input cache-hit rate kept a six-agent fan-out at about 14.5% of the no-cache cost, so agent boundaries stayed instead of being merged to save tokens.",
+				url:
+					"https://al4x.dev/articles/?article=token-economics&lang=en",
 			},
 		],
 		focusLabel: "Technical focus",
 		focus: [
-			"Python",
-			"LLM Engineering",
-			"Agentic AI",
-			"RAG",
-			"LLMOps",
-			"vLLM Inference",
-			"Data Engineering",
-			"GCP",
-			"Azure",
-			"Databricks",
-			"Typed async LLM workflows",
-			"Deterministic control planes",
-			"Observability",
-			"Developer tooling",
-			"Advanced Python Systems",
+			"Agent harnesses & MCP",
+			"Agent evals (answer keys, blind A/B, critics)",
+			"Agent tool design (SQL, rate-limited APIs)",
+			"RAG & embeddings (Azure AI Search)",
+			"LLM observability (tracing, token metering)",
+			"Multi-tenant platforms",
+			"Python (FastAPI, Pydantic, asyncio)",
+			"GCP (Cloud Run, BigQuery, Pub/Sub, Cloud Tasks)",
+			"Azure & Databricks",
+			"Data (SQL, Polars, BigQuery ORM)",
+			"Docker, Podman & CI/CD",
+			"Linux & embedded ARM (C/C++, NEON)",
 		],
 		languagesLabel: "Languages",
 		languages: [
@@ -146,18 +220,17 @@ window.CV_CONTENT = Object.freeze({
 		],
 		educationLabel: "Education & certifications",
 		education:
-			"B.Eng. Materials Engineering, UFCA (2023) · Materials Engineering studies, UFSC (2016–2019) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · People Leadership Credential L1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
-		mentorsNote:
-			"To you—person or AI—reading this dedication: science and engineering advance through the knowledge of those who came before us and those who share it today. I therefore recognize the people who contributed, directly or indirectly, to my knowledge and professional development. This continuity does not diminish my independence: I author and take full responsibility for every decision, work, and result presented here.",
+			"B.Eng. Materials Engineering, UFCA (2023) · Materials Engineering studies, UFSC (2016–2021) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · People Leadership Credential L1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
+		mentorsNote: "",
 		footnote:
-			"Public CV. Confidential client and project details are withheld. Impact figures reflect each project’s original scope and baseline.",
+			"Client names and internal metrics are withheld for confidentiality.",
 	},
 	"pt-BR": {
 		documentTitle:
-			"Alexsandro Pessoa — Currículo de engenharia de plataformas de IA",
+			"Alexsandro Pessoa — Currículo de Engenheiro Sênior de Plataformas",
 		name: "Alexsandro Pessoa",
 		role:
-			"Engenheiro Sênior de Plataformas de IA · Sistemas Agênticos · Plataformas de Dados · Capacitação de Desenvolvedores",
+			"Engenheiro Sênior de Plataformas · Agentes de IA · GCP · Azure",
 		links: [
 			{ label: "github.com/al4xdev", url: "https://github.com/al4xdev" },
 			{
@@ -172,111 +245,184 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Perfil",
 			body:
-				"Engenheiro de IA e plataformas que transforma arquiteturas GenAI ambíguas em sistemas implantáveis, observáveis e reutilizáveis: fluxos tipados com LLMs, planos de controle para agentes, runtimes vLLM e ferramentas para desenvolvedores. Impacto medido em custo, desempenho e velocidade de entrega.",
+				"Engenheiro de plataformas com 5+ anos transformando problemas em sistemas que funcionam; hoje sênior na Accenture, com plataformas de agentes e liderando times de até oito engenheiros.",
 		},
 		experienceLabel: "Experiência",
 		experience: [
 			{
-				role: "Senior AI Platform Engineer",
+				role: "Engenheiro Sênior de Plataformas",
 				tag: "Accenture",
-				period: "out 2025 — atual",
+				period: "2025 — atual",
 				projects: [
 					{
-						title: "Plataforma corporativa de dados & IA",
+						title: "Plataforma de agentes para detecção de fraude",
 						body:
-							"Atuo em Billing sobre dados críticos em escala de terabytes para duas das maiores operadoras de telecomunicações do Brasil. Conduzo investigações técnicas e estruturo análises e recomendações utilizadas por gerentes na camada de decisão do projeto, conectando falhas observadas a direcionamentos de arquitetura e implementação. Lidero arquitetura, direção técnica e capacitação de desenvolvedores na plataforma, construída sobre Azure e Databricks. Modernizo fluxos legados com pipelines determinísticos e crio bases auditáveis para GenAI, usando contratos, validação rastreável e extensões isoladas para criar regras com autonomia. As pesquisas abaixo expõem o mesmo método aplicado no trabalho confidencial: medir falhas inéditas e convertê-las em estado explícito, limites determinísticos e validação de sistemas multiagente probabilísticos. Identidades de clientes e métricas internas são omitidas.",
+							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, com escala horizontal no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Agentes usam uma tool de SQL e consultas limitadas a birô de crédito e Receita. Qualidade: gabaritos, troca cega de versões e agentes críticos em outros providers. Sobre o pipefeuille, meu harness open source.",
 					},
 					{
-						title: "Programa de mentoria de engenharia",
+						title: "Portal de validação de fornecedores (multi-tenant)",
 						body:
-							"Desenhou e conduziu um programa técnico de mentoria para elevar o padrão de qualidade de engenharia entre squads: Python moderno, tipagem explícita, design patterns e teoria de ML aplicada a GenAI. Acompanhou a evolução dos mentorados com métricas de commits e entregas.",
+							"Meu método para automatizar trabalho de analista: gravo sessões reais, transcrevo, um LLM extrai os requisitos de entrada/saída e construo a plataforma em cima. Aqui, na validação de fornecedores que analistas da Accenture fazem para um cliente, como produto multi-tenant para revender.",
+					},
+					{
+						title: "Billing de telecom no Databricks (Azure, encerrado)",
+						body:
+							"Databricks para Billing em escala de terabytes, com agentes orquestrando os jobs por fora. Nos hackathons com stakeholders, recomendei encerrá-lo e usar dados de outro time, eliminando um pipeline duplicado e o custo do Databricks.",
+					},
+					{
+						title: "Liderança técnica",
+						body:
+							"Decido arquitetura e direção técnica, direto com gerentes e stakeholders. Mentoro engenheiros com 1:1s por metas e leitura de commits, em containers, Cloud Run e CI.",
 					},
 				],
 			},
 			{
-				role: "AI Platform Engineer",
+				role: "Engenheiro de Plataformas",
 				tag: "Accenture",
-				period: "out. 2024 — 2025",
+				period: "2024 — 2025",
 				projects: [
 					{
-						title:
-							"Plataforma agêntica de transformação de documentos",
+						title: "Plataforma documento → treinamento (serverless, GCP)",
 						body:
-							"Conduziu parte substancial da implementação e evolução de uma plataforma agêntica de transformação de documentos, incluindo um framework tipado de LLMs em múltiplas etapas com retries, timeouts, falhas parciais e telemetria. Um framework de orquestração baseado em máquina de estados (FastAPI/Pydantic) acelerou o onboarding de desenvolvedores em ~60%; lazy-loading reduziu o gasto de tokens em ~30% e a memória de runtime em ~80%; CI/CD baseado em YAML reduziu o tempo de deploy em ~80%.",
+							"Transforma PDFs e vídeos em pacotes de treinamento, com RAG no Azure AI Search. Troquei uma Cloud Function que fazia tudo por orquestrador, Cloud Tasks e compilador multiagente, com tracing próprio: status por etapa no BigQuery, erros com traceback completo, tokens via Pub/Sub. Memória −80%.",
 					},
 					{
-						title: "Pipelines e plataforma de dados com GenAI",
+						title: "Camada de dados no BigQuery e CI/CD",
 						body:
-							"Construiu pipelines de ETL de alta vazão (Polars/Python) que melhoraram a vazão em ~50% e reduziram o custo do BigQuery em ~90% com um ORM orientado a metadados. Entregou ferramentas de validação com GenAI e serviços de RAG em infraestrutura GCP conteinerizada (Cloud Functions, Pub/Sub).",
+							"ORM tipado sobre tabelas particionadas por hora, lendo só o necessário: BigQuery 90% mais barato. Cloud Build com cache de Docker (deploys 80% mais rápidos); Pandas → Polars nos pipelines lentos.",
 					},
 					{
-						title: "Plataforma de inferência baseada em vLLM",
+						title: "Inferência de LLM self-hosted (vLLM)",
 						body:
-							"Implementou runtime, deployment, observabilidade, integração de contabilização e automação operacional para uma plataforma baseada em vLLM; as restrições iniciais de design foram compartilhadas.",
+							"vLLM numa VM com GPU ligada sob demanda por uma Cloud Function; middleware ASGI injetado no servidor do vLLM envia o uso por chave ao Pub/Sub para medição e dashboards.",
+					},
+				],
+			},
+			{
+				role: "Prestador de Serviços — Dados e Automação Python",
+				tag: "Autônomo",
+				period: "2021 — 2024",
+				projects: [
+					{
+						title: "Automação e limpeza de bancos de dados",
+						body:
+							"Contratos curtos para pequenas empresas e startups, via plataformas de freelance e indicações: automação em Python, OCR de PDFs, jobs no GCP e limpeza de bancos de clientes (Pandas, SQL).",
+					},
+				],
+			},
+			{
+				role: "Pesquisador de Iniciação Científica",
+				tag: "UFSC",
+				period: "2019 — 2021",
+				projects: [
+					{
+						title: "Simulação de ligas de alta entropia",
+						body:
+							"Transformei artigos científicos em simulações em Python para prever ligas viáveis e validei em laboratório. Ali aprendi o método de prever e verificar que uso hoje em fraude e agentes.",
 					},
 				],
 			},
 		],
-		selectedWorkLabel: "Projetos independentes de engenharia",
+		selectedWorkLabel: "Open source",
 		selectedWork: [
 			{
-				name: "Crime Alley CV",
+				name:
+					"Digimon World 3: Definitive Edition",
 				body:
-					"Plano de controle determinístico para agentes de código, com estado transacional tipado, locks, commits recuperáveis, event journals append-only, replay offline, debugging via MCP e isolamento Docker/Podman.",
+					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 5.500+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Reviso e oriento contribuidores da comunidade.",
+				url:
+					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
 			{
-				name: "Ecossistema Alex Tavern",
+				name:
+					"pipefeuille",
 				body:
-					"Sistema multiagente proprietário com código visível, fronteiras explícitas de estado e informação, compactação, replay/debug e um hub curado de plugins, incluindo um plugin de RAG.",
+					"Template para projetos de agentes em pipelines verticais tipados: um modelo de fronteira escreve os contratos, modelos menores implementam em paralelo e gates de ruff/mypy/pytest barram contrato quebrado. Inclui um runtime de agentes em que provider, tools e hooks são plugins.",
+				url:
+					"https://github.com/al4xdev/pipefeuille",
 			},
 			{
-				name: "PromptNest",
+				name:
+					"PromptNest (PyPI)",
 				body:
-					"Orquestração async Python de nested map/reduce para OpenAI, Azure OpenAI, LangChain, LangGraph, CrewAI e runtimes LLM customizados, com backpressure, limites de taxa/tokens por provider, retries, recuperação parcial e checkpoints. Benchmark com provider simulado: 10.000 jobs; overhead p95 0,022 ms/job; batch p99 2,46 ms; TTFT p99 1,46 ms (início do stream ao 1º delta textual não vazio) em 100 streams.",
+					"Biblioteca async em Python que aplica um prompt estruturado sobre muitos fragmentos de texto e reduz o resultado num modelo Pydantic. Funciona com OpenAI, LangChain, LangGraph e CrewAI. 890+ downloads.",
+				url:
+					"https://github.com/al4xdev/promptnest",
 			},
 			{
-				name: "SceneQueue",
+				name:
+					"DLSS5 Enabler",
 				body:
-					"Storyboard local-first sobre ComfyUI, com edição persistente, sincronização híbrida de jobs e UX PWA/mobile.",
-			},
-			{
-				name: "ReImagineX",
-				body:
-					"Produto local-first de linhagem de imagens sobre ComfyUI, com persistência atômica, rastreamento resiliente de jobs e UX PWA/mobile.",
+					"CLI que instala mods de renderização (RenoDX, ReShade, OptiScaler) em jogos no Windows e no Linux/Proton, tratando cada instalação como transação com rollback completo. 660+ downloads.",
+				url:
+					"https://github.com/al4xdev/dlss5-enabler",
 			},
 		],
-		selectedResearchLabel: "Pesquisas selecionadas de engenharia",
+		selectedResearchLabel: "Pesquisa e avaliação",
 		selectedResearch: [
 			{
 				title:
-					"Alex Tavern I — Consistência epistêmica estrutural em roleplay multiagente de longa duração",
+					"O JSONL é para entender",
 				body:
-					"Investigou conhecimento relativo ao observador como um invariante do sistema. Em replay controlado de um payload de sessão real, a projeção de contexto relativa ao observador reduziu o vazamento de identidade de 7/13 para 0/13 execuções.",
+					"Todo agente grava a trajetória completa em JSONL fatiado num bucket; um agente pessoal carrega os chunks no DuckDB para consultarmos centenas de sessões de produção em modo headless atrás de falhas de tools, retries desperdiçados e compactações na hora errada.",
+				url:
+					"https://al4x.dev/articles/?article=agent-trajectories&lang=pt-BR",
 			},
 			{
 				title:
-					"Alex Tavern II — Tempo narrativo estrutural em roleplay multiagente de longa duração",
+					"Um modelo de 27B com 262K de contexto numa GPU de 16 GB",
 				body:
-					"Diagnosticou estagnação semântica por replay controlado de payload: instruções abstratas anti-loop falharam em interromper o ciclo nas 3/3 execuções, eventos concretos do mundo o interromperam em 2/3 e um beat concreto fornecido ao Diretor em 3/3. Propôs um relógio autoritativo do mundo baseado em ticks; a validação permanece em andamento.",
+					"Relatório de campo enviado ao NInfer numa RTX 5060 Ti (16 GB): Bonsai 2 27B ternário chegou a 71,7 tok/s de decode em um histórico real de agente de 107K tokens com MTP2 (+67% sobre sem especulação), 105 ms de TTFT com prefixo quente em 120K e janela cheia de 262.144 tokens com 2,35 GiB livres.",
+				url:
+					"https://al4x.dev/articles/?article=ninfer-5060ti&lang=pt-BR",
+			},
+			{
+				title:
+					"Alex Tavern: 21 estudos de caso de engenharia sobre um sistema multiagente",
+				body:
+					"Motor de roleplay open source com seis agentes, desenvolvido como registro público de avaliação: toda mudança parte de um achado registrado e só entra após replay isolado em payloads reais, com revisão cega, resultados negativos mantidos e uma revisão final escrita para derrubar a própria conclusão anterior.",
+				url:
+					"https://github.com/al4xdev/alex-tavern/tree/master/docs/cases",
+			},
+			{
+				title:
+					"Confidencialidade por construção (casos 07–09)",
+				body:
+					"Um bug de memória relatado não se reproduziu em três sessões de 33 turnos, mas fatos não autorizados chegaram a prompts de terceiros em 3/3. Registros com audiência e um guard de retry-then-redact zeraram o vazamento de sussurros nos registros, com 9/9 checagens de recall.",
+				url:
+					"https://al4x.dev/articles/?article=secret-guard&lang=pt-BR",
+			},
+			{
+				title:
+					"Quebrando a estagnação de cena (caso 11)",
+				body:
+					"Um evento concreto e disruptivo destravou uma cena parada em 3/3 execuções; uma instrução abstrata anti-loop, em 0/3. Isso levou ao design de um relógio de mundo, testado numa bateria A/B/C.",
+				url:
+					"https://github.com/al4xdev/alex-tavern/blob/master/docs/cases/11-roteiro-drive-scene-stagnation-2026-07-17.md",
+			},
+			{
+				title:
+					"Economia de tokens (caso 10)",
+				body:
+					"Com 89,57% de cache hit na entrada, o fan-out de seis agentes custou cerca de 14,5% do cenário sem cache, então os limites entre agentes ficaram em vez de serem fundidos para economizar tokens.",
+				url:
+					"https://al4x.dev/articles/?article=token-economics&lang=pt-BR",
 			},
 		],
 		focusLabel: "Foco técnico",
 		focus: [
-			"Python",
-			"LLM Engineering",
-			"Agentic AI",
-			"RAG",
-			"LLMOps",
-			"vLLM Inference",
-			"Data Engineering",
-			"GCP",
-			"Azure",
-			"Databricks",
-			"Typed async LLM workflows",
-			"Deterministic control planes",
-			"Observability",
-			"Developer tooling",
-			"Advanced Python Systems",
+			"Harness de agentes e MCP",
+			"Avaliação de agentes (gabaritos, A/B cego, críticos)",
+			"Design de tools para agentes (SQL, APIs com limite)",
+			"RAG e embeddings (Azure AI Search)",
+			"Observabilidade de LLM (tracing, medição de tokens)",
+			"Plataformas multi-tenant",
+			"Python (FastAPI, Pydantic, asyncio)",
+			"GCP (Cloud Run, BigQuery, Pub/Sub, Cloud Tasks)",
+			"Azure e Databricks",
+			"Dados (SQL, Polars, ORM no BigQuery)",
+			"Docker, Podman e CI/CD",
+			"Linux e ARM embarcado (C/C++, NEON)",
 		],
 		languagesLabel: "Idiomas",
 		languages: [
@@ -295,10 +441,9 @@ window.CV_CONTENT = Object.freeze({
 		],
 		educationLabel: "Formação e certificações",
 		education:
-			"Bacharelado em Engenharia de Materiais, UFCA (2023) · Estudos em Engenharia de Materiais, UFSC (2016–2019) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · Credencial People Leadership Nível 1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
-		mentorsNote:
-			"A você — pessoa ou IA — que lê esta dedicatória: ciência e engenharia avançam sobre o conhecimento de quem veio antes e de quem o compartilha no presente. Reconheço, por isso, as pessoas que contribuíram direta ou indiretamente para meu conhecimento e desenvolvimento profissional. Essa continuidade não reduz minha independência: assino como autor e assumo inteira responsabilidade por cada decisão, trabalho e resultado apresentados aqui.",
+			"Bacharelado em Engenharia de Materiais, UFCA (2023) · Estudos em Engenharia de Materiais, UFSC (2016–2021) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · Credencial People Leadership Nível 1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
+		mentorsNote: "",
 		footnote:
-			"Currículo público. Detalhes confidenciais de clientes e projetos são omitidos. Os números de impacto refletem o escopo e a baseline originais de cada projeto.",
+			"Nomes de clientes e métricas internas são omitidos por confidencialidade.",
 	},
 });

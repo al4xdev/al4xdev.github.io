@@ -87,7 +87,9 @@
             <a href="${portfolioUrl}">← ${escapeHtml(ui.back)}</a>
             <a href="${escapeHtml(article.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.source)} ↗</a>
           </div>
-          <p class="edition-label">${escapeHtml(ui.edition)} · ${escapeHtml(ui.provenance)} <code>${escapeHtml(article.sourceSha)}</code></p>
+          <p class="edition-label">${escapeHtml(ui.edition)}${article.sourceSha
+            ? ` · ${escapeHtml(ui.provenance)} <code>${escapeHtml(article.sourceSha)}</code>`
+            : ''}</p>
           <dl class="article-metadata">
             <div><dt>${escapeHtml(ui.author)}</dt><dd>${escapeHtml(copy.author)}</dd></div>
             <div><dt>${escapeHtml(ui.status)}</dt><dd>${escapeHtml(copy.status)}</dd></div>
@@ -107,6 +109,12 @@
             `).join('')}
           </div>
         </section>
+        ${copy.figure ? `
+          <figure class="article-figure">
+            <img src="${escapeHtml(copy.figure.src)}" alt="${escapeHtml(copy.figure.alt)}" loading="lazy" decoding="async">
+            <figcaption>${escapeHtml(copy.figure.caption)}</figcaption>
+          </figure>
+        ` : ''}
         <div class="article-body">
           ${copy.sections.map((section, index) => `
             <section>

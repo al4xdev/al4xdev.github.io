@@ -29,16 +29,25 @@
       </div>
       <div class="cv-role-projects">${renderProjects(role.projects)}</div>
     </li>
-    ${index < roles.length - 1 ? '<li class="cv-timeline-end cv-timeline-company-break" aria-hidden="true"></li>' : ''}
+    ${index < roles.length - 1 && roles[index + 1].tag !== role.tag ? '<li class="cv-timeline-end cv-timeline-company-break" aria-hidden="true"></li>' : ''}
   `).join('');
 
+  const renderSystemName = (system) => (/^https:\/\//.test(system.url || '')
+    ? `<a href="${escapeHtml(system.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(system.name)}</a>`
+    : escapeHtml(system.name));
+
   const renderSystems = (systems) => systems.map((system) => `
-    <li><strong>${escapeHtml(system.name)}</strong><span>${escapeHtml(system.body)}</span></li>
+    <li><strong>${renderSystemName(system)}</strong><span>${escapeHtml(system.body)}</span></li>
   `).join('');
+
+  // Research titles link to the published evidence; only HTTPS targets become anchors.
+  const renderResearchTitle = (study) => (/^https:\/\//.test(study.url || '')
+    ? `<a href="${escapeHtml(study.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(study.title)}</a>`
+    : escapeHtml(study.title));
 
   const renderResearch = (studies) => studies.map((study) => `
     <li class="research-record">
-      <h3>${escapeHtml(study.title)}</h3>
+      <h3>${renderResearchTitle(study)}</h3>
       <p>${escapeHtml(study.body)}</p>
     </li>
   `).join('');
@@ -164,10 +173,11 @@
               <h2>${escapeHtml(cv.selectedWorkLabel)}</h2>
               <ul class="system-list">${renderSystems(cv.selectedWork)}</ul>
             </section>
+            ${cv.selectedResearch.length > 0 ? `
             <section class="cv-block cv-research">
               <h2>${escapeHtml(cv.selectedResearchLabel)}</h2>
               <ol class="research-list">${renderResearch(cv.selectedResearch)}</ol>
-            </section>
+            </section>` : ''}
           </div>
 
           <aside class="side-column">
@@ -179,11 +189,12 @@
               <h2>${escapeHtml(cv.languagesLabel)}</h2>
               <ul class="language-list">${renderLanguages(cv.languages)}</ul>
             </section>
+            ${cv.mentorsNote ? `
             <section class="cv-block cv-mentors">
               <h2>${language === 'pt-BR' ? 'Mentorado por' : 'Mentored by'}</h2>
               <div class="cv-mentor-list">${renderMentors()}</div>
               <p class="cv-mentor-note">${escapeHtml(cv.mentorsNote)}</p>
-            </section>
+            </section>` : ''}
             <section class="cv-block cv-education-block">
               <h2>${escapeHtml(cv.educationLabel)}</h2>
               <ul class="edu-list">${renderEducation(cv.education)}</ul>
