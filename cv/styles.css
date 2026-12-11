@@ -178,7 +178,7 @@ button:focus-visible {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  min-height: 44px;
+  min-height: 45px;
   transition: color var(--motion-fast) ease, transform var(--motion-fast) var(--ease-field);
 }
 
@@ -354,6 +354,10 @@ button:focus-visible {
 }
 
 .system-list strong a {
+  display: inline-block;
+  min-width: 44px;
+  min-height: 44px;
+  align-content: center;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--mineral);
@@ -388,6 +392,10 @@ button:focus-visible {
 }
 
 .research-record h3 a {
+  display: inline-block;
+  min-width: 44px;
+  min-height: 44px;
+  align-content: center;
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--mineral);
@@ -797,6 +805,13 @@ html.motion-ready [data-reveal].is-revealed {
 
   .system-list li {
     padding: 2mm 0;
+  }
+
+  .system-list strong a,
+  .research-record h3 a {
+    display: inline;
+    min-width: 0;
+    min-height: 0;
   }
 
   .research-record h3 {

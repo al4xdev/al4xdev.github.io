@@ -325,15 +325,15 @@ test('field notes form a stable 2 by 3 grid on desktop and one column on mobile'
 test('home CV summary is populated directly from canonical CV content', async ({ page }) => {
   await page.goto('/?lang=en#cv');
   await expect(page.locator('iframe, portfolio-cv')).toHaveCount(0);
-  await expect(page.locator('[data-cv-role]')).toContainText('Senior AI Platform Engineer');
-  await expect(page.locator('[data-cv-profile]')).toContainText('deployable, observable, reusable systems');
+  await expect(page.locator('[data-cv-role]')).toContainText('Senior Platform Engineer');
+  await expect(page.locator('[data-cv-profile]')).toContainText('multi-tenant agent platforms');
   await expect(page.locator('[data-cv-evidence] li')).toHaveCount(3);
   await expect(page.locator('[data-cv-current-role]')).toContainText('Accenture');
   await expect(page.locator('[data-cv-link]').first()).toHaveAttribute('href', 'cv/index.html?lang=en');
   await expect(page.locator('[data-download-cv]')).toHaveAttribute('href', 'cv/alexsandro-pessoa-cv-en.pdf');
 
   await page.locator('[data-set-language="pt-BR"]').click();
-  await expect(page.locator('[data-cv-profile]')).toContainText('implantáveis, observáveis e reutilizáveis');
+  await expect(page.locator('[data-cv-profile]')).toContainText('plataformas de agentes');
   await expect(page.locator('[data-download-cv]')).toHaveAttribute('href', 'cv/alexsandro-pessoa-cv-pt-BR.pdf');
 });
 
