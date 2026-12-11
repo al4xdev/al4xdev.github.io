@@ -355,8 +355,8 @@ button:focus-visible {
 
 .system-list strong a {
   display: inline-block;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 45px;
+  min-height: 45px;
   align-content: center;
   color: inherit;
   text-decoration: underline;
@@ -393,8 +393,8 @@ button:focus-visible {
 
 .research-record h3 a {
   display: inline-block;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 45px;
+  min-height: 45px;
   align-content: center;
   color: inherit;
   text-decoration: underline;
