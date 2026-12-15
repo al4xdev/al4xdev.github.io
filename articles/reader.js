@@ -22,7 +22,8 @@
   function renderBlock(block) {
     if (typeof block === 'string') return `<p>${inline(block)}</p>`;
     if (block.h) return `<h2>${inline(block.h)}</h2>`;
-    if (block.code) return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
+    // Scrollable on narrow screens, so it must be reachable by keyboard (axe: scrollable-region-focusable).
+    if (block.code) return `<pre tabindex="0"><code>${escapeHtml(block.code)}</code></pre>`;
     if (block.table) {
       const head = block.table.head.map((cell) => `<th scope="col">${inline(cell)}</th>`).join('');
       const rows = block.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${inline(cell)}</td>`).join('')}</tr>`).join('');
