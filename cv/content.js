@@ -51,7 +51,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Technical leadership",
 						body:
-							"Own architecture and technical decisions, working directly with managers and stakeholders. CI/CD under LGPD compliance: Black Duck, SAST and DAST, uv and npm audits (Python, Angular) and strict-mode linters, since agents write much of the code. Mentor engineers through goal-based 1:1s and commit reviews.",
+							"Own architecture decisions with managers and stakeholders. CI/CD under LGPD: Black Duck, SAST and DAST, uv and npm audits (Python, Angular) and strict-mode linters, since agents write much of the code. Mentor engineers via goal-based 1:1s and commit reviews; one of Accenture’s Inspiring Leaders 2026.",
 					},
 				],
 			},
@@ -126,7 +126,7 @@ window.CV_CONTENT = Object.freeze({
 				name:
 					"Digimon World 3: Definitive Edition",
 				body:
-					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 5,500+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. Requires your own copy of the game; the repo ships no game assets. I review and guide community contributors.",
+					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 5,500+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. Cloud saves and crash reports on Cloudflare Workers + D1 (TypeScript). Requires your own copy of the game; the repo ships no game assets. I review and guide community contributors.",
 				url:
 					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
@@ -283,7 +283,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Liderança técnica",
 						body:
-							"Decido arquitetura e direção técnica, direto com gerentes e stakeholders. CI/CD sob LGPD: Black Duck, SAST e DAST, auditoria com uv e npm (Python, Angular) e linters em modo estrito, já que agentes escrevem boa parte do código. Mentoro engenheiros com 1:1s por metas e leitura de commits.",
+							"Decido arquitetura com gerentes e stakeholders. CI/CD sob LGPD: Black Duck, SAST e DAST, auditoria com uv e npm (Python, Angular) e linters estritos, pois agentes escrevem boa parte do código. Mentoro engenheiros com 1:1s por metas e revisão de commits; um dos Líderes Inspiradores 2026 da Accenture.",
 					},
 				],
 			},
@@ -358,7 +358,7 @@ window.CV_CONTENT = Object.freeze({
 				name:
 					"Digimon World 3: Definitive Edition",
 				body:
-					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 5.500+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Requer a cópia do próprio jogador; o repositório não contém assets do jogo. Reviso e oriento contribuidores da comunidade.",
+					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 5.500+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Saves na nuvem e relatórios de crash em Cloudflare Workers + D1 (TypeScript). Requer a cópia do próprio jogador; o repositório não contém assets do jogo. Reviso e oriento contribuidores da comunidade.",
 				url:
 					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
