@@ -4,7 +4,7 @@ Keep task plans in `plans/` when the user requests a written plan. Record durabl
 tracked documentation rather than hidden session context.
 
 The site is forward-only and dependency-free unless the user explicitly changes that decision.
-Preserve the bilingual language entrance, interactive system constellation, accessibility,
+Preserve the bilingual browser-language detection and switcher, interactive system constellation, accessibility,
 responsive behavior, and reduced-motion support.
 
 For public CV updates, follow `cv/AGENTS.md` and `docs/cv-editor.md`. Native DSH exposes the

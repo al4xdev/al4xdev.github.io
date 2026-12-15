@@ -1,6 +1,22 @@
 (() => {
   const content = window.CV_CONTENT;
-  let language = new URLSearchParams(window.location.search).get('lang') === 'pt-BR' ? 'pt-BR' : 'en';
+  function detectPreferredLanguage() {
+    const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language];
+    for (const locale of candidates) {
+      if (typeof locale !== 'string') continue;
+      const normalized = locale.trim().toLowerCase();
+      if (normalized === 'pt' || normalized.startsWith('pt-')) return 'pt-BR';
+      if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
+    }
+    return 'en';
+  }
+
+  const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+  let language = ['en', 'pt-BR'].includes(requestedLanguage)
+    ? requestedLanguage
+    : detectPreferredLanguage();
   let revealObserver = null;
 
   const escapeHtml = (value) => String(value)

@@ -41,7 +41,7 @@ test('interface translations are complete and used keys exist in both locales', 
   }
 });
 
-test('public language state is URL-only and legacy storage is removed', async () => {
+test('public language state uses URL override with browser-locale fallback and removes legacy storage', async () => {
   const [app, html, articleReader, cvRenderer] = await Promise.all([
     read('app.js'),
     read('index.html'),
@@ -51,7 +51,10 @@ test('public language state is URL-only and legacy storage is removed', async ()
   assert.match(app, /localStorage\.removeItem\('ap-portfolio-language'\)/);
   assert.doesNotMatch(app, /localStorage\.(?:getItem|setItem)/);
   assert.doesNotMatch(`${app}\n${articleReader}\n${cvRenderer}`, /startViewTransition|::view-transition/);
-  assert.match(html, /initialLanguage === 'en' \|\| initialLanguage === 'pt-BR'/);
+  assert.doesNotMatch(html, /language-gate/);
+  assert.match(app, /navigator\.languages/);
+  assert.match(articleReader, /navigator\.languages/);
+  assert.match(cvRenderer, /navigator\.languages/);
   assert.doesNotMatch(app, /nextLanguage === 'pt'/);
 });
 

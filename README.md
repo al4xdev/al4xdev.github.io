@@ -13,9 +13,9 @@ Open <http://127.0.0.1:8080>.
 
 ## Project structure
 
-- `index.html`: semantic page and language entrance.
+- `index.html`: semantic bilingual portfolio page.
 - `styles.css`: Systems Fieldboard visual system and responsive behavior.
-- `app.js`: bilingual content, project data, language persistence, and constellation interaction.
+- `app.js`: bilingual content, project data, browser-language detection, and constellation interaction.
 - `cv/`: isolated bilingual CV mini-application with responsive screen rendering and fixed A4
   export layout. Ordinary career-content edits belong in `cv/content.js`.
 - `articles/`: bilingual curated field-note reader; original GitHub documents remain linked as

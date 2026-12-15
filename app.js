@@ -73,7 +73,7 @@ const STRINGS = {
     qualityPrefix: 'Integrity check:',
     qualitySuffix: 'automated tests cover the public experience.',
     qualityDeploy: 'Inspect the latest deployment',
-    changeLanguage: 'Change language',
+    changeLanguage: 'Português',
     backToTop: 'Back to top ↑',
     footerNav: 'Footer navigation',
     github: 'Repository',
@@ -154,7 +154,7 @@ const STRINGS = {
     qualityPrefix: 'Verificação de integridade:',
     qualitySuffix: 'testes automatizados cobrem a experiência pública.',
     qualityDeploy: 'Inspecionar o último deploy',
-    changeLanguage: 'Trocar idioma',
+    changeLanguage: 'English',
     backToTop: 'Voltar ao topo ↑',
     footerNav: 'Navegação do rodapé',
     github: 'Repositório',
@@ -275,12 +275,28 @@ const PROJECTS = {
 };
 
 const projectOrder = ['alex-tavern', 'scenequeue', 'promptnest', 'crime-alley', 'tavern-plugins', 'reimaginex'];
-const body = document.body;
-const gate = document.querySelector('#language-gate');
-const shell = document.querySelector('#site-shell');
 const panel = document.querySelector('#inspection-panel');
 let language = 'en';
 let activeProject = 'alex-tavern';
+
+function detectPreferredLanguage() {
+  const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+    ? navigator.languages
+    : [navigator.language];
+  for (const locale of candidates) {
+    if (typeof locale !== 'string') continue;
+    const normalized = locale.trim().toLowerCase();
+    if (normalized === 'pt' || normalized.startsWith('pt-')) return 'pt-BR';
+    if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
+  }
+  return 'en';
+}
+
+function resolveInitialLanguage() {
+  const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
+  if (['en', 'pt-BR'].includes(requestedLanguage)) return requestedLanguage;
+  return detectPreferredLanguage();
+}
 
 function removeLegacyLanguagePreference() {
   try {
@@ -452,47 +468,12 @@ function setLanguage(nextLanguage, syncUrl = true) {
   renderProject(activeProject, false);
 }
 
-function showSite() {
-  document.documentElement.dataset.preview = 'site';
-  body.dataset.state = 'site';
-  gate.setAttribute('aria-hidden', 'true');
-  shell.setAttribute('aria-hidden', 'false');
-}
-
-function showGate() {
-  delete document.documentElement.dataset.preview;
-  body.dataset.state = 'gate';
-  gate.setAttribute('aria-hidden', 'false');
-  shell.setAttribute('aria-hidden', 'true');
-}
-
-function enterExperience(nextLanguage) {
-  setLanguage(nextLanguage);
-  showSite();
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    shell.classList.add('entering');
-    window.setTimeout(() => shell.classList.remove('entering'), 360);
-  }
-  document.querySelector('.identity-mark').focus({ preventScroll: true });
-}
-
-function reopenLanguageGate() {
-  updateLanguageUrl(null);
-  showGate();
-  const currentChoice = gate.querySelector(`[data-choose-language="${language}"]`);
-  currentChoice?.focus({ preventScroll: true });
-}
-
-document.querySelectorAll('[data-choose-language]').forEach((button) => {
-  button.addEventListener('click', () => enterExperience(button.dataset.chooseLanguage));
-});
-
 document.querySelectorAll('[data-set-language]').forEach((button) => {
   button.addEventListener('click', () => setLanguage(button.dataset.setLanguage));
 });
 
-document.querySelectorAll('[data-open-language]').forEach((button) => {
-  button.addEventListener('click', reopenLanguageGate);
+document.querySelectorAll('[data-toggle-language]').forEach((button) => {
+  button.addEventListener('click', () => setLanguage(language === 'pt-BR' ? 'en' : 'pt-BR'));
 });
 
 document.querySelectorAll('[data-project]').forEach((node) => {
@@ -518,14 +499,7 @@ document.querySelectorAll('[data-project]').forEach((node) => {
 });
 
 removeLegacyLanguagePreference();
-const requestedLanguage = new URLSearchParams(window.location.search).get('lang');
-if (['en', 'pt-BR'].includes(requestedLanguage)) {
-  setLanguage(requestedLanguage, false);
-  showSite();
-} else {
-  setLanguage('en', false);
-  showGate();
-}
+setLanguage(resolveInitialLanguage(), false);
 renderProject(activeProject, false);
 
 function initializeScrollMotion() {

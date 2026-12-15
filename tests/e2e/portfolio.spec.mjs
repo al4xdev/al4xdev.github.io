@@ -41,19 +41,36 @@ function horizontalOverflow(page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
 
-test('URL is the only language contract and the legacy preference is removed', async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => localStorage.setItem('ap-portfolio-language', 'pt-BR'));
-  await page.reload();
-  await expect(page.locator('#language-gate')).toBeVisible();
-  await expect(page.locator('.site-shell')).toBeHidden();
-  expect(await page.evaluate(() => localStorage.getItem('ap-portfolio-language'))).toBeNull();
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(720);
+test('browser locale sets default language across routes, URL overrides it, and legacy storage is removed', async ({ browser }) => {
+  const ptContext = await browser.newContext({ locale: 'pt-BR' });
+  const ptPage = await ptContext.newPage();
+  await ptPage.goto('/');
+  await ptPage.evaluate(() => localStorage.setItem('ap-portfolio-language', 'en'));
+  await ptPage.reload();
+  await expect(ptPage.locator('.site-shell')).toBeVisible();
+  await expect(ptPage.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(ptPage.locator('#notes-title')).toHaveText('Pesquisa faz parte da construção.');
+  expect(await ptPage.evaluate(() => localStorage.getItem('ap-portfolio-language'))).toBeNull();
 
-  await page.locator('[data-choose-language="en"]').click();
-  await expect(page).toHaveURL(/\?lang=en$/);
-  await expect(page.locator('.site-shell')).toBeVisible();
-  await expect(page.locator('#language-gate')).toBeHidden();
+  await ptPage.goto('/?lang=en');
+  await expect(ptPage.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(ptPage.locator('#notes-title')).toHaveText('Research is part of the build.');
+
+  await ptPage.goto('/articles/?article=token-economics');
+  await expect(ptPage.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(ptPage.locator('[data-language="pt-BR"]')).toHaveAttribute('aria-pressed', 'true');
+
+  await ptPage.goto('/cv/index.html');
+  await expect(ptPage.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await expect(ptPage.locator('[data-cv-language="pt-BR"]')).toHaveAttribute('aria-pressed', 'true');
+  await ptContext.close();
+
+  const frContext = await browser.newContext({ locale: 'fr-FR' });
+  const frPage = await frContext.newPage();
+  await frPage.goto('/');
+  await expect(frPage.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(frPage.locator('#notes-title')).toHaveText('Research is part of the build.');
+  await frContext.close();
 });
 
 test('valid URL enters directly and language changes preserve the hash', async ({ page }) => {
@@ -68,10 +85,9 @@ test('valid URL enters directly and language changes preserve the hash', async (
   );
   await expect(page.locator('[data-cv-link]').first()).toHaveAttribute('href', 'cv/index.html?lang=pt-BR');
 
-  await page.locator('[data-open-language]').click();
-  await expect(page).toHaveURL(/\/#notes$/);
-  await expect(page.locator('#language-gate')).toBeVisible();
-  await expect(page.locator('.site-shell')).toBeHidden();
+  await page.locator('[data-toggle-language]').click();
+  await expect(page).toHaveURL(/\?lang=en#notes$/);
+  await expect(page.locator('#notes-title')).toHaveText('Research is part of the build.');
 });
 
 test('constellation cases are actionable by mouse and keyboard', async ({ page }) => {
@@ -481,7 +497,6 @@ test('no-JavaScript fallback remains readable', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.locator('.noscript-content')).toBeVisible();
-  await expect(page.locator('.language-gate')).toBeHidden();
   await expect(page.locator('#cv')).toBeVisible();
   expect(await horizontalOverflow(page)).toBe(0);
   await context.close();

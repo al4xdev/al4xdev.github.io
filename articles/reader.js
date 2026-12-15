@@ -3,7 +3,23 @@
   const articles = window.ARTICLE_CONTENT;
   const requestedId = parameters.get('article');
   const articleId = Object.hasOwn(articles, requestedId) ? requestedId : 'token-economics';
-  let language = parameters.get('lang') === 'pt-BR' ? 'pt-BR' : 'en';
+  function detectPreferredLanguage() {
+    const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language];
+    for (const locale of candidates) {
+      if (typeof locale !== 'string') continue;
+      const normalized = locale.trim().toLowerCase();
+      if (normalized === 'pt' || normalized.startsWith('pt-')) return 'pt-BR';
+      if (normalized === 'en' || normalized.startsWith('en-')) return 'en';
+    }
+    return 'en';
+  }
+
+  const requestedLanguage = parameters.get('lang');
+  let language = ['en', 'pt-BR'].includes(requestedLanguage)
+    ? requestedLanguage
+    : detectPreferredLanguage();
   const container = document.querySelector('#article');
   let revealObserver = null;
 

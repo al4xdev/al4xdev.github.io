@@ -7,28 +7,11 @@
   <meta name="theme-color" content="#f3f5f2">
   <title>Alexsandro Pessoa — Systems portfolio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317201e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='24' fill='%23f3f5f2'%3EAP%3C/text%3E%3C/svg%3E">
-  <script>
-    const initialLanguage = new URLSearchParams(window.location.search).get('lang');
-    if (initialLanguage === 'en' || initialLanguage === 'pt-BR') {
-      document.documentElement.dataset.preview = 'site';
-    }
-  </script>
   <link rel="stylesheet" href="styles.css">
   <noscript>
     <style>
-      .language-gate,
       .systems-workspace {
         display: none !important;
-      }
-
-      .site-shell {
-        display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-      }
-
-      body {
-        overflow: auto !important;
       }
     </style>
   </noscript>
@@ -36,35 +19,10 @@
   <script src="mentors/content.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body data-state="gate">
+<body>
   <a class="skip-link" href="#systems" data-i18n="skip">Skip to systems</a>
 
-  <section class="language-gate" id="language-gate" aria-labelledby="gate-title" aria-describedby="gate-copy">
-    <div class="gate-mark" aria-hidden="true">
-      <span>AP</span>
-      <span>SYS</span>
-    </div>
-    <div class="gate-copy">
-      <p class="gate-kicker">INITIAL COORDINATE / COORDENADA INICIAL</p>
-      <h1 id="gate-title">Choose how this system speaks.</h1>
-      <p id="gate-copy">The same work, read from your side of the screen.</p>
-    </div>
-    <div class="language-choices" role="group" aria-label="Choose language / Escolha o idioma">
-      <button class="language-choice" type="button" data-choose-language="pt-BR">
-        <span class="choice-index">01</span>
-        <span class="choice-name">Português</span>
-        <span class="choice-note">Entrar no portfólio</span>
-      </button>
-      <button class="language-choice" type="button" data-choose-language="en">
-        <span class="choice-index">02</span>
-        <span class="choice-name">English</span>
-        <span class="choice-note">Enter the portfolio</span>
-      </button>
-    </div>
-    <p class="gate-footnote">Language can be changed at any time / O idioma pode ser alterado a qualquer momento</p>
-  </section>
-
-  <div class="site-shell" id="site-shell" aria-hidden="true">
+  <div class="site-shell" id="site-shell">
     <header class="site-header">
       <a class="identity-mark" href="#top" aria-label="Alexsandro Pessoa, home">
         <span class="identity-initials">AP</span>
@@ -294,7 +252,7 @@
         <a href="https://github.com/al4xdev" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="cv/index.html?lang=en" data-cv-link>CV ↗</a>
         <a href="#top" data-i18n="backToTop">Back to top ↑</a>
-        <button type="button" data-open-language data-i18n="changeLanguage">Change language</button>
+        <button type="button" data-toggle-language data-i18n="changeLanguage">Português</button>
       </nav>
     </footer>
   </div>
