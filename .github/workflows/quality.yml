@@ -118,19 +118,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  deploy:
-    name: Publish verified static site
+  package:
+    name: Package verified static site
     if: github.event_name != 'pull_request'
     needs: browser
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
 
     steps:
       - name: Check out source
@@ -166,6 +162,22 @@ jobs:
         with:
           path: ./_site
 
+  # Deploy runs in its own job on purpose. In the same job as the upload,
+  # deploy-pages sometimes queried the run's artifacts before the API listed
+  # the new github-pages artifact and failed with "No artifacts named".
+  deploy:
+    name: Publish verified static site
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
