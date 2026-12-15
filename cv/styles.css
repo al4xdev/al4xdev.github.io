@@ -691,6 +691,11 @@ html.motion-ready [data-reveal].is-revealed {
 }
 
 @media print {
+  /* Body copy prints darker than on screen; the screen grey washes out on paper. */
+  :root {
+    --muted: #3a4542;
+  }
+
   /* The timeline may continue on page 2, split only between projects; a role
      heading never stays behind at the bottom of a page without its first project. */
   .cv-role-head {

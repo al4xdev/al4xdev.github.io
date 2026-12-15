@@ -36,7 +36,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Fraud-detection agent platform",
 						body:
-							"Multi-tenant platform for two of Brazil’s largest telecom operators, scaling horizontally on Cloud Run: 10k+ analysis requests a month, typically ~150k case rows each. Agents use one SQL tool plus rate-limited credit-bureau and tax-registry lookups. Quality: answer keys, blind A/B swaps of agent versions, and critic agents posing as analysts on other providers. Built on pipefeuille, my open-source agent harness.",
+							"Multi-tenant platform for two of Brazil’s largest telecom operators, scaling horizontally on Cloud Run: 10k+ analysis requests a month, typically ~150k case rows each. Agents use one SQL tool plus rate-limited credit-bureau and tax-registry lookups. Quality: answer keys, blind A/B swaps of agent versions, and critic agents on a different LLM provider, posing as analysts. Built on pipefeuille, the open-source agent harness I develop in my own time.",
 					},
 					{
 						title: "Supplier-validation portal (multi-tenant)",
@@ -46,7 +46,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Telecom billing on Databricks (Azure, ended)",
 						body:
-							"Set up Databricks for terabyte-scale billing data, with agents orchestrating jobs from outside; near go-live it was processing its first billing cycles. In stakeholder hackathons, I recommended retiring it for another team’s existing data, dropping a duplicate pipeline and its Databricks cost.",
+							"Set up Databricks for terabyte-scale billing data, with agents orchestrating jobs from outside; near go-live it was processing its first billing cycles. In stakeholder hackathons, I recommended retiring it in favor of another team’s existing pipeline, dropping the duplicate and its Databricks cost.",
 					},
 					{
 						title: "Technical leadership",
@@ -66,14 +66,14 @@ window.CV_CONTENT = Object.freeze({
 							"Turns PDFs and videos into training packages, with RAG on Azure AI Search. Replaced a catch-all Cloud Function with an orchestrator, Cloud Tasks and a multi-agent compiler, plus my own tracing (step status in BigQuery, tracebacks, token metering). Lazy-loaded libraries: memory −80%; onboarding weeks faster.",
 					},
 					{
-						title: "BigQuery data layer & CI/CD",
-						body:
-							"Typed BigQuery ORM over hourly-partitioned tables, so queries scan only what they need: 90% lower cost. Cloud Build CI/CD with Docker layer caching (80% faster deploys); moved slow Pandas pipelines to Polars.",
-					},
-					{
 						title: "Self-hosted LLM inference (vLLM)",
 						body:
 							"vLLM on a GPU VM that a Cloud Function starts on demand; patched vLLM’s API server with ASGI middleware that streams per-key usage to Pub/Sub for metering and dashboards.",
+					},
+					{
+						title: "BigQuery data layer & CI/CD",
+						body:
+							"Typed BigQuery ORM over hourly-partitioned tables, so queries scan only what they need: 90% lower cost. Cloud Build CI/CD with Docker layer caching (80% faster deploys); moved slow Pandas pipelines to Polars.",
 					},
 				],
 			},
@@ -85,7 +85,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Serverless mini-SaaS for law firms and clinics",
 						body:
-							"20+ small clients, often as the back end behind another developer’s front end. Mapped each office’s daily routine and automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage and Firestore push, sized to GCP’s free tier so most clients paid nothing for infra.",
+							"20+ small clients, often as the back end behind another developer’s front end. Mapped each office’s daily routine and automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage, Firestore and FCM push notifications, kept inside GCP’s free tier by dynamic quotas I built that paused services before the limit, so most clients paid nothing for infra.",
 					},
 					{
 						title: "Zero-cost booking sites for clinics",
@@ -116,19 +116,19 @@ window.CV_CONTENT = Object.freeze({
 		selectedWork: [
 			{
 				name:
-					"Digimon World 3: Definitive Edition",
-				body:
-					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 5,500+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. I review and guide community contributors.",
-				url:
-					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
-			},
-			{
-				name:
 					"pipefeuille",
 				body:
 					"Template for agent projects as typed vertical pipelines: a frontier model drafts the contracts, smaller models implement in parallel, and ruff/mypy/pytest gates reject broken contracts. Includes an agent runtime where provider, tools and hooks are plugins.",
 				url:
 					"https://github.com/al4xdev/pipefeuille",
+			},
+			{
+				name:
+					"Digimon World 3: Definitive Edition",
+				body:
+					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 5,500+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. Requires your own copy of the game; the repo ships no game assets. I review and guide community contributors.",
+				url:
+					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
 			{
 				name:
@@ -224,8 +224,8 @@ window.CV_CONTENT = Object.freeze({
 			{
 				name: "English",
 				level: "C2",
-				certification: "goFLUENT ECEFR SET",
-				date: "Apr 2025",
+				certification: "goFLUENT · CEFR",
+				date: "Aug 2025",
 			},
 		],
 		educationLabel: "Education & certifications",
@@ -266,7 +266,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Plataforma de agentes para detecção de fraude",
 						body:
-							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, com escala horizontal no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Agentes usam uma tool de SQL e consultas limitadas a birô de crédito e Receita. Qualidade: gabaritos, troca cega de versões e agentes críticos em outros providers. Sobre o pipefeuille, meu harness open source.",
+							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, com escala horizontal no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Agentes usam uma tool de SQL e consultas limitadas a birô de crédito e Receita. Qualidade: gabaritos, troca cega de versões e agentes críticos em outro provider de LLM, fazendo papel de analista. Sobre o pipefeuille, harness open source que desenvolvo no meu tempo livre.",
 					},
 					{
 						title: "Portal de validação de fornecedores (multi-tenant)",
@@ -276,7 +276,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Billing de telecom no Databricks (Azure, encerrado)",
 						body:
-							"Databricks para Billing em escala de terabytes, com agentes orquestrando os jobs por fora; perto do go-live já processava os primeiros ciclos. Nos hackathons com stakeholders, recomendei encerrá-lo e usar dados de outro time, eliminando um pipeline duplicado e o custo do Databricks.",
+							"Databricks para Billing em escala de terabytes, com agentes orquestrando os jobs por fora; perto do go-live já processava os primeiros ciclos. Nos hackathons com stakeholders, recomendei encerrá-lo em favor do pipeline já existente de outro time, eliminando a duplicação e o custo do Databricks.",
 					},
 					{
 						title: "Liderança técnica",
@@ -296,14 +296,14 @@ window.CV_CONTENT = Object.freeze({
 							"Transforma PDFs e vídeos em pacotes de treinamento, com RAG no Azure AI Search. Troquei uma Cloud Function que fazia tudo por orquestrador, Cloud Tasks e compilador multiagente, com tracing próprio (status por etapa no BigQuery, tracebacks, tokens via Pub/Sub). Libs pesadas com lazy loading: memória −80%.",
 					},
 					{
-						title: "Camada de dados no BigQuery e CI/CD",
-						body:
-							"ORM tipado sobre tabelas particionadas por hora, lendo só o necessário: BigQuery 90% mais barato. Cloud Build com cache de Docker (deploys 80% mais rápidos); Pandas → Polars nos pipelines lentos.",
-					},
-					{
 						title: "Inferência de LLM self-hosted (vLLM)",
 						body:
 							"vLLM numa VM com GPU ligada sob demanda por uma Cloud Function; middleware ASGI injetado no servidor do vLLM envia o uso por chave ao Pub/Sub para medição e dashboards.",
+					},
+					{
+						title: "Camada de dados no BigQuery e CI/CD",
+						body:
+							"ORM tipado sobre tabelas particionadas por hora, lendo só o necessário: BigQuery 90% mais barato. Cloud Build com cache de Docker (deploys 80% mais rápidos); Pandas → Polars nos pipelines lentos.",
 					},
 				],
 			},
@@ -315,7 +315,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Mini-SaaS serverless para advocacia e clínicas",
 						body:
-							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Mapeava a rotina de cada escritório e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage e push via Firestore, dentro da cota grátis do GCP: a maioria dos clientes não pagava infra.",
+							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Mapeava a rotina de cada escritório e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage, Firestore e push via FCM, mantidos na cota grátis do GCP por um sistema de cotas dinâmicas que fiz, pausando tudo antes do limite: a maioria dos clientes não pagava infra.",
 					},
 					{
 						title: "Sites de agendamento a custo zero para clínicas",
@@ -346,19 +346,19 @@ window.CV_CONTENT = Object.freeze({
 		selectedWork: [
 			{
 				name:
-					"Digimon World 3: Definitive Edition",
-				body:
-					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 5.500+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Reviso e oriento contribuidores da comunidade.",
-				url:
-					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
-			},
-			{
-				name:
 					"pipefeuille",
 				body:
 					"Template para projetos de agentes em pipelines verticais tipados: um modelo de fronteira escreve os contratos, modelos menores implementam em paralelo e gates de ruff/mypy/pytest barram contrato quebrado. Inclui um runtime de agentes em que provider, tools e hooks são plugins.",
 				url:
 					"https://github.com/al4xdev/pipefeuille",
+			},
+			{
+				name:
+					"Digimon World 3: Definitive Edition",
+				body:
+					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 5.500+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Requer a cópia do próprio jogador; o repositório não contém assets do jogo. Reviso e oriento contribuidores da comunidade.",
+				url:
+					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
 			{
 				name:
@@ -454,8 +454,8 @@ window.CV_CONTENT = Object.freeze({
 			{
 				name: "Inglês",
 				level: "C2",
-				certification: "goFLUENT ECEFR SET",
-				date: "abr. 2025",
+				certification: "goFLUENT · CEFR",
+				date: "ago. 2025",
 			},
 		],
 		educationLabel: "Formação e certificações",
