@@ -78,8 +78,8 @@ window.CV_CONTENT = Object.freeze({
 				],
 			},
 			{
-				role: "Independent Contractor — Serverless & Automation",
-				tag: "Self-employed",
+				role: "Serverless & Automation Engineer",
+				tag: "Independent Contractor",
 				period: "2021 — 2024",
 				projects: [
 					{
@@ -310,7 +310,7 @@ window.CV_CONTENT = Object.freeze({
 				],
 			},
 			{
-				role: "Prestador de Serviços — Serverless e Automação",
+				role: "Engenheiro de Serverless e Automação",
 				tag: "Autônomo",
 				period: "2021 — 2024",
 				projects: [
