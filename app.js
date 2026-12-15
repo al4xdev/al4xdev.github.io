@@ -3,20 +3,19 @@ const STRINGS = {
     skip: 'Skip to systems',
     primaryNav: 'Primary navigation',
     navSystems: 'Systems',
-    navPrinciples: 'Principles',
     navNotes: 'Field notes',
     navCv: 'CV',
-    heroEyebrow: 'AGENTIC SYSTEMS / VISUAL AI / CONTROL PLANES',
+    heroEyebrow: 'AGENT PLATFORMS / EVALS / COST CONTROL',
     heroTitle: 'I build systems where AI judgment meets <em>deterministic control.</em>',
     heroRole: 'Senior AI Platform Engineer',
-    heroLead: 'Complex ideas become usable when every decision has an owner, every boundary can be inspected, and the interface makes the system legible.',
+    heroLead: 'At Accenture I build multi-tenant agent platforms on GCP and Azure. The model is the easy part; I build the harness around it: tools, evals, tracing and cost.',
     explore: 'Explore the systems',
     mentoredBy: 'Mentored by',
     currentWork: 'Current work',
-    currentWorkValue: 'GenAI, data platforms & developer enablement',
+    currentWorkValue: 'Agent platforms for fraud detection and supplier validation',
     operatingMode: 'Operating mode',
     operatingModeValue: 'Evidence before confidence',
-    systemsEyebrow: 'SELECTED SYSTEMS / ONE CONNECTED PRACTICE',
+    systemsEyebrow: 'SELECTED SYSTEMS / OPEN SOURCE',
     systemsTitle: 'Follow the architecture, not a list of logos.',
     systemsIntro: 'Select a system to open its problem, design decision, evidence, and links beside the map.',
     mapLabel: 'Interactive map of selected projects',
@@ -30,16 +29,8 @@ const STRINGS = {
     problemLabel: 'Problem',
     decisionLabel: 'Distinctive decision',
     evidenceLabel: 'Evidence',
-    principlesEyebrow: 'REPEATED DECISIONS / ENGINEERING POSITION',
-    principlesTitle: 'The work keeps returning to three boundaries.',
-    principleOneTitle: 'Judgment lives in models. Invariants live in code.',
-    principleOneBody: 'Let models interpret and propose. Let typed contracts, state machines, and deterministic guards decide what becomes real.',
-    principleTwoTitle: 'Evidence before confidence.',
-    principleTwoBody: 'Repeated runs, negative controls, replayable logs, and explicit limitations turn an interesting result into an engineering claim.',
-    principleThreeTitle: 'Complexity needs an interface.',
-    principleThreeBody: 'A difficult workflow becomes useful when people can inspect, edit, recover, and understand the state they are changing.',
     notesEyebrow: 'PAPERS / CASE STUDIES / VALIDATION REPORTS',
-    noteTitle: 'Research is part of the build.',
+    noteTitle: 'Field notes and case studies.',
     noteBody: 'Architecture claims are published with their measurements, negative controls, failure cases, and limits. These are engineering field notes, not peer-reviewed papers unless explicitly labeled as such.',
     publicationOneMeta: 'CASE STUDY / 2026',
     publicationOneTitle: 'Token economics as an architectural enabler',
@@ -69,35 +60,31 @@ const STRINGS = {
     cvOpen: 'Open full CV',
     cvDownload: 'Download PDF',
     footerThesis: 'Curious builder turning unusual ideas into working systems.',
-    footerNote: 'Bilingual, inspectable, accessible, and backed by published evidence.',
-    qualityPrefix: 'Integrity check:',
-    qualitySuffix: 'automated tests cover the public experience.',
-    qualityDeploy: 'Inspect the latest deployment',
     changeLanguage: 'Português',
     backToTop: 'Back to top ↑',
     footerNav: 'Footer navigation',
     github: 'Repository',
     article: 'Case study',
     pypi: 'PyPI package',
+    site: 'Website',
   },
   'pt-BR': {
     skip: 'Pular para os sistemas',
     primaryNav: 'Navegação principal',
     navSystems: 'Sistemas',
-    navPrinciples: 'Princípios',
     navNotes: 'Notas de campo',
     navCv: 'CV',
-    heroEyebrow: 'SISTEMAS AGÊNTICOS / IA VISUAL / PLANOS DE CONTROLE',
+    heroEyebrow: 'PLATAFORMAS DE AGENTES / EVALS / CONTROLE DE CUSTO',
     heroTitle: 'Eu construo sistemas onde julgamento de IA encontra <em>controle determinístico.</em>',
     heroRole: 'Engenheiro Sênior de Plataformas de IA',
-    heroLead: 'Ideias complexas se tornam utilizáveis quando cada decisão tem um dono, cada fronteira pode ser inspecionada e a interface torna o sistema legível.',
+    heroLead: 'Na Accenture eu construo plataformas multi-tenant de agentes em GCP e Azure. O modelo é a parte fácil; eu construo o harness em volta dele: ferramentas, evals, tracing e custo.',
     explore: 'Explorar os sistemas',
     mentoredBy: 'Mentorado por',
     currentWork: 'Trabalho atual',
-    currentWorkValue: 'GenAI, plataformas de dados e capacitação de desenvolvedores',
+    currentWorkValue: 'Plataformas de agentes para detecção de fraude e validação de fornecedores',
     operatingMode: 'Modo de operação',
     operatingModeValue: 'Evidência antes de confiança',
-    systemsEyebrow: 'SISTEMAS SELECIONADOS / UMA PRÁTICA CONECTADA',
+    systemsEyebrow: 'SISTEMAS SELECIONADOS / CÓDIGO ABERTO',
     systemsTitle: 'Siga a arquitetura, não uma lista de logos.',
     systemsIntro: 'Selecione um sistema para abrir seu problema, decisão, evidências e links ao lado do mapa.',
     mapLabel: 'Mapa interativo dos projetos selecionados',
@@ -111,16 +98,8 @@ const STRINGS = {
     problemLabel: 'Problema',
     decisionLabel: 'Decisão distintiva',
     evidenceLabel: 'Evidência',
-    principlesEyebrow: 'DECISÕES RECORRENTES / POSIÇÃO DE ENGENHARIA',
-    principlesTitle: 'O trabalho sempre retorna a três fronteiras.',
-    principleOneTitle: 'Julgamento vive nos modelos. Invariantes vivem no código.',
-    principleOneBody: 'Modelos interpretam e propõem. Contratos tipados, máquinas de estado e guardas determinísticas decidem o que se torna real.',
-    principleTwoTitle: 'Evidência antes de confiança.',
-    principleTwoBody: 'Execuções repetidas, controles negativos, logs reproduzíveis e limitações explícitas transformam um resultado interessante numa afirmação de engenharia.',
-    principleThreeTitle: 'Complexidade precisa de uma interface.',
-    principleThreeBody: 'Um fluxo difícil se torna útil quando as pessoas conseguem inspecionar, editar, recuperar e compreender o estado que estão mudando.',
     notesEyebrow: 'PAPERS / ESTUDOS DE CASO / RELATÓRIOS DE VALIDAÇÃO',
-    noteTitle: 'Pesquisa faz parte da construção.',
+    noteTitle: 'Notas de campo e estudos de caso.',
     noteBody: 'Afirmações arquiteturais são publicadas com medições, controles negativos, casos de falha e limitações. São notas de engenharia, não papers revisados por pares, exceto quando isso estiver explícito.',
     publicationOneMeta: 'ESTUDO DE CASO / 2026',
     publicationOneTitle: 'Economia de tokens como habilitadora de arquitetura',
@@ -150,134 +129,137 @@ const STRINGS = {
     cvOpen: 'Abrir CV completo',
     cvDownload: 'Baixar PDF',
     footerThesis: 'Um construtor curioso transformando ideias incomuns em sistemas reais.',
-    footerNote: 'Bilíngue, inspecionável, acessível e sustentado por evidências publicadas.',
-    qualityPrefix: 'Verificação de integridade:',
-    qualitySuffix: 'testes automatizados cobrem a experiência pública.',
-    qualityDeploy: 'Inspecionar o último deploy',
     changeLanguage: 'English',
     backToTop: 'Voltar ao topo ↑',
     footerNav: 'Navegação do rodapé',
     github: 'Repositório',
     article: 'Estudo de caso',
     pypi: 'Pacote no PyPI',
+    site: 'Site',
   },
 };
 
 const PROJECTS = {
+  digimon: {
+    index: 'PORT / 01',
+    name: 'Digimon World 3',
+    links: [
+      { key: 'github', url: 'https://github.com/al4xdev/digimon-world-3-definitive-edition' },
+      { key: 'site', url: 'https://dw3.al4x.dev/' },
+    ],
+    en: {
+      thesis: 'A fan remaster of a PS1 RPG that runs natively, with no emulator, on PC, Android and ARM handhelds. Built to be worked on by AI agents.',
+      problem: 'A large legacy C codebase, four release targets and players reporting bugs every day, with one maintainer.',
+      decision: 'Give agents a real feedback loop: an MCP server boots the game, reads memory by symbol, takes screenshots and runs replay tests, so an agent checks its own change before it ships.',
+      evidence: '6,000+ downloads and 29 releases in the first month, 40 issues from players, CI builds for Linux, Windows, Android and PortMaster, and cloud saves and crash reports on Cloudflare Workers + D1.',
+    },
+    'pt-BR': {
+      thesis: 'Um remaster de fã de um RPG de PS1 que roda nativo, sem emulador, em PC, Android e portáteis ARM. Feito para agentes de IA trabalharem nele.',
+      problem: 'Uma base grande de C legado, quatro alvos de release e jogadores reportando bugs todo dia, com um único mantenedor.',
+      decision: 'Dar aos agentes um ciclo de feedback real: um servidor MCP inicia o jogo, lê memória por símbolo, tira screenshots e roda testes de replay, para o agente conferir a própria mudança antes do release.',
+      evidence: '6.000+ downloads e 29 releases no primeiro mês, 40 issues de jogadores, builds de CI para Linux, Windows, Android e PortMaster, e saves na nuvem e relatórios de crash em Cloudflare Workers + D1.',
+    },
+  },
+  pipefeuille: {
+    index: 'HARNESS / 02',
+    name: 'pipefeuille',
+    links: [{ key: 'github', url: 'https://github.com/al4xdev/pipefeuille' }],
+    en: {
+      thesis: 'A Python template for agent-built projects: a frontier model writes the typed contracts, smaller models fill in the bodies, and gates catch whoever breaks a contract.',
+      problem: 'Agents write a lot of code quickly. In a vague codebase their mistakes become silent bugs instead of errors they can read and fix.',
+      decision: 'Turn every broken contract into a gate error: strict mypy with no Any, ruff, pytest and architecture checks. The architecture map is generated from the code, never drawn by hand.',
+      evidence: 'A runnable template with a FastAPI adapter and an Angular client, a delegation workflow in waves, an architecture tool with tree and graph views, and the harness behind the fraud-detection platform I build at Accenture.',
+    },
+    'pt-BR': {
+      thesis: 'Um template Python para projetos construídos por agentes: um modelo de fronteira escreve os contratos tipados, modelos menores preenchem os corpos e os gates pegam quem quebra um contrato.',
+      problem: 'Agentes escrevem muito código rápido. Numa base de código vaga, os erros deles viram bugs silenciosos em vez de erros que eles conseguem ler e corrigir.',
+      decision: 'Transformar todo contrato quebrado em erro de gate: mypy estrito sem Any, ruff, pytest e checagens de arquitetura. O mapa da arquitetura é gerado a partir do código, nunca desenhado à mão.',
+      evidence: 'Um template executável com adapter FastAPI e cliente Angular, um fluxo de delegação em ondas, uma ferramenta de arquitetura com visão em árvore e em grafo, e o harness por trás da plataforma de detecção de fraude que construo na Accenture.',
+    },
+  },
   'alex-tavern': {
-    index: 'CORE / 02',
+    index: 'AGENTS / 03',
     name: 'Alex Tavern',
     links: [
       { key: 'github', url: 'https://github.com/al4xdev/alex-tavern' },
       { key: 'article', url: 'https://github.com/al4xdev/alex-tavern/blob/master/docs/cases/10-token-economics-agentic-architecture-2026-07-16.md' },
     ],
     en: {
-      thesis: 'A multi-agent roleplay engine where no model is allowed to know which character the human controls.',
-      problem: 'One omniscient Narrator becomes passive, leaks private knowledge, speaks for characters, and owns too many incompatible decisions.',
-      decision: 'Split direction, physical resolution, prose, subjective characters, perspective, and memory. Code enforces agency and perception boundaries.',
-      evidence: 'Typed events, acoustic zones, per-viewer identity ledgers, transactional undo, replayable JSONL, repeated live-provider benchmarks, and blind critics.',
+      thesis: 'A multi-agent roleplay engine where no model knows which character the human controls.',
+      problem: 'One all-knowing narrator model leaks private knowledge, speaks for the characters and makes too many decisions at once.',
+      decision: 'Split the work across blind agents (director, prose, characters, memory) and enforce who knows what in code, not in prompts.',
+      evidence: 'Typed events, per-character memory, transactional undo, replayable JSONL logs, live-provider benchmarks and published case studies that keep the negative results.',
     },
     'pt-BR': {
-      thesis: 'Um motor de roleplay multiagente onde nenhum modelo pode saber qual personagem o humano controla.',
-      problem: 'Um Narrador onisciente se torna passivo, vaza conhecimento privado, fala pelos personagens e acumula decisões incompatíveis.',
-      decision: 'Separar direção, resolução física, prosa, subjetividade, perspectiva e memória. O código impõe agência e fronteiras de percepção.',
-      evidence: 'Eventos tipados, zonas acústicas, ledgers de identidade por observador, undo transacional, JSONL reproduzível, benchmarks reais repetidos e críticos cegos.',
+      thesis: 'Um motor de roleplay multiagente onde nenhum modelo sabe qual personagem o humano controla.',
+      problem: 'Um único narrador onisciente vaza conhecimento privado, fala pelos personagens e toma decisões demais ao mesmo tempo.',
+      decision: 'Dividir o trabalho entre agentes cegos (direção, prosa, personagens, memória) e impor quem sabe o quê no código, não no prompt.',
+      evidence: 'Eventos tipados, memória por personagem, undo transacional, logs JSONL reproduzíveis, benchmarks com provedores reais e estudos de caso publicados que mantêm os resultados negativos.',
     },
   },
-  scenequeue: {
-    index: 'TOOL / 05',
-    name: 'SceneQueue',
-    links: [{ key: 'github', url: 'https://github.com/al4xdev/scenequeue' }],
+  'dlss5-enabler': {
+    index: 'CLI / 04',
+    name: 'DLSS5 Enabler',
+    links: [
+      { key: 'github', url: 'https://github.com/al4xdev/dlss5-enabler' },
+      { key: 'pypi', url: 'https://pypi.org/project/dlss5-enabler/' },
+    ],
     en: {
-      thesis: 'A visual storyboard for editing, extending, and re-queueing large ComfyUI prompt batches.',
-      problem: 'A generated sequence becomes a brittle JSON file as soon as one frame, transition, or continuation needs to change.',
-      decision: 'Make the gallery the editor: version prompts, review diffs, insert contextual frames, and keep every AI suggestion editable.',
-      evidence: 'Mobile-first PWA, WebSocket queue monitoring with fallback, local-first runtime data, CI, and AMD64/ARM64 container publishing.',
+      thesis: 'A command-line installer for game rendering mods that treats every install as a transaction.',
+      problem: 'A manual setup coordinates several upstream projects, and one failed step can leave a game with overwritten DLLs or a half-installed stack.',
+      decision: 'Inspect the game binary first, record every change, and roll back in reverse order if any step fails, down to a byte-for-byte restore.',
+      evidence: 'Pinned SHA-256 fallbacks, safe ZIP and 7z extraction, tests on synthetic PE32/PE32+ binaries, CI on Windows, Linux and macOS, and PyPI releases with Trusted Publishing.',
     },
     'pt-BR': {
-      thesis: 'Um storyboard visual para editar, estender e recolocar em fila grandes lotes de prompts do ComfyUI.',
-      problem: 'Uma sequência gerada vira um JSON frágil assim que um frame, transição ou continuação precisa mudar.',
-      decision: 'Transformar a galeria no editor: versionar prompts, revisar diffs, inserir frames contextuais e manter cada sugestão de IA editável.',
-      evidence: 'PWA mobile-first, monitoramento WebSocket com fallback, dados locais, CI e publicação de containers AMD64/ARM64.',
+      thesis: 'Um instalador de linha de comando para mods de renderização de jogos que trata cada instalação como uma transação.',
+      problem: 'Uma instalação manual coordena vários projetos upstream, e um passo que falha pode deixar o jogo com DLLs sobrescritas ou uma stack instalada pela metade.',
+      decision: 'Inspecionar o binário do jogo antes, registrar cada mudança e desfazer tudo em ordem reversa se algum passo falhar, até a restauração byte a byte.',
+      evidence: 'Fallbacks fixados por SHA-256, extração segura de ZIP e 7z, testes com binários PE32/PE32+ sintéticos, CI em Windows, Linux e macOS, e releases no PyPI com Trusted Publishing.',
     },
   },
   promptnest: {
-    index: 'LIB / 01',
+    index: 'LIB / 05',
     name: 'PromptNest',
     links: [
       { key: 'github', url: 'https://github.com/al4xdev/promptnest' },
       { key: 'pypi', url: 'https://pypi.org/project/promptnest/' },
     ],
     en: {
-      thesis: 'Typed asynchronous nested map, consolidate, and reduce orchestration for long LLM workflows.',
-      problem: 'Large documents drift, fail partially, and become expensive to regenerate when every section is processed as one opaque prompt.',
-      decision: 'Preserve meaningful keys through concurrent mapping, nested consolidation, and a typed final reduction independent of model runtime.',
-      evidence: 'Pydantic contracts, bounded retries, controlled concurrency, partial-failure handling, PyPI publishing, and adapters for major agent frameworks.',
+      thesis: 'A Python library that runs one structured prompt over many text fragments and reduces the results into a typed document.',
+      problem: 'A long document generated in one prompt drifts, fails halfway and is expensive to regenerate.',
+      decision: 'Map the fragments in parallel, consolidate them by section and reduce into a Pydantic model, independent of the LLM runtime.',
+      evidence: 'Published on PyPI, adapters for OpenAI, Azure OpenAI, LangChain, LangGraph and CrewAI, bounded retries, partial-failure handling and tests that need no live model calls.',
     },
     'pt-BR': {
-      thesis: 'Orquestração assíncrona e tipada de map, consolidate e reduce aninhados para fluxos longos com LLMs.',
-      problem: 'Documentos grandes perdem consistência, falham parcialmente e ficam caros de regenerar quando tudo vira um único prompt opaco.',
-      decision: 'Preservar chaves significativas durante mapeamento concorrente, consolidação aninhada e redução final tipada, independente do runtime.',
-      evidence: 'Contratos Pydantic, retries limitados, concorrência controlada, falhas parciais, publicação no PyPI e adapters para frameworks de agentes.',
+      thesis: 'Uma biblioteca Python que aplica um prompt estruturado sobre muitos fragmentos de texto e reduz o resultado num documento tipado.',
+      problem: 'Um documento longo gerado num único prompt perde consistência, falha no meio e sai caro de regenerar.',
+      decision: 'Mapear os fragmentos em paralelo, consolidar por seção e reduzir num modelo Pydantic, independente do runtime de LLM.',
+      evidence: 'Publicada no PyPI, adapters para OpenAI, Azure OpenAI, LangChain, LangGraph e CrewAI, retries limitados, tratamento de falhas parciais e testes que não dependem de chamadas reais a modelos.',
     },
   },
-  'crime-alley': {
-    index: 'LAB / 04',
-    name: 'Crime Alley CV',
-    links: [{ key: 'github', url: 'https://github.com/al4xdev/crime_alley_cv' }],
+  scenequeue: {
+    index: 'TOOL / 06',
+    name: 'SceneQueue',
+    links: [{ key: 'github', url: 'https://github.com/al4xdev/scenequeue' }],
     en: {
-      thesis: 'An actor-critic CV optimization and integrity engine built as an agentic control-plane study.',
-      problem: 'Agents can improve prose while silently drifting from evidence, mutating the wrong artifact, or extending a loop beyond its budget.',
-      decision: 'Judgment lives in readable agent runbooks; invariants live in a deterministic transactional state machine.',
-      evidence: 'Canonical state, fresh evaluator sessions, digest-anchored guards, immutable iterations, offline replay, negative controls, and live container smokes.',
+      thesis: 'A visual storyboard for editing and extending ComfyUI image batches.',
+      problem: 'A generated sequence turns into a fragile JSON file as soon as one frame needs to change.',
+      decision: 'Make the gallery the editor: edit a frame\'s prompt, keep its revisions, review AI suggestions as diffs and insert new frames in context.',
+      evidence: 'Mobile-first web app, WebSocket queue monitoring, local-first data, CI with ruff, strict mypy and pytest, and AMD64/ARM64 images on GHCR.',
     },
     'pt-BR': {
-      thesis: 'Um motor actor-critic de otimização e integridade de CV construído como estudo de plano de controle agêntico.',
-      problem: 'Agentes podem melhorar a prosa enquanto se afastam da evidência, alteram o artefato errado ou estendem o loop além do orçamento.',
-      decision: 'Julgamento vive em runbooks legíveis; invariantes vivem numa máquina de estado determinística e transacional.',
-      evidence: 'Estado canônico, sessões novas de avaliação, guardas por digest, iterações imutáveis, replay offline, controles negativos e smokes em container.',
-    },
-  },
-  'tavern-plugins': {
-    index: 'SDK / 03',
-    name: 'Tavern Plugins',
-    links: [{ key: 'github', url: 'https://github.com/al4xdev/alex-tavern-plugins' }],
-    en: {
-      thesis: 'A curated extension ecosystem, SDK reference, and authoring surface for Alex Tavern.',
-      problem: 'An extensible system needs reproducible packages and explicit contracts without pretending that trusted in-process code is sandboxed.',
-      decision: 'Treat curation as full-source review and fixed hashes; expose scaffold, validate, test, pack, and trace workflows to coding agents through MCP.',
-      evidence: 'Deterministic ordering DAG, immutable installed packages, composable Experiences, core-owned model gateway, contract export, and trace review.',
-    },
-    'pt-BR': {
-      thesis: 'Um ecossistema curado de extensões, referência de SDK e superfície de autoria para o Alex Tavern.',
-      problem: 'Um sistema extensível precisa de pacotes reproduzíveis e contratos explícitos sem fingir que código confiável in-process está isolado.',
-      decision: 'Tratar curadoria como revisão integral e hashes fixos; expor scaffold, validação, testes, empacotamento e traces a agentes via MCP.',
-      evidence: 'DAG de ordem determinística, pacotes instalados imutáveis, Experiences compostas, gateway de modelos do core, exportação de contratos e revisão de traces.',
-    },
-  },
-  reimaginex: {
-    index: 'VIS / 06',
-    name: 'ReImagineX',
-    links: [{ key: 'github', url: 'https://github.com/al4xdev/ReImagineX' }],
-    en: {
-      thesis: 'A mobile-first visual lineage workspace for ComfyUI image-to-image generation trees.',
-      problem: 'Iterative image generation loses ancestry, prompts, variants, and processing decisions across folders and queues.',
-      decision: 'Attach prompts, reprocessing, upscaling, queue state, and optional AI refinement to every node in a browsable lineage.',
-      evidence: 'Generation trees, mobile-first interaction, ComfyUI queue integration, persisted variants, and image-level workflow history.',
-    },
-    'pt-BR': {
-      thesis: 'Um workspace mobile-first de linhagem visual para árvores de geração image-to-image no ComfyUI.',
-      problem: 'Geração iterativa perde ancestralidade, prompts, variantes e decisões de processamento entre pastas e filas.',
-      decision: 'Anexar prompts, reprocessamento, upscale, estado da fila e refinamento opcional por IA a cada nó de uma linhagem navegável.',
-      evidence: 'Árvores de geração, interação mobile-first, integração com a fila do ComfyUI, variantes persistidas e histórico por imagem.',
+      thesis: 'Um storyboard visual para editar e estender lotes de imagens do ComfyUI.',
+      problem: 'Uma sequência gerada vira um JSON frágil assim que um frame precisa mudar.',
+      decision: 'Transformar a galeria no editor: editar o prompt de um frame, manter as revisões, revisar sugestões de IA como diff e inserir frames novos no contexto.',
+      evidence: 'App web mobile-first, monitoramento da fila por WebSocket, dados locais, CI com ruff, mypy estrito e pytest, e imagens AMD64/ARM64 no GHCR.',
     },
   },
 };
 
-const projectOrder = ['alex-tavern', 'scenequeue', 'promptnest', 'crime-alley', 'tavern-plugins', 'reimaginex'];
+const projectOrder = ['pipefeuille', 'digimon', 'alex-tavern', 'dlss5-enabler', 'promptnest', 'scenequeue'];
 const panel = document.querySelector('#inspection-panel');
 let language = 'en';
-let activeProject = 'alex-tavern';
+let activeProject = 'digimon';
 
 function detectPreferredLanguage() {
   const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
@@ -507,7 +489,6 @@ function initializeScrollMotion() {
     ['.mentor-ledger'],
     ['.section-heading'],
     ['.systems-workspace'],
-    ['.principles-grid'],
     ['.note-content > .eyebrow', '.notes-section h2', '.notes-intro'],
     ['.publication-list'],
     ['.archive-link'],
@@ -589,51 +570,3 @@ function initializeNavigationFeedback() {
 
 initializeScrollMotion();
 initializeNavigationFeedback();
-
-const qualityProof = document.querySelector('[data-quality-proof]');
-let qualityProofHydrated = false;
-
-async function hydrateQualityProof() {
-  if (qualityProofHydrated) return;
-  qualityProofHydrated = true;
-
-  const testCount = qualityProof?.querySelector('[data-test-count]');
-  const deployLink = qualityProof?.querySelector('[data-latest-deploy]');
-
-  try {
-    const metadataResponse = await fetch('site-meta.json');
-    if (metadataResponse.ok) {
-      const metadata = await metadataResponse.json();
-      if (Number.isInteger(metadata.totalTests) && metadata.totalTests > 0 && testCount) {
-        testCount.textContent = String(metadata.totalTests);
-      }
-    }
-  } catch {
-    // The visible fallback remains meaningful when static metadata is unavailable.
-  }
-
-  try {
-    const runsResponse = await fetch(
-      'https://api.github.com/repos/al4xdev/al4xdev.github.io/actions/runs?branch=main&status=success&per_page=30',
-    );
-    if (!runsResponse.ok) return;
-    const runs = await runsResponse.json();
-    const latestDeploy = runs.workflow_runs?.find((run) => (
-      /pages.*deploy/i.test(`${run.name || ''} ${run.path || ''}`)
-    ));
-    if (latestDeploy?.html_url && deployLink) deployLink.href = latestDeploy.html_url;
-  } catch {
-    // The generic Actions URL remains available if GitHub's public API is unavailable.
-  }
-}
-
-if ('IntersectionObserver' in window && qualityProof) {
-  const qualityObserver = new IntersectionObserver((entries, observer) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    hydrateQualityProof();
-    observer.disconnect();
-  }, { rootMargin: '160px' });
-  qualityObserver.observe(qualityProof);
-} else {
-  hydrateQualityProof();
-}

@@ -655,7 +655,6 @@ html[lang="pt-BR"] .hero h1 {
 }
 
 .systems-section,
-.principles-section,
 .notes-section,
 .cv-section {
   padding: clamp(4.5rem, 8vw, 8rem) max(var(--gutter), calc((100vw - var(--page)) / 2));
@@ -963,33 +962,6 @@ html[lang="pt-BR"] .hero h1 {
   border-color: #71807b;
 }
 
-.principles-section {
-  border-bottom: 1px solid var(--carbon);
-  background: var(--paper);
-}
-
-.compact-heading {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.principles-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--carbon);
-  border-bottom: 1px solid var(--carbon);
-}
-
-.principles-grid article {
-  min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-right: 1px solid var(--carbon);
-}
-
-.principles-grid article:last-child {
-  border-right: 0;
-}
-
-.principle-code,
 .cv-summary-label,
 .cv-current-role span {
   color: var(--copper);
@@ -997,20 +969,6 @@ html[lang="pt-BR"] .hero h1 {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-}
-
-.principles-grid h3 {
-  margin: 2.5rem 0 1rem;
-  font-family: var(--display);
-  font-size: clamp(1.7rem, 2.7vw, 2.8rem);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.principles-grid p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
 }
 
 .notes-section {
@@ -1271,32 +1229,6 @@ html[lang="pt-BR"] .hero h1 {
   text-transform: uppercase;
 }
 
-.footer-note,
-.footer-integrity {
-  max-width: 44rem;
-  color: var(--mineral);
-  font-size: 0.83rem;
-}
-
-.footer-integrity {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem;
-  font-family: var(--mono);
-}
-
-.footer-integrity strong {
-  color: #aabaff;
-}
-
-.footer-integrity a {
-  display: inline-grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-}
-
 .footer-links {
   display: grid;
   align-content: start;
@@ -1507,23 +1439,6 @@ html.motion-ready [data-reveal].is-revealed {
 
   .inspection-panel {
     position: static;
-  }
-
-  .principles-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .principles-grid article {
-    border-right: 0;
-    border-bottom: 1px solid var(--carbon);
-  }
-
-  .principles-grid article:last-child {
-    border-bottom: 0;
-  }
-
-  .principles-grid h3 {
-    margin-top: 1.6rem;
   }
 
   .notes-section {

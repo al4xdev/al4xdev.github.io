@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Alexsandro Pessoa builds agentic systems, visual AI tools, and deterministic infrastructure for ambitious ideas.">
+  <meta name="description" content="Alexsandro Pessoa, Senior Platform Engineer: multi-tenant agent platforms, evals, tracing and cost control.">
   <meta name="theme-color" content="#f3f5f2">
   <title>Alexsandro Pessoa — Systems portfolio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317201e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='24' fill='%23f3f5f2'%3EAP%3C/text%3E%3C/svg%3E">
@@ -32,7 +32,6 @@
       </a>
       <nav class="site-nav" aria-label="Primary navigation" data-i18n-aria="primaryNav">
         <a href="#systems" data-i18n="navSystems">Systems</a>
-        <a href="#principles" data-i18n="navPrinciples">Principles</a>
         <a href="#notes" data-i18n="navNotes">Field notes</a>
         <a href="#cv" data-i18n="navCv">CV</a>
       </nav>
@@ -51,10 +50,10 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">AGENTIC SYSTEMS / VISUAL AI / CONTROL PLANES</p>
+          <p class="eyebrow" data-i18n="heroEyebrow">AGENT PLATFORMS / EVALS / COST CONTROL</p>
           <h1 id="hero-title" data-i18n-html="heroTitle">I build systems where AI judgment meets <em>deterministic control.</em></h1>
           <p class="hero-role" data-i18n="heroRole">Senior AI Platform Engineer</p>
-          <p class="hero-lead" data-i18n="heroLead">Complex ideas become usable when every decision has an owner, every boundary can be inspected, and the interface makes the system legible.</p>
+          <p class="hero-lead" data-i18n="heroLead">At Accenture I build multi-tenant agent platforms on GCP and Azure. The model is the easy part; I build the harness around it: tools, evals, tracing and cost.</p>
           <div class="hero-actions">
             <a class="primary-action" href="#systems">
               <span data-i18n="explore">Explore the systems</span>
@@ -67,7 +66,7 @@
           <dl class="hero-coordinates">
             <div>
               <dt data-i18n="currentWork">Current work</dt>
-              <dd data-i18n="currentWorkValue">GenAI, data platforms &amp; developer enablement</dd>
+              <dd data-i18n="currentWorkValue">Agent platforms for fraud detection and supplier validation</dd>
             </div>
             <div>
               <dt data-i18n="operatingMode">Operating mode</dt>
@@ -85,8 +84,8 @@
             <strong>×</strong>
             <span>CONTROL</span>
           </div>
-          <span class="board-coordinate coordinate-a">23°33′S</span>
-          <span class="board-coordinate coordinate-b">46°38′W</span>
+          <span class="board-coordinate coordinate-a">7°07′S</span>
+          <span class="board-coordinate coordinate-b">34°52′W</span>
           <span class="board-coordinate coordinate-c">STATE: BUILDING</span>
         </div>
 
@@ -116,7 +115,7 @@
       <section class="systems-section" id="systems" aria-labelledby="systems-title">
         <div class="section-heading systems-heading">
           <div>
-            <p class="eyebrow" data-i18n="systemsEyebrow">SELECTED SYSTEMS / ONE CONNECTED PRACTICE</p>
+            <p class="eyebrow" data-i18n="systemsEyebrow">SELECTED SYSTEMS / OPEN SOURCE</p>
             <h2 id="systems-title" data-i18n="systemsTitle">Follow the architecture, not a list of logos.</h2>
             <p class="systems-instruction" id="systems-instruction" data-i18n="systemsIntro">Select a system to open its problem, design decision, evidence, and links beside the map.</p>
           </div>
@@ -129,32 +128,32 @@
               <strong data-i18n="inspectionCommand">SELECT A SYSTEM — THE CASE OPENS HERE</strong>
             </div>
             <svg class="connection-map" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <line data-edge="promptnest:alex-tavern" x1="17" y1="24" x2="44" y2="32"></line>
-              <line data-edge="crime-alley:alex-tavern" x1="18" y1="70" x2="44" y2="32"></line>
-              <line data-edge="alex-tavern:tavern-plugins" x1="44" y1="32" x2="76" y2="19"></line>
-              <line data-edge="alex-tavern:scenequeue" x1="44" y1="32" x2="63" y2="66"></line>
-              <line data-edge="promptnest:scenequeue" x1="17" y1="24" x2="63" y2="66"></line>
-              <line data-edge="scenequeue:reimaginex" x1="63" y1="66" x2="86" y2="77"></line>
+              <line data-edge="pipefeuille:digimon" x1="17" y1="24" x2="44" y2="32"></line>
+              <line data-edge="digimon:alex-tavern" x1="44" y1="32" x2="76" y2="19"></line>
+              <line data-edge="digimon:dlss5-enabler" x1="44" y1="32" x2="18" y2="70"></line>
+              <line data-edge="pipefeuille:promptnest" x1="17" y1="24" x2="63" y2="66"></line>
+              <line data-edge="alex-tavern:promptnest" x1="76" y1="19" x2="63" y2="66"></line>
+              <line data-edge="promptnest:scenequeue" x1="63" y1="66" x2="86" y2="80"></line>
             </svg>
 
             <div class="mobile-system-route">
-              <button class="system-node" type="button" data-project="promptnest" style="--x: 17%; --y: 24%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">LIB / 01</span><strong>PromptNest</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
+              <button class="system-node" type="button" data-project="pipefeuille" style="--x: 17%; --y: 24%;" aria-pressed="false" aria-controls="inspection-panel">
+                <span class="node-kind">HARNESS / 02</span><strong>pipefeuille</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
-              <button class="system-node active" type="button" data-project="alex-tavern" style="--x: 44%; --y: 32%;" aria-pressed="true" aria-controls="inspection-panel">
-                <span class="node-kind">CORE / 02</span><strong>Alex Tavern</strong><span class="node-action" data-i18n="nodeActive">CASE OPEN</span>
+              <button class="system-node active" type="button" data-project="digimon" style="--x: 44%; --y: 32%;" aria-pressed="true" aria-controls="inspection-panel">
+                <span class="node-kind">PORT / 01</span><strong>Digimon World 3</strong><span class="node-action" data-i18n="nodeActive">CASE OPEN</span>
               </button>
-              <button class="system-node" type="button" data-project="tavern-plugins" style="--x: 76%; --y: 19%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">SDK / 03</span><strong>Tavern Plugins</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
+              <button class="system-node" type="button" data-project="alex-tavern" style="--x: 76%; --y: 19%;" aria-pressed="false" aria-controls="inspection-panel">
+                <span class="node-kind">AGENTS / 03</span><strong>Alex Tavern</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
-              <button class="system-node" type="button" data-project="crime-alley" style="--x: 18%; --y: 70%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">LAB / 04</span><strong>Crime Alley CV</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
+              <button class="system-node" type="button" data-project="dlss5-enabler" style="--x: 18%; --y: 70%;" aria-pressed="false" aria-controls="inspection-panel">
+                <span class="node-kind">CLI / 04</span><strong>DLSS5 Enabler</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
-              <button class="system-node" type="button" data-project="scenequeue" style="--x: 63%; --y: 66%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">TOOL / 05</span><strong>SceneQueue</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
+              <button class="system-node" type="button" data-project="promptnest" style="--x: 63%; --y: 66%;" aria-pressed="false" aria-controls="inspection-panel">
+                <span class="node-kind">LIB / 05</span><strong>PromptNest</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
-              <button class="system-node" type="button" data-project="reimaginex" style="--x: 86%; --y: 77%;" aria-pressed="false" aria-controls="inspection-panel">
-                <span class="node-kind">VIS / 06</span><strong>ReImagineX</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
+              <button class="system-node" type="button" data-project="scenequeue" style="--x: 86%; --y: 80%;" aria-pressed="false" aria-controls="inspection-panel">
+                <span class="node-kind">TOOL / 06</span><strong>SceneQueue</strong><span class="node-action" data-i18n="nodeInspect">OPEN CASE →</span>
               </button>
             </div>
 
@@ -168,8 +167,8 @@
           <article class="inspection-panel" id="inspection-panel" aria-live="polite" aria-labelledby="project-name">
             <header class="inspection-header">
               <div>
-                <span class="inspection-index" id="project-index">CORE / 02</span>
-                <h3 id="project-name">Alex Tavern</h3>
+                <span class="inspection-index" id="project-index">PORT / 01</span>
+                <h3 id="project-name">Digimon World 3</h3>
               </div>
               <span class="project-state" data-i18n="projectState">OPEN SOURCE</span>
             </header>
@@ -184,25 +183,11 @@
         </div>
       </section>
 
-      <section class="principles-section" id="principles" aria-labelledby="principles-title">
-        <div class="section-heading compact-heading">
-          <div>
-            <p class="eyebrow" data-i18n="principlesEyebrow">REPEATED DECISIONS / ENGINEERING POSITION</p>
-            <h2 id="principles-title" data-i18n="principlesTitle">The work keeps returning to three boundaries.</h2>
-          </div>
-        </div>
-        <div class="principles-grid">
-          <article><span class="principle-code">MODEL / CODE</span><h3 data-i18n="principleOneTitle">Judgment lives in models. Invariants live in code.</h3><p data-i18n="principleOneBody">Let models interpret and propose. Let typed contracts, state machines, and deterministic guards decide what becomes real.</p></article>
-          <article><span class="principle-code">CLAIM / TRACE</span><h3 data-i18n="principleTwoTitle">Evidence before confidence.</h3><p data-i18n="principleTwoBody">Repeated runs, negative controls, replayable logs, and explicit limitations turn an interesting result into an engineering claim.</p></article>
-          <article><span class="principle-code">COMPLEX / LEGIBLE</span><h3 data-i18n="principleThreeTitle">Complexity needs an interface.</h3><p data-i18n="principleThreeBody">A difficult workflow becomes useful when people can inspect, edit, recover, and understand the state they are changing.</p></article>
-        </div>
-      </section>
-
       <section class="notes-section" id="notes" aria-labelledby="notes-title">
         <div class="note-coordinate" aria-hidden="true"><span>PAPERS / FIELD NOTES</span><strong>04</strong></div>
         <div class="note-content">
           <p class="eyebrow" data-i18n="notesEyebrow">PAPERS / CASE STUDIES / VALIDATION REPORTS</p>
-          <h2 id="notes-title" data-i18n="noteTitle">Research is part of the build.</h2>
+          <h2 id="notes-title" data-i18n="noteTitle">Field notes and case studies.</h2>
           <p class="notes-intro" data-i18n="noteBody">Architecture claims are published with their measurements, negative controls, failure cases, and limits. These are engineering field notes, not peer-reviewed papers unless explicitly labeled as such.</p>
 
           <div class="publication-list">
@@ -244,8 +229,6 @@
     <footer class="site-footer">
       <div>
         <p class="footer-thesis" data-i18n="footerThesis">Curious builder turning unusual ideas into working systems.</p>
-        <p class="footer-note" data-i18n="footerNote">Bilingual, inspectable, accessible, and backed by published evidence.</p>
-        <p class="footer-integrity" data-quality-proof><span data-i18n="qualityPrefix">Integrity check:</span> <strong data-test-count aria-live="polite">—</strong> <span data-i18n="qualitySuffix">automated tests cover the public experience.</span> <a href="https://github.com/al4xdev/al4xdev.github.io/actions" target="_blank" rel="noopener noreferrer" data-latest-deploy aria-label="Inspect the latest deployment" data-i18n-aria="qualityDeploy" title="Inspect the latest deployment">⚙</a></p>
       </div>
       <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="footerNav">
         <a href="https://www.linkedin.com/in/al4xdev" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -263,12 +246,12 @@
       <p>I build systems where AI judgment meets deterministic control.</p>
       <p>Eu construo sistemas onde julgamento de IA encontra controle determinístico.</p>
       <ul>
+        <li><a href="https://github.com/al4xdev/digimon-world-3-definitive-edition">Digimon World 3: Definitive Edition</a></li>
+        <li><a href="https://github.com/al4xdev/pipefeuille">pipefeuille</a></li>
         <li><a href="https://github.com/al4xdev/alex-tavern">Alex Tavern</a></li>
-        <li><a href="https://github.com/al4xdev/scenequeue">SceneQueue</a></li>
+        <li><a href="https://github.com/al4xdev/dlss5-enabler">DLSS5 Enabler</a></li>
         <li><a href="https://github.com/al4xdev/promptnest">PromptNest</a></li>
-        <li><a href="https://github.com/al4xdev/crime_alley_cv">Crime Alley CV</a></li>
-        <li><a href="https://github.com/al4xdev/alex-tavern-plugins">Alex Tavern Plugins</a></li>
-        <li><a href="https://github.com/al4xdev/ReImagineX">ReImagineX</a></li>
+        <li><a href="https://github.com/al4xdev/scenequeue">SceneQueue</a></li>
       </ul>
     </section>
   </noscript>

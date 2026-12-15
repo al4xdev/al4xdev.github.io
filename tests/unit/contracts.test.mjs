@@ -269,7 +269,7 @@ test('repository CV MCP registration and durable workflow preserve safety bounda
   await assert.rejects(access(resolve(root, '.agents/skills/cv-editor/SKILL.md')));
 });
 
-test('mentors and footer integrity proof preserve their public contracts', async () => {
+test('mentors and test metadata preserve their public contracts', async () => {
   const [mentorSource, html, metadataSource] = await Promise.all([
     read('mentors/content.js'),
     read('index.html'),
@@ -286,8 +286,7 @@ test('mentors and footer integrity proof preserve their public contracts', async
     assert.match(mentor.linkedin, /^https:\/\/www\.linkedin\.com\//);
     assert.equal(typeof mentor.photo, 'string');
   }
-  assert.match(html, /data-quality-proof/);
-  assert.match(html, /data-latest-deploy/);
+  assert.doesNotMatch(html, /data-quality-proof/);
   assert.ok(metadata.totalTests > 0);
   assert.equal(metadata.totalTests, metadata.unitTests + metadata.browserTests);
 });

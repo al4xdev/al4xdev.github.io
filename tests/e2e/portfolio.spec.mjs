@@ -3,8 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { PDFDocument } from 'pdf-lib';
 import { readFile } from 'node:fs/promises';
 
-const siteMetadata = JSON.parse(await readFile(new URL('../../site-meta.json', import.meta.url), 'utf8'));
-const projects = ['PromptNest', 'Alex Tavern', 'Tavern Plugins', 'Crime Alley CV', 'SceneQueue', 'ReImagineX'];
+const projects = ['pipefeuille', 'Digimon World 3', 'Alex Tavern', 'DLSS5 Enabler', 'PromptNest', 'SceneQueue'];
 const sourcePaths = {
   'token-economics': '10-token-economics-agentic-architecture-2026-07-16.md',
   'speech-audience': '08-speech-audience-model-2026-07-15.md',
@@ -49,12 +48,12 @@ test('browser locale sets default language across routes, URL overrides it, and 
   await ptPage.reload();
   await expect(ptPage.locator('.site-shell')).toBeVisible();
   await expect(ptPage.locator('html')).toHaveAttribute('lang', 'pt-BR');
-  await expect(ptPage.locator('#notes-title')).toHaveText('Pesquisa faz parte da construção.');
+  await expect(ptPage.locator('#notes-title')).toHaveText('Notas de campo e estudos de caso.');
   expect(await ptPage.evaluate(() => localStorage.getItem('ap-portfolio-language'))).toBeNull();
 
   await ptPage.goto('/?lang=en');
   await expect(ptPage.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(ptPage.locator('#notes-title')).toHaveText('Research is part of the build.');
+  await expect(ptPage.locator('#notes-title')).toHaveText('Field notes and case studies.');
 
   await ptPage.goto('/articles/?article=token-economics');
   await expect(ptPage.locator('html')).toHaveAttribute('lang', 'pt-BR');
@@ -69,7 +68,7 @@ test('browser locale sets default language across routes, URL overrides it, and 
   const frPage = await frContext.newPage();
   await frPage.goto('/');
   await expect(frPage.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(frPage.locator('#notes-title')).toHaveText('Research is part of the build.');
+  await expect(frPage.locator('#notes-title')).toHaveText('Field notes and case studies.');
   await frContext.close();
 });
 
@@ -78,7 +77,7 @@ test('valid URL enters directly and language changes preserve the hash', async (
   await expect(page.locator('.site-shell')).toBeVisible();
   await page.locator('[data-set-language="pt-BR"]').click();
   await expect(page).toHaveURL(/\?lang=pt-BR#notes$/);
-  await expect(page.locator('#notes-title')).toHaveText('Pesquisa faz parte da construção.');
+  await expect(page.locator('#notes-title')).toHaveText('Notas de campo e estudos de caso.');
   await expect(page.locator('[data-article-id="token-economics"]')).toHaveAttribute(
     'href',
     'articles/?article=token-economics&lang=pt-BR',
@@ -87,7 +86,7 @@ test('valid URL enters directly and language changes preserve the hash', async (
 
   await page.locator('[data-toggle-language]').click();
   await expect(page).toHaveURL(/\?lang=en#notes$/);
-  await expect(page.locator('#notes-title')).toHaveText('Research is part of the build.');
+  await expect(page.locator('#notes-title')).toHaveText('Field notes and case studies.');
 });
 
 test('constellation cases are actionable by mouse and keyboard', async ({ page }) => {
@@ -105,11 +104,11 @@ test('constellation cases are actionable by mouse and keyboard', async ({ page }
     await expect(page.locator('.project-links a').first()).toBeVisible();
   }
 
-  const crimeAlley = page.locator('[data-project="crime-alley"]');
-  await crimeAlley.focus();
-  await crimeAlley.press('ArrowRight');
-  await expect(page.locator('[data-project="tavern-plugins"]')).toBeFocused();
-  await expect(page.locator('#project-name')).toHaveText('Tavern Plugins');
+  const dlss5 = page.locator('[data-project="dlss5-enabler"]');
+  await dlss5.focus();
+  await dlss5.press('ArrowRight');
+  await expect(page.locator('[data-project="promptnest"]')).toBeFocused();
+  await expect(page.locator('#project-name')).toHaveText('PromptNest');
 });
 
 test('constellation selection exposes actions immediately on touch', async ({ browser }) => {
@@ -126,19 +125,7 @@ test('constellation selection exposes actions immediately on touch', async ({ br
   await context.close();
 });
 
-test('identity, contextual mentors, and live quality proof close the portfolio', async ({ page }) => {
-  await page.route('https://api.github.com/repos/al4xdev/al4xdev.github.io/actions/runs?*', async (route) => {
-    await route.fulfill({
-      contentType: 'application/json',
-      body: JSON.stringify({
-        workflow_runs: [{
-          name: 'pages-build-deployment',
-          path: 'dynamic/pages/pages-build-deployment',
-          html_url: 'https://github.com/al4xdev/al4xdev.github.io/actions/runs/123456',
-        }],
-      }),
-    });
-  });
+test('identity and contextual mentors open the portfolio', async ({ page }) => {
   await page.goto('/?lang=en');
   await expect(page.locator('.identity-name')).toHaveText('Alexsandro Pessoa');
   await expect(page.locator('.mentor-index-link')).toHaveCount(0);
@@ -148,12 +135,6 @@ test('identity, contextual mentors, and live quality proof close the portfolio',
     records.map((record) => record.getBoundingClientRect().height)
   ));
   mentorHeights.forEach((height) => expect(height).toBeLessThan(140));
-  await page.locator('[data-quality-proof]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-test-count]')).toHaveText(String(siteMetadata.totalTests));
-  await expect(page.locator('[data-latest-deploy]')).toHaveAttribute(
-    'href',
-    'https://github.com/al4xdev/al4xdev.github.io/actions/runs/123456',
-  );
 });
 
 test('all field notes expose numbered provenance and structured evidence', async ({ page }) => {
@@ -206,7 +187,6 @@ test('anchor headings land fully below the shared sticky header', async ({ page 
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
   for (const [section, heading] of [
     ['systems', 'systems-title'],
-    ['principles', 'principles-title'],
     ['notes', 'notes-title'],
     ['cv', 'cv-title'],
   ]) {
