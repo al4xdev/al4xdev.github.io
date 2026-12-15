@@ -41,7 +41,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Supplier-validation portal (multi-tenant)",
 						body:
-							"My standard way to automate analyst work: record real sessions, index and transcribe them without an LLM, have an LLM derive input/output requirements from the transcript, then build the platform. Applied here to the supplier validation Accenture analysts run for a client, built as a generic multi-tenant product to resell.",
+							"My standard way to automate analyst work: record real sessions, index and transcribe them without an LLM, have an LLM derive input/output requirements from the transcript, then build the platform. Built for a client’s supplier validation as a generic multi-tenant product to resell; in production with 1,000+ registered companies.",
 					},
 					{
 						title: "Telecom billing on Databricks (Azure, ended)",
@@ -271,7 +271,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Portal de validação de fornecedores (multi-tenant)",
 						body:
-							"Meu método para automatizar trabalho de analista: gravo sessões reais, indexo e transcrevo sem LLM, um LLM extrai da transcrição os requisitos de entrada/saída e construo a plataforma. Aqui, na validação de fornecedores que analistas da Accenture fazem para um cliente, como produto multi-tenant para revender.",
+							"Meu método para automatizar trabalho de analista: gravo sessões reais, indexo e transcrevo sem LLM, um LLM extrai da transcrição os requisitos de entrada/saída e construo a plataforma. Aplicado à validação de fornecedores de um cliente, como produto multi-tenant; em produção com 1.000+ CNPJs cadastrados.",
 					},
 					{
 						title: "Billing de telecom no Databricks (Azure, encerrado)",
