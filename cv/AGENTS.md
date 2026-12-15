@@ -30,3 +30,8 @@ It is hidden in mobile/screen CV rendering and appears only in the A4 print comp
 5. Run `npm test` before handing off a publishable change.
 
 The export command rejects destinations outside `/tmp` by design.
+
+## Private companion repository
+
+If `../../cv2` exists locally, read its `AGENTS.md` before writing CV text, and record any
+removed or rewritten content in `../../cv2/removed.md` before deleting it here.
