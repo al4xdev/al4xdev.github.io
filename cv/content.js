@@ -63,7 +63,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Document-to-training platform (serverless, GCP)",
 						body:
-							"Turns PDFs and videos into training packages, with RAG on Azure AI Search. Replaced a catch-all Cloud Function with an orchestrator, Cloud Tasks and a multi-agent compiler, plus my own tracing (step status in BigQuery, tracebacks, token metering). Lazy-loaded libraries: memory −80%; onboarding weeks faster.",
+							"Turns PDFs and videos into training packages, with RAG on Azure AI Search. Replaced a catch-all Cloud Function with an orchestrator, Cloud Tasks and a multi-agent compiler, plus my own tracing (step status in BigQuery, tracebacks, token metering). Lazy-loaded libraries: memory −80%. I set the skeleton and contracts, so a new dev filled in one step instead of learning the whole pipeline: onboarding weeks faster.",
 					},
 					{
 						title: "Self-hosted LLM inference (vLLM)",
@@ -254,7 +254,7 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Perfil",
 			body:
-				"Engenheiro de plataformas com 5+ anos em automação; hoje sênior na Accenture, construindo plataformas de agentes multi-tenant. O modelo é a parte fácil: eu construo o harness em volta dele, das tools e evals ao tracing e custo.",
+				"Engenheiro de plataformas com 5+ anos em automação, hoje sênior na Accenture em plataformas de agentes multi-tenant. O modelo é a parte fácil; eu construo o harness: tools, evals, tracing e custo.",
 		},
 		experienceLabel: "Experiência",
 		experience: [
@@ -293,7 +293,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Plataforma documento → treinamento (serverless, GCP)",
 						body:
-							"Transforma PDFs e vídeos em pacotes de treinamento, com RAG no Azure AI Search. Troquei uma Cloud Function que fazia tudo por orquestrador, Cloud Tasks e compilador multiagente, com tracing próprio (status por etapa no BigQuery, tracebacks, tokens via Pub/Sub). Libs pesadas com lazy loading: memória −80%.",
+							"Transforma PDFs e vídeos em pacotes de treinamento, com RAG no Azure AI Search. Troquei uma Cloud Function que fazia tudo por orquestrador, Cloud Tasks e compilador multiagente, com tracing próprio (status por etapa no BigQuery, tracebacks, tokens via Pub/Sub). Libs pesadas com lazy loading: memória −80%. Com esqueleto e contratos meus, um dev novo só preenchia uma etapa: onboarding semanas mais rápido.",
 					},
 					{
 						title: "Inferência de LLM self-hosted (vLLM)",
