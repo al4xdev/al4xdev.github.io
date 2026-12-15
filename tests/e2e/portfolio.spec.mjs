@@ -6,14 +6,19 @@ import { readFile } from 'node:fs/promises';
 const projects = ['pipefeuille', 'Digimon World 3', 'Alex Tavern', 'DLSS5 Enabler', 'PromptNest', 'SceneQueue'];
 const sourcePaths = {
   'token-economics': '10-token-economics-agentic-architecture-2026-07-16.md',
-  'speech-audience': '08-speech-audience-model-2026-07-15.md',
+  'handheld-frame-budget': 'docs/PERFORMANCE.md',
   'secret-guard': '09-character-output-guard-2026-07-15.md',
-  'memory-retention': '07-multi-character-memory-retention-2026-07-14.md',
+  'psxstack-phone-gpu': 'docs/DECISIONS.md',
   'agent-trajectories': 'linkedin.com/in/al4xdev',
   'ninfer-5060ti': 'ninfer-all/issues/140',
 };
 // Only the repository case studies are pinned to a source commit.
-const pinnedSha = new Set(['token-economics', 'speech-audience', 'secret-guard', 'memory-retention']);
+const pinnedSha = new Map([
+  ['token-economics', '91d63ef'],
+  ['handheld-frame-budget', '85b334d'],
+  ['secret-guard', '91d63ef'],
+  ['psxstack-phone-gpu', '279391b'],
+]);
 
 function visibleSmallTargets(page) {
   return page.locator('a, button').evaluateAll((elements) => elements
@@ -146,7 +151,7 @@ test('all field notes expose numbered provenance and structured evidence', async
       'href',
       new RegExp(`${path.replaceAll('.', '\\.')}$$`),
     );
-    if (pinnedSha.has(articleId)) await expect(page.locator('.edition-label code')).toHaveText('91d63ef');
+    if (pinnedSha.has(articleId)) await expect(page.locator('.edition-label code')).toHaveText(pinnedSha.get(articleId));
     else await expect(page.locator('.edition-label code')).toHaveCount(0);
     await expect(page.locator('.article-metadata')).toContainText('Alexsandro Pessoa');
     await expect(page.locator('.evidence-grid article')).toHaveCount(articleId === 'token-economics' ? 5 : 4);

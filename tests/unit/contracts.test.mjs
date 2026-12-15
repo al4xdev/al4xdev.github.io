@@ -132,14 +132,15 @@ test('local article reader contains six aligned bilingual studies with original 
 
   // Repository case studies are pinned to a commit; external field notes link their public origin.
   const sources = [
-    /alex-tavern\/.*10-token-economics/, /alex-tavern\/.*08-speech-audience/,
-    /alex-tavern\/.*09-character-output/, /alex-tavern\/.*07-multi-character/,
+    /alex-tavern\/.*10-token-economics/, /digimon-world-3-definitive-edition\/.*docs\/PERFORMANCE\.md$/,
+    /alex-tavern\/.*09-character-output/, /dw3-psxstack\/.*docs\/DECISIONS\.md$/,
     /^https:\/\/www\.linkedin\.com\//, /^https:\/\/github\.com\/iamwavecut\/ninfer-all\/issues\/140$/,
   ];
   for (const [index, article] of Object.values(articles).entries()) {
     assert.match(article.source, /^https:\/\//);
     assert.match(article.source, sources[index]);
     if (/alex-tavern/.test(article.source)) assert.equal(article.sourceSha, '91d63ef');
+    else if (/github\.com\/al4xdev\//.test(article.source)) assert.match(article.sourceSha, /^[0-9a-f]{7}$/);
     else assert.equal(article.sourceSha, undefined);
     assert.deepEqual(deepShape(article.en), deepShape(article['pt-BR']));
     // Curated studies use four numbered sections; republished posts carry their full text instead.
