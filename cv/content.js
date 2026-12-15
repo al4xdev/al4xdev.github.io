@@ -24,7 +24,7 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Profile",
 			body:
-				"Platform engineer with 5+ years turning messy problems into working systems; now senior at Accenture, building multi-tenant agent platforms and leading teams of up to eight engineers.",
+				"Platform engineer with 5+ years in automation, now senior at Accenture building multi-tenant agent platforms. The model is the easy part; I build the harness around it: tools, evals, tracing and cost.",
 		},
 		experienceLabel: "Experience",
 		experience: [
@@ -36,7 +36,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Fraud-detection agent platform",
 						body:
-							"Multi-tenant platform for two of Brazil’s largest telecom operators, scaling horizontally on Cloud Run: 10k+ analysis requests a month, typically ~150k case rows each. Agents use one SQL tool plus rate-limited credit-bureau and tax-registry lookups. Quality: answer keys, blind A/B swaps of agent versions, and critic agents on a different LLM provider, posing as analysts. Built on pipefeuille, the open-source agent harness I develop in my own time.",
+							"Multi-tenant platform for two of Brazil’s largest telecom operators, scaling horizontally on Cloud Run: 10k+ analysis requests a month, typically ~150k case rows each. Gemini agents use one SQL tool plus rate-limited credit-bureau and tax-registry lookups. Quality: answer keys, blind A/B swaps of agent versions, and critic agents on a different LLM provider, posing as analysts. Built on pipefeuille, an agent harness I designed.",
 					},
 					{
 						title: "Supplier-validation portal (multi-tenant)",
@@ -107,7 +107,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "High-entropy alloy simulation",
 						body:
-							"Turned scientific papers into Python simulations predicting viable alloys, then verified them in the lab. Where I learned the predict-and-verify method I apply to fraud and agent systems.",
+							"Turned scientific papers into Python simulations predicting viable alloys, then verified them in the lab: my first predict-and-verify loop.",
 					},
 				],
 			},
@@ -151,9 +151,9 @@ window.CV_CONTENT = Object.freeze({
 		selectedResearch: [
 			{
 				title:
-					"The JSONL is for understanding",
+					"Agent observability: SQL over session trajectories",
 				body:
-					"Every agent writes its full trajectory as chunked JSONL to object storage; a personal agent loads the chunks into DuckDB so we query hundreds of production sessions headless for tool failures, wasted retries and bad context compactions.",
+					"Every agent writes its full trajectory as chunked JSONL to object storage; an analysis agent built on the same harness loads the chunks into DuckDB so we query hundreds of production sessions headless for tool failures, wasted retries and bad context compactions.",
 				url:
 					"https://al4x.dev/articles/?article=agent-trajectories&lang=en",
 			},
@@ -193,7 +193,7 @@ window.CV_CONTENT = Object.freeze({
 				title:
 					"Token economics (case 10)",
 				body:
-					"An 89.57% input cache-hit rate kept a six-agent fan-out at about 14.5% of the no-cache cost, so agent boundaries stayed instead of being merged to save tokens.",
+					"An 89.57% input cache-hit rate kept real DeepSeek billing for a six-agent fan-out at about 14.5% of the same traffic at cache-miss prices, so agent boundaries stayed instead of being merged to save tokens.",
 				url:
 					"https://al4x.dev/articles/?article=token-economics&lang=en",
 			},
@@ -230,7 +230,7 @@ window.CV_CONTENT = Object.freeze({
 		],
 		educationLabel: "Education & certifications",
 		education:
-			"B.Eng. Materials Engineering, UFCA (2023) · Materials Engineering studies, UFSC (2016–2021) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · People Leadership Credential L1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
+			"B.Eng. Materials Engineering, UFCA (2023; started at UFSC in 2016) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · People Leadership Credential L1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
 		mentorsNote: "",
 		footnote: "",
 	},
@@ -254,7 +254,7 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Perfil",
 			body:
-				"Engenheiro de plataformas com 5+ anos transformando problemas em sistemas que funcionam; hoje sênior na Accenture, com plataformas de agentes e liderando times de até oito engenheiros.",
+				"Engenheiro de plataformas com 5+ anos em automação; hoje sênior na Accenture, construindo plataformas de agentes multi-tenant. O modelo é a parte fácil: eu construo o harness em volta dele, das tools e evals ao tracing e custo.",
 		},
 		experienceLabel: "Experiência",
 		experience: [
@@ -266,7 +266,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Plataforma de agentes para detecção de fraude",
 						body:
-							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, com escala horizontal no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Agentes usam uma tool de SQL e consultas limitadas a birô de crédito e Receita. Qualidade: gabaritos, troca cega de versões e agentes críticos em outro provider de LLM, fazendo papel de analista. Sobre o pipefeuille, harness open source que desenvolvo no meu tempo livre.",
+							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, com escala horizontal no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Agentes Gemini usam uma tool de SQL e consultas limitadas a birô de crédito e Receita. Qualidade: gabaritos, troca cega de versões e agentes críticos em outro provider de LLM, fazendo papel de analista. Sobre o pipefeuille, harness de agentes que projetei.",
 					},
 					{
 						title: "Portal de validação de fornecedores (multi-tenant)",
@@ -337,7 +337,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Simulação de ligas de alta entropia",
 						body:
-							"Transformei artigos científicos em simulações em Python para prever ligas viáveis e validei em laboratório. Ali aprendi o método de prever e verificar que uso hoje em fraude e agentes.",
+							"Transformei artigos científicos em simulações em Python para prever ligas viáveis e validei em laboratório: meu primeiro ciclo de prever e verificar.",
 					},
 				],
 			},
@@ -381,9 +381,9 @@ window.CV_CONTENT = Object.freeze({
 		selectedResearch: [
 			{
 				title:
-					"O JSONL é para entender",
+					"Observabilidade de agentes: SQL sobre trajetórias de sessão",
 				body:
-					"Todo agente grava a trajetória completa em JSONL fatiado num bucket; um agente pessoal carrega os chunks no DuckDB para consultarmos centenas de sessões de produção em modo headless atrás de falhas de tools, retries desperdiçados e compactações na hora errada.",
+					"Todo agente grava a trajetória completa em JSONL fatiado num bucket; um agente de análise feito no mesmo harness carrega os chunks no DuckDB para consultarmos centenas de sessões de produção em modo headless atrás de falhas de tools, retries desperdiçados e compactações na hora errada.",
 				url:
 					"https://al4x.dev/articles/?article=agent-trajectories&lang=pt-BR",
 			},
@@ -423,7 +423,7 @@ window.CV_CONTENT = Object.freeze({
 				title:
 					"Economia de tokens (caso 10)",
 				body:
-					"Com 89,57% de cache hit na entrada, o fan-out de seis agentes custou cerca de 14,5% do cenário sem cache, então os limites entre agentes ficaram em vez de serem fundidos para economizar tokens.",
+					"Com 89,57% de cache hit na entrada, a cobrança real do DeepSeek no fan-out de seis agentes ficou em cerca de 14,5% do mesmo tráfego a preço de cache miss, então os limites entre agentes ficaram em vez de serem fundidos para economizar tokens.",
 				url:
 					"https://al4x.dev/articles/?article=token-economics&lang=pt-BR",
 			},
@@ -460,7 +460,7 @@ window.CV_CONTENT = Object.freeze({
 		],
 		educationLabel: "Formação e certificações",
 		education:
-			"Bacharelado em Engenharia de Materiais, UFCA (2023) · Estudos em Engenharia de Materiais, UFSC (2016–2021) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · Credencial People Leadership Nível 1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
+			"Bacharelado em Engenharia de Materiais, UFCA (2023; iniciado na UFSC em 2016) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · Credencial People Leadership Nível 1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
 		mentorsNote: "",
 		footnote: "",
 	},
