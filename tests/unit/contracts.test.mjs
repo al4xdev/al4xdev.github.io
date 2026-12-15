@@ -107,7 +107,9 @@ test('CV locales preserve identical field shapes and safe public links', async (
     assert.match(content[locale].portfolioLink.url, /^https:\/\//);
     assert.equal(content[locale].languages.length, 2);
     for (const language of content[locale].languages) {
-      assert.deepEqual(Object.keys(language).sort(), ['certification', 'date', 'level', 'name']);
+      assert.deepEqual(Object.keys(language).sort(), ['certification', 'date', 'level', 'name', 'url']);
+      // A credential link is optional, but when present it must be public HTTPS.
+      if (language.url) assert.match(language.url, /^https:\/\//);
       assert.equal(typeof language.name, 'string');
       assert.equal(typeof language.level, 'string');
       assert.equal(typeof language.certification, 'string');

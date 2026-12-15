@@ -61,7 +61,9 @@
       </div>
       ${item.certification ? `
         <small class="language-credential">
-          <span>${escapeHtml(item.certification)}</span>
+          ${item.url
+            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.certification)}</a>`
+            : `<span>${escapeHtml(item.certification)}</span>`}
           <time>${escapeHtml(item.date)}</time>
         </small>
       ` : ''}

@@ -478,6 +478,21 @@ button:focus-visible {
   white-space: nowrap;
 }
 
+.language-credential a {
+  display: inline-block;
+  min-width: 45px;
+  min-height: 45px;
+  align-content: center;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--mineral);
+  text-underline-offset: 0.15em;
+}
+
+.language-credential a::after {
+  content: " ↗";
+}
+
 .edu-list {
   margin: 0;
   padding: 0;
@@ -819,7 +834,8 @@ html.motion-ready [data-reveal].is-revealed {
   }
 
   .system-list strong a,
-  .research-record h3 a {
+  .research-record h3 a,
+  .language-credential a {
     display: inline;
     min-width: 0;
     min-height: 0;

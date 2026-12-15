@@ -41,7 +41,7 @@ LOCALE = obj({
     "selectedWork": arr(obj({"name": TEXT, "body": TEXT, "url": TEXT})),
     "selectedResearch": arr(obj({"title": TEXT, "body": TEXT, "url": TEXT})),
     "focus": arr(TEXT),
-    "languages": arr(obj({key: TEXT for key in ("name", "level", "certification", "date")})),
+    "languages": arr(obj({key: TEXT for key in ("name", "level", "certification", "date", "url")})),
 })
 SCHEMA = {"$schema": "https://json-schema.org/draft/2020-12/schema", **obj({
     "en": LOCALE, "pt-BR": LOCALE,
@@ -92,6 +92,10 @@ def validate(content):
             for link in [*content[locale]["links"], content[locale]["portfolioLink"],
                          *content[locale]["selectedWork"], *content[locale]["selectedResearch"]]:
                 if not public_https(link["url"]):
+                    errors.append("Links must use public HTTPS URLs without credentials.")
+            # Credential links are optional: an empty url means no public copy exists.
+            for item in content[locale]["languages"]:
+                if item["url"] and not public_https(item["url"]):
                     errors.append("Links must use public HTTPS URLs without credentials.")
     return {"valid": not errors, "errors": errors[:20],
             "limitations": "Shape checks cannot verify facts, translation meaning, or URL public access."}

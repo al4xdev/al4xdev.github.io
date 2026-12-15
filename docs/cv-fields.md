@@ -21,7 +21,7 @@ Machine-readable schema is available through `inspect_cv_schema` and the `cv://s
 | `focusLabel` | string | Localized section label. |
 | `focus` | string array | Verifiable technical areas, not proficiency claims. |
 | `languagesLabel` | string | Localized section label. |
-| `languages` | array of `{name,level,certification,date}` | Use verified proficiency and certification data only. Keep empty strings when no certification applies. |
+| `languages` | array of `{name,level,certification,date,url}` | Use verified proficiency and certification data only. Keep empty strings when no certification applies; `url` links the credential when a public HTTPS copy exists. |
 | `educationLabel` | string | Localized section label. |
 | `education` | string | Verified facts or an explicit placeholder. Rendered as a list, split on ` · `. |
 | `mentorsNote` | string | Short attribution line under the mentors, in Alexsandro's own words. |

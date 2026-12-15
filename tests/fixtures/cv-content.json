@@ -22,8 +22,8 @@
     "focus": ["Synthetic testing", "Fixture tooling"],
     "languagesLabel": "Languages",
     "languages": [
-      {"name": "Fixture language A", "level": "Fixture level", "certification": "", "date": ""},
-      {"name": "Fixture language B", "level": "Fixture level", "certification": "", "date": ""}
+      {"name": "Fixture language A", "level": "Fixture level", "certification": "", "date": "", "url": ""},
+      {"name": "Fixture language B", "level": "Fixture level", "certification": "", "date": "", "url": ""}
     ],
     "educationLabel": "Education",
     "education": "Synthetic education fixture",
@@ -53,8 +53,8 @@
     "focus": ["Testes sintéticos", "Ferramentas fictícias"],
     "languagesLabel": "Idiomas",
     "languages": [
-      {"name": "Idioma fictício A", "level": "Nível fictício", "certification": "", "date": ""},
-      {"name": "Idioma fictício B", "level": "Nível fictício", "certification": "", "date": ""}
+      {"name": "Idioma fictício A", "level": "Nível fictício", "certification": "", "date": "", "url": ""},
+      {"name": "Idioma fictício B", "level": "Nível fictício", "certification": "", "date": "", "url": ""}
     ],
     "educationLabel": "Educação",
     "education": "Educação sintética de teste",
