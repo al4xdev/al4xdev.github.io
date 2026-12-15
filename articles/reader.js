@@ -14,12 +14,30 @@
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#039;');
 
+  // Full-text articles: escape first, then allow only `code` and **bold** inline.
+  const inline = (value) => escapeHtml(value)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  function renderBlock(block) {
+    if (typeof block === 'string') return `<p>${inline(block)}</p>`;
+    if (block.h) return `<h2>${inline(block.h)}</h2>`;
+    if (block.code) return `<pre><code>${escapeHtml(block.code)}</code></pre>`;
+    if (block.table) {
+      const head = block.table.head.map((cell) => `<th scope="col">${inline(cell)}</th>`).join('');
+      const rows = block.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${inline(cell)}</td>`).join('')}</tr>`).join('');
+      return `<div class="table-scroll" tabindex="0"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    return '';
+  }
+
   function labels() {
     return language === 'pt-BR'
       ? {
           back: 'Voltar ao portfólio',
           source: 'Inspecionar fonte original',
           edition: 'EDIÇÃO CURADA DO PORTFÓLIO',
+          fullText: 'TEXTO INTEGRAL',
           author: 'AUTORIA',
           status: 'STATUS METODOLÓGICO',
           updated: 'ATUALIZADO EM',
@@ -31,6 +49,7 @@
           back: 'Back to portfolio',
           source: 'Inspect original source',
           edition: 'CURATED PORTFOLIO EDITION',
+          fullText: 'FULL TEXT',
           author: 'AUTHOR',
           status: 'METHODOLOGICAL STATUS',
           updated: 'UPDATED',
@@ -42,7 +61,7 @@
 
   function initializeArticleMotion() {
     revealObserver?.disconnect();
-    const targets = [...container.querySelectorAll('.evidence-panel, .article-body section, .article-footer')];
+    const targets = [...container.querySelectorAll('.evidence-panel, .article-body section, .article-full, .article-footer')];
     targets.forEach((element) => { element.dataset.reveal = ''; });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,7 +106,7 @@
             <a href="${portfolioUrl}">← ${escapeHtml(ui.back)}</a>
             <a href="${escapeHtml(article.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.source)} ↗</a>
           </div>
-          <p class="edition-label">${escapeHtml(ui.edition)}${article.sourceSha
+          <p class="edition-label">${escapeHtml(copy.full ? ui.fullText : ui.edition)}${article.sourceSha
             ? ` · ${escapeHtml(ui.provenance)} <code>${escapeHtml(article.sourceSha)}</code>`
             : ''}</p>
           <dl class="article-metadata">
@@ -115,6 +134,9 @@
             <figcaption>${escapeHtml(copy.figure.caption)}</figcaption>
           </figure>
         ` : ''}
+        ${copy.full ? `
+          <div class="article-full">${copy.full.map(renderBlock).join('')}</div>
+        ` : `
         <div class="article-body">
           ${copy.sections.map((section, index) => `
             <section>
@@ -123,6 +145,7 @@
             </section>
           `).join('')}
         </div>
+        `}
         <footer class="article-footer">
           <a href="${portfolioUrl}">← ${escapeHtml(ui.back)}</a>
           <a href="${escapeHtml(article.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.source)} ↗</a>

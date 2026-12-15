@@ -137,8 +137,15 @@ test('local article reader contains six aligned bilingual studies with original 
     if (/alex-tavern/.test(article.source)) assert.equal(article.sourceSha, '91d63ef');
     else assert.equal(article.sourceSha, undefined);
     assert.deepEqual(deepShape(article.en), deepShape(article['pt-BR']));
-    assert.equal(article.en.sections.length, 4);
-    assert.equal(article['pt-BR'].sections.length, 4);
+    // Curated studies use four numbered sections; republished posts carry their full text instead.
+    if (article.en.full) {
+      assert.equal(article.en.sections, undefined);
+      assert.ok(article.en.full.length >= 5);
+      assert.equal(article.en.full.length, article['pt-BR'].full.length);
+    } else {
+      assert.equal(article.en.sections.length, 4);
+      assert.equal(article['pt-BR'].sections.length, 4);
+    }
     assert.ok(article.en.evidence.length >= 4);
     assert.equal(article.en.evidence.length, article['pt-BR'].evidence.length);
     for (const locale of ['en', 'pt-BR']) {

@@ -353,6 +353,83 @@ button:focus-visible {
   line-height: 1.75;
 }
 
+/* Full-text articles: a single reading column instead of numbered summary sections. */
+.article-full {
+  max-width: 48rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--carbon);
+}
+
+.article-full p {
+  margin: 0 0 1.25rem;
+  color: #44514e;
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+.article-full h2 {
+  margin: 3rem 0 1rem;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.article-full code {
+  padding: 0.05em 0.3em;
+  background: var(--mist);
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.article-full pre {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--carbon);
+  color: var(--porcelain);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.article-full pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.table-scroll {
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+}
+
+.article-full table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.article-full th,
+.article-full td {
+  padding: 0.55rem 0.75rem 0.55rem 0;
+  border-bottom: 1px solid var(--mineral);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-full th {
+  border-bottom-color: var(--carbon);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.article-full td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .article-footer {
   justify-content: space-between;
   margin-top: 4rem;
