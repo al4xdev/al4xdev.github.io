@@ -51,7 +51,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Technical leadership",
 						body:
-							"Own architecture and technical decisions, working directly with managers and stakeholders. Mentor engineers through goal-based 1:1s and commit reviews, on containers, Cloud Run and CI.",
+							"Own architecture and technical decisions, working directly with managers and stakeholders. CI/CD under LGPD compliance: Black Duck, SAST and DAST, uv and npm audits (Python, Angular) and strict-mode linters, since agents write much of the code. Mentor engineers through goal-based 1:1s and commit reviews.",
 					},
 				],
 			},
@@ -85,7 +85,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Serverless mini-SaaS for law firms and clinics",
 						body:
-							"20+ small clients, often as the back end behind another developer’s front end. Mapped each office’s daily routine and automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage, Firestore and FCM push notifications, kept inside GCP’s free tier by dynamic quotas I built that paused services before the limit, so most clients paid nothing for infra.",
+							"20+ small clients, often as the back end behind another developer’s front end. Sat in on each office’s daily routine, then automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage, Firestore and FCM push notifications, kept inside GCP’s free tier by dynamic quotas I built that paused services before the limit, so most clients paid nothing for infra.",
 					},
 					{
 						title: "Zero-cost booking sites for clinics",
@@ -281,7 +281,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Liderança técnica",
 						body:
-							"Decido arquitetura e direção técnica, direto com gerentes e stakeholders. Mentoro engenheiros com 1:1s por metas e leitura de commits, em containers, Cloud Run e CI.",
+							"Decido arquitetura e direção técnica, direto com gerentes e stakeholders. CI/CD sob LGPD: Black Duck, SAST e DAST, auditoria com uv e npm (Python, Angular) e linters em modo estrito, já que agentes escrevem boa parte do código. Mentoro engenheiros com 1:1s por metas e leitura de commits.",
 					},
 				],
 			},
@@ -315,7 +315,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Mini-SaaS serverless para advocacia e clínicas",
 						body:
-							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Mapeava a rotina de cada escritório e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage, Firestore e push via FCM, mantidos na cota grátis do GCP por um sistema de cotas dinâmicas que fiz, pausando tudo antes do limite: a maioria dos clientes não pagava infra.",
+							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Acompanhava a rotina de cada escritório no local e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage, Firestore e push via FCM, mantidos na cota grátis do GCP por um sistema de cotas dinâmicas que fiz, pausando tudo antes do limite: a maioria dos clientes não pagava infra.",
 					},
 					{
 						title: "Sites de agendamento a custo zero para clínicas",
