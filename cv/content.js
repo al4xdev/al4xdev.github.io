@@ -83,9 +83,9 @@ window.CV_CONTENT = Object.freeze({
 				period: "2021 — 2024",
 				projects: [
 					{
-						title: "Data automation",
+						title: "Serverless mini-SaaS for law firms and clinics",
 						body:
-							"Started with data jobs for small businesses and startups, via freelance platforms and referrals: Python automation, OCR for PDFs, client database cleanup (Pandas, SQL).",
+							"20+ small clients, often as the back end behind another developer’s front end. Mapped each office’s daily routine and automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage and Firestore push, sized to GCP’s free tier so most clients paid nothing for infra.",
 					},
 					{
 						title: "Zero-cost booking sites for clinics",
@@ -93,9 +93,9 @@ window.CV_CONTENT = Object.freeze({
 							"Static sites for regional doctors and clinics with free booking: a public Google Calendar shows only busy slots and Apps Script writes new appointments. No server, no hosting bill.",
 					},
 					{
-						title: "Serverless mini-SaaS for law firms and clinics",
+						title: "Data automation",
 						body:
-							"20+ small clients, often as the back end behind another developer’s front end. Mapped each office’s daily routine and automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage and Firestore push, sized to GCP’s free tier so most clients paid nothing for infra.",
+							"Started with data jobs for small businesses and startups, via freelance platforms and referrals: Python automation, OCR for PDFs, client database cleanup (Pandas, SQL).",
 					},
 				],
 			},
@@ -313,9 +313,9 @@ window.CV_CONTENT = Object.freeze({
 				period: "2021 — 2024",
 				projects: [
 					{
-						title: "Automação de dados",
+						title: "Mini-SaaS serverless para advocacia e clínicas",
 						body:
-							"Comecei com jobs de dados para pequenas empresas e startups, via plataformas de freelance e indicações: automação em Python, OCR de PDFs, limpeza de bancos de clientes (Pandas, SQL).",
+							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Mapeava a rotina de cada escritório e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage e push via Firestore, dentro da cota grátis do GCP: a maioria dos clientes não pagava infra.",
 					},
 					{
 						title: "Sites de agendamento a custo zero para clínicas",
@@ -323,9 +323,9 @@ window.CV_CONTENT = Object.freeze({
 							"Sites estáticos para médicos e clínicas da região com agendamento grátis: uma agenda pública do Google mostra só os horários ocupados e um Apps Script grava os agendamentos. Sem servidor, sem conta de hospedagem.",
 					},
 					{
-						title: "Mini-SaaS serverless para advocacia e clínicas",
+						title: "Automação de dados",
 						body:
-							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Mapeava a rotina de cada escritório e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage e push via Firestore, dentro da cota grátis do GCP: a maioria dos clientes não pagava infra.",
+							"Comecei com jobs de dados para pequenas empresas e startups, via plataformas de freelance e indicações: automação em Python, OCR de PDFs, limpeza de bancos de clientes (Pandas, SQL).",
 					},
 				],
 			},
