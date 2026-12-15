@@ -36,7 +36,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Fraud-detection agent platform",
 						body:
-							"Multi-tenant platform for two of Brazil’s largest telecom operators, scaling horizontally on Cloud Run: 10k+ analysis requests a month, typically ~150k case rows each. Gemini agents use one SQL tool plus rate-limited credit-bureau and tax-registry lookups. Quality: answer keys, blind A/B swaps of agent versions, and critic agents on a different LLM provider, posing as analysts. Built on pipefeuille, an agent harness I designed.",
+							"Multi-tenant platform for two of Brazil’s largest telecom operators on Cloud Run: 10k+ analyses a month, typically ~150k case rows each. Each case is split along its structure and fanned out in parallel to Gemini agents with no primitive file tools, only read_sql (a DuckDB-backed reader over the raw files), a tool that fills the JSON answer across turns past the 65k output-token cap, and rate-limited credit-bureau and tax-registry lookups for unclassified cases. A budget watchdog warns agents at 80% of their limits and stops runs that keep going. Quality: answer keys, blind A/B swaps of agent versions, and critic agents on a different LLM provider. Built on pipefeuille, an agent harness I designed.",
 					},
 					{
 						title: "Supplier-validation portal (multi-tenant)",
@@ -266,7 +266,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Plataforma de agentes para detecção de fraude",
 						body:
-							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, com escala horizontal no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Agentes Gemini usam uma tool de SQL e consultas limitadas a birô de crédito e Receita. Qualidade: gabaritos, troca cega de versões e agentes críticos em outro provider de LLM, fazendo papel de analista. Sobre o pipefeuille, harness de agentes que projetei.",
+							"Multi-tenant, para duas das maiores operadoras de telecom do Brasil, no Cloud Run: 10 mil+ análises/mês, em geral com ~150 mil linhas. Cada caso é dividido pela sua estrutura e distribuído em paralelo a agentes Gemini sem tools primitivas de arquivo, só read_sql (leitor sobre DuckDB para os arquivos crus), uma tool que preenche o JSON de resposta em turnos, contornando o limite de 65k tokens de saída, e consultas limitadas a birô de crédito e Receita para casos sem classificação. Um vigia de orçamento avisa os agentes em 80% do limite e encerra quem continua. Qualidade: gabaritos, troca cega de versões e agentes críticos em outro provider de LLM. Sobre o pipefeuille, harness de agentes que projetei.",
 					},
 					{
 						title: "Portal de validação de fornecedores (multi-tenant)",
