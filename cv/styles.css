@@ -691,10 +691,16 @@ html.motion-ready [data-reveal].is-revealed {
 }
 
 @media print {
-  /* The full timeline fills page 1; open source and research start page 2
-     together instead of leaving an orphaned section heading at the bottom. */
-  .cv-block:has(> .system-list) {
-    break-before: page;
+  /* The timeline may continue on page 2, split only between projects; a role
+     heading never stays behind at the bottom of a page without its first project. */
+  .cv-role-head {
+    break-after: avoid;
+  }
+
+  /* The closing dot hangs from a zero-height item at the bottom of page 1; Chrome splits
+     it across the page break and leaves a stray mark on page 2, so lift it into page 1. */
+  .cv-timeline-end:not(.cv-timeline-company-break)::before {
+    top: -0.48rem;
   }
 
   html,

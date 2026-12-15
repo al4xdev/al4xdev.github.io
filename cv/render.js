@@ -199,7 +199,7 @@
               <h2>${escapeHtml(cv.educationLabel)}</h2>
               <ul class="edu-list">${renderEducation(cv.education)}</ul>
             </section>
-            <p class="cv-footnote">${escapeHtml(cv.footnote)}</p>
+            ${cv.footnote ? `<p class="cv-footnote">${escapeHtml(cv.footnote)}</p>` : ''}
           </aside>
         </div>
       </main>

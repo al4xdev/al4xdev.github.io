@@ -41,12 +41,12 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Supplier-validation portal (multi-tenant)",
 						body:
-							"My standard way to automate analyst work: record real sessions, index and transcribe them, have an LLM derive input/output requirements, then build the platform around them. Applied here to the supplier validation Accenture analysts run for a client, built as a generic multi-tenant product to resell.",
+							"My standard way to automate analyst work: record real sessions, index and transcribe them without an LLM, have an LLM derive input/output requirements from the transcript, then build the platform. Applied here to the supplier validation Accenture analysts run for a client, built as a generic multi-tenant product to resell.",
 					},
 					{
 						title: "Telecom billing on Databricks (Azure, ended)",
 						body:
-							"Set up Databricks for terabyte-scale billing data, with agents orchestrating jobs from outside. In stakeholder hackathons, I recommended retiring it for another team’s existing data, dropping a duplicate pipeline and its Databricks cost.",
+							"Set up Databricks for terabyte-scale billing data, with agents orchestrating jobs from outside; near go-live it was processing its first billing cycles. In stakeholder hackathons, I recommended retiring it for another team’s existing data, dropping a duplicate pipeline and its Databricks cost.",
 					},
 					{
 						title: "Technical leadership",
@@ -63,7 +63,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Document-to-training platform (serverless, GCP)",
 						body:
-							"Turns PDFs and videos into training packages, with RAG on Azure AI Search. Replaced a catch-all Cloud Function with an orchestrator, Cloud Tasks and a multi-agent compiler, plus my own tracing: step status in BigQuery, full-traceback error reports, token metering via Pub/Sub. Memory −80%, onboarding weeks faster.",
+							"Turns PDFs and videos into training packages, with RAG on Azure AI Search. Replaced a catch-all Cloud Function with an orchestrator, Cloud Tasks and a multi-agent compiler, plus my own tracing (step status in BigQuery, tracebacks, token metering). Lazy-loaded libraries: memory −80%; onboarding weeks faster.",
 					},
 					{
 						title: "BigQuery data layer & CI/CD",
@@ -78,14 +78,24 @@ window.CV_CONTENT = Object.freeze({
 				],
 			},
 			{
-				role: "Independent Contractor — Data & Python Automation",
+				role: "Independent Contractor — Serverless & Automation",
 				tag: "Self-employed",
 				period: "2021 — 2024",
 				projects: [
 					{
-						title: "Automation & database cleanup",
+						title: "Data automation",
 						body:
-							"Short-term contracts for small businesses and startups, via freelance platforms and referrals: Python automation, OCR for PDFs, small GCP jobs, client database cleanup (Pandas, SQL).",
+							"Started with data jobs for small businesses and startups, via freelance platforms and referrals: Python automation, OCR for PDFs, client database cleanup (Pandas, SQL).",
+					},
+					{
+						title: "Zero-cost booking sites for clinics",
+						body:
+							"Static sites for regional doctors and clinics with free booking: a public Google Calendar shows only busy slots and Apps Script writes new appointments. No server, no hosting bill.",
+					},
+					{
+						title: "Serverless mini-SaaS for law firms and clinics",
+						body:
+							"20+ small clients, often as the back end behind another developer’s front end. Mapped each office’s daily routine and automated it: Word templates filled by hand became one click that imports the case files, runs OCR, cleans the text and fills the .docx through a generic placeholder helper I wrote. Standardized patient intake for clinics. Python on Cloud Functions, BigQuery, Storage and Firestore push, sized to GCP’s free tier so most clients paid nothing for infra.",
 					},
 				],
 			},
@@ -222,8 +232,7 @@ window.CV_CONTENT = Object.freeze({
 		education:
 			"B.Eng. Materials Engineering, UFCA (2023) · Materials Engineering studies, UFSC (2016–2021) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · People Leadership Credential L1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
 		mentorsNote: "",
-		footnote:
-			"Client names and internal metrics are withheld for confidentiality.",
+		footnote: "",
 	},
 	"pt-BR": {
 		documentTitle:
@@ -262,12 +271,12 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Portal de validação de fornecedores (multi-tenant)",
 						body:
-							"Meu método para automatizar trabalho de analista: gravo sessões reais, transcrevo, um LLM extrai os requisitos de entrada/saída e construo a plataforma em cima. Aqui, na validação de fornecedores que analistas da Accenture fazem para um cliente, como produto multi-tenant para revender.",
+							"Meu método para automatizar trabalho de analista: gravo sessões reais, indexo e transcrevo sem LLM, um LLM extrai da transcrição os requisitos de entrada/saída e construo a plataforma. Aqui, na validação de fornecedores que analistas da Accenture fazem para um cliente, como produto multi-tenant para revender.",
 					},
 					{
 						title: "Billing de telecom no Databricks (Azure, encerrado)",
 						body:
-							"Databricks para Billing em escala de terabytes, com agentes orquestrando os jobs por fora. Nos hackathons com stakeholders, recomendei encerrá-lo e usar dados de outro time, eliminando um pipeline duplicado e o custo do Databricks.",
+							"Databricks para Billing em escala de terabytes, com agentes orquestrando os jobs por fora; perto do go-live já processava os primeiros ciclos. Nos hackathons com stakeholders, recomendei encerrá-lo e usar dados de outro time, eliminando um pipeline duplicado e o custo do Databricks.",
 					},
 					{
 						title: "Liderança técnica",
@@ -284,7 +293,7 @@ window.CV_CONTENT = Object.freeze({
 					{
 						title: "Plataforma documento → treinamento (serverless, GCP)",
 						body:
-							"Transforma PDFs e vídeos em pacotes de treinamento, com RAG no Azure AI Search. Troquei uma Cloud Function que fazia tudo por orquestrador, Cloud Tasks e compilador multiagente, com tracing próprio: status por etapa no BigQuery, erros com traceback completo, tokens via Pub/Sub. Memória −80%.",
+							"Transforma PDFs e vídeos em pacotes de treinamento, com RAG no Azure AI Search. Troquei uma Cloud Function que fazia tudo por orquestrador, Cloud Tasks e compilador multiagente, com tracing próprio (status por etapa no BigQuery, tracebacks, tokens via Pub/Sub). Libs pesadas com lazy loading: memória −80%.",
 					},
 					{
 						title: "Camada de dados no BigQuery e CI/CD",
@@ -299,14 +308,24 @@ window.CV_CONTENT = Object.freeze({
 				],
 			},
 			{
-				role: "Prestador de Serviços — Dados e Automação Python",
+				role: "Prestador de Serviços — Serverless e Automação",
 				tag: "Autônomo",
 				period: "2021 — 2024",
 				projects: [
 					{
-						title: "Automação e limpeza de bancos de dados",
+						title: "Automação de dados",
 						body:
-							"Contratos curtos para pequenas empresas e startups, via plataformas de freelance e indicações: automação em Python, OCR de PDFs, jobs no GCP e limpeza de bancos de clientes (Pandas, SQL).",
+							"Comecei com jobs de dados para pequenas empresas e startups, via plataformas de freelance e indicações: automação em Python, OCR de PDFs, limpeza de bancos de clientes (Pandas, SQL).",
+					},
+					{
+						title: "Sites de agendamento a custo zero para clínicas",
+						body:
+							"Sites estáticos para médicos e clínicas da região com agendamento grátis: uma agenda pública do Google mostra só os horários ocupados e um Apps Script grava os agendamentos. Sem servidor, sem conta de hospedagem.",
+					},
+					{
+						title: "Mini-SaaS serverless para advocacia e clínicas",
+						body:
+							"20+ clientes pequenos, muitas vezes como o back-end por trás do front de outro dev. Mapeava a rotina de cada escritório e automatizava: templates de Word preenchidos à mão viraram um clique que importa os arquivos do caso, aplica OCR, limpa o texto e preenche o .docx com um helper genérico de placeholders que escrevi. Cadastro padronizado de pacientes nas clínicas. Python em Cloud Functions, BigQuery, Storage e push via Firestore, dentro da cota grátis do GCP: a maioria dos clientes não pagava infra.",
 					},
 				],
 			},
@@ -443,7 +462,6 @@ window.CV_CONTENT = Object.freeze({
 		education:
 			"Bacharelado em Engenharia de Materiais, UFCA (2023) · Estudos em Engenharia de Materiais, UFSC (2016–2021) · Machine Learning Specialization, Stanford Online & DeepLearning.AI (2024) · Credencial People Leadership Nível 1, Accenture (2025) · Consumer Electronics Industry Foundations, Primerli (2025)",
 		mentorsNote: "",
-		footnote:
-			"Nomes de clientes e métricas internas são omitidos por confidencialidade.",
+		footnote: "",
 	},
 });

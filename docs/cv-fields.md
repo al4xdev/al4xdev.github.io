@@ -25,7 +25,7 @@ Machine-readable schema is available through `inspect_cv_schema` and the `cv://s
 | `educationLabel` | string | Localized section label. |
 | `education` | string | Verified facts or an explicit placeholder. Rendered as a list, split on ` · `. |
 | `mentorsNote` | string | Short attribution line under the mentors, in Alexsandro's own words. |
-| `footnote` | string | Verification status and limitations. |
+| `footnote` | string | Verification status and limitations; empty string hides it. |
 
 Do not add display markup to values. `cv/render.js` escapes every field and owns the HTML.
 Never invent facts. Keep verification/confidentiality limitations in the footnote.
