@@ -126,7 +126,7 @@ window.CV_CONTENT = Object.freeze({
 				name:
 					"Digimon World 3: Definitive Edition",
 				body:
-					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 5,500+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. Cloud saves and crash reports on Cloudflare Workers + D1 (TypeScript). Requires your own copy of the game; the repo ships no game assets. I review and guide community contributors.",
+					"Fan remaster of a PS1 game in C/C++, native on PC, Android and RK3326 handhelds; 6,000+ downloads in month one. Built to be operated by AI agents: an MCP server lets an agent read each frame, press buttons and record replayable sessions. Cloud saves and crash reporting on Cloudflare Workers + D1 (TypeScript): players send logs from the game and get a code to cite in an issue; reports are triaged in D1 and symbolized with each release's debug file. Requires your own copy of the game; the repo ships no game assets. I review and guide community contributors.",
 				url:
 					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
@@ -358,7 +358,7 @@ window.CV_CONTENT = Object.freeze({
 				name:
 					"Digimon World 3: Definitive Edition",
 				body:
-					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 5.500+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Saves na nuvem e relatórios de crash em Cloudflare Workers + D1 (TypeScript). Requer a cópia do próprio jogador; o repositório não contém assets do jogo. Reviso e oriento contribuidores da comunidade.",
+					"Remaster de fã de um jogo de PS1 em C/C++, nativo em PC, Android e portáteis RK3326; 6.000+ downloads no primeiro mês. Feito para ser operado por agentes de IA: um servidor MCP deixa o agente ler cada frame, apertar botões e gravar sessões reproduzíveis. Saves na nuvem e relatórios de crash em Cloudflare Workers + D1 (TypeScript): o jogador envia os logs pelo jogo e recebe um código para citar numa issue; os relatórios são triados no D1 e simbolizados com o arquivo de debug de cada release. Requer a cópia do próprio jogador; o repositório não contém assets do jogo. Reviso e oriento contribuidores da comunidade.",
 				url:
 					"https://github.com/al4xdev/digimon-world-3-definitive-edition",
 			},
