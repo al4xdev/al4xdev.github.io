@@ -24,7 +24,7 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Profile",
 			body:
-				"Platform engineer with 5+ years in automation, now senior at Accenture building multi-tenant agent platforms. The model is the easy part; I build the harness around it: tools, evals, tracing and cost.",
+				"Platform engineer with 5+ years in automation, now senior at Accenture building multi-tenant agent platforms. The AI model is the easy part; I build the harness around it: tools, evals, tracing and cost.",
 		},
 		experienceLabel: "Experience",
 		experience: [
@@ -256,7 +256,7 @@ window.CV_CONTENT = Object.freeze({
 		profile: {
 			label: "Perfil",
 			body:
-				"Engenheiro de plataformas com 5+ anos em automação, hoje sênior na Accenture em plataformas de agentes multi-tenant. O modelo é a parte fácil; eu construo o harness: tools, evals, tracing e custo.",
+				"Engenheiro de plataformas com 5+ anos em automação, sênior na Accenture em plataformas de agentes multi-tenant. O modelo de IA é a parte fácil; construo o harness: tools, evals, tracing e custo.",
 		},
 		experienceLabel: "Experiência",
 		experience: [
